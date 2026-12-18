@@ -110,25 +110,5 @@ body.no-magic-fx * {
 }
 
 .scroll-manuscript > * {
-  opacity: 0;
-  animation: inkReveal 0.42s ease-out forwards;
-}
-
-.scroll-manuscript > *:nth-child(1) { animation-delay: 0.05s; }
-.scroll-manuscript > *:nth-child(2) { animation-delay: 0.13s; }
-.scroll-manuscript > *:nth-child(3) { animation-delay: 0.21s; }
-.scroll-manuscript > *:nth-child(4) { animation-delay: 0.29s; }
-.scroll-manuscript > *:nth-child(n+5) { animation-delay: 0.36s; }
-
-@keyframes inkReveal {
-  from {
-    opacity: 0;
-    filter: blur(3px);
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
+  opacity: 1 !important;
 }
