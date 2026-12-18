@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import './App.css';
 import { API_BASE } from './config/api';
 import { setGlobalAdFree } from './utils/adsgram';
+import { initAppTheme, getAppTheme } from './utils/theme';
 
 import useTelegramWebApp from './hooks/useTelegramWebApp';
 import MagicBackdrop from './components/MagicBackdrop';
@@ -34,6 +35,14 @@ function App() {
   const [adFree, setAdFree] = useState(false);
   const [crystals, setCrystals] = useState(0);
   const [lunarDay, setLunarDay] = useState('4');
+  const [appTheme, setAppThemeState] = useState(() => initAppTheme());
+
+  useEffect(() => {
+    const onTheme = (e) => setAppThemeState(e.detail?.theme || getAppTheme());
+    window.addEventListener('app_theme_changed', onTheme);
+    return () => window.removeEventListener('app_theme_changed', onTheme);
+  }, []);
+
 
   const syncHeaderStatus = () => {
     const today = new Date().toISOString().split('T')[0];

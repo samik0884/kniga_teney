@@ -112,3 +112,18 @@ body.no-magic-fx * {
 .scroll-manuscript > * {
   opacity: 1 !important;
 }
+body.theme-gold {
+  --accent-primary: #fbbf24;
+  --accent-secondary: #a855f7;
+  --card-border: rgba(251, 191, 36, 0.35);
+}
+body.theme-gold .glass-card,
+body.theme-gold .grimoire-card {
+  border-color: rgba(251, 191, 36, 0.32) !important;
+  box-shadow: 0 8px 28px rgba(24, 14, 36, 0.65), inset 0 0 18px rgba(251, 191, 36, 0.06) !important;
+}
+body.theme-gold h1,
+body.theme-gold h2,
+body.theme-gold .gold-title {
+  color: #fde68a !important;
+}
