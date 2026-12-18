@@ -5,6 +5,8 @@ import { API_BASE } from '../config/api';
 import { initAdsgramScript, showRewardedAd } from '../utils/adsgram';
 import { isMagicFxEnabled, setMagicFxEnabled } from '../components/MagicEffectsLayer';
 import { getAppTheme, setAppTheme, getThemeIcon } from '../utils/theme';
+import ThemeIcon from '../components/ThemeIcon';
+
 
 
 
@@ -307,16 +309,16 @@ export default function ProfileScreen({ onBack }) {
 
 
   const SANCTUM_TOOLS = [
-    { id: 'sigil', icon: '🧿', title: 'Генератор Сигилы Дня', desc: 'Личный защитный оберег и заставка 1080×1920' },
-    { id: 'saros', icon: '🌀', title: 'Колесо Сароса (18.6 лет)', desc: 'Кармическая спираль Узлов каждые 9 и 18 лет' },
-    { id: 'compass', icon: '🧭', title: 'Астральный Компас Суток', desc: 'Удачные и опасные часы дня по твоим домам' },
-    { id: 'shadow', icon: '🌑', title: 'Зеркало Тени на Сегодня', desc: 'Радар скрытых уязвимостей (Лилит, Хирон, Сатурн)' },
-    { id: 'fortune', icon: '🍀', title: 'Золотое Окно Фортуны', desc: 'Точный 2-часовой портал месяца по Парсу Фортуны' },
-    { id: 'twin', icon: '👥', title: 'Теневой Двойник', desc: 'Глубинный психоанализ Лилит, Плутона и тайной силы' },
-    { id: 'window30', icon: '📆', title: 'Окно Силы на 30 дней', desc: 'Сканер лучших и опасных дней месяца по транзитам' },
-    { id: 'stars', icon: '⭐', title: 'Звезда Магов', desc: 'Соединения карты с Сириусом, Регулом и Спикой' },
-    { id: 'eclipse', icon: '🌒', title: 'Врата Затмений и Порталов', desc: 'Точный дом карты, где произойдёт переворот' },
-    { id: 'god', icon: '🏛️', title: 'Астро-Архетип: Древний Бог', desc: 'Твой мифологический покровитель по силе планет' },
+    { id: 'sigil', iconName: 'amulet', title: 'Генератор Сигилы Дня', desc: 'Личный защитный оберег и заставка 1080×1920' },
+    { id: 'saros', iconName: 'north_node', title: 'Колесо Сароса (18.6 лет)', desc: 'Кармическая спираль Узлов каждые 9 и 18 лет' },
+    { id: 'compass', iconName: 'compass', title: 'Астральный Компас Суток', desc: 'Удачные и опасные часы дня по твоим домам' },
+    { id: 'shadow', iconName: 'moon', title: 'Зеркало Тени на Сегодня', desc: 'Радар скрытых уязвимостей (Лилит, Хирон, Сатурн)' },
+    { id: 'fortune', iconName: 'clover', title: 'Золотое Окно Фортуны', desc: 'Точный 2-часовой портал месяца по Парсу Фортуны' },
+    { id: 'twin', iconName: 'twin_masks', title: 'Теневой Двойник', desc: 'Глубинный психоанализ Лилит, Плутона и тайной силы' },
+    { id: 'window30', iconName: 'calendar', title: 'Окно Силы на 30 дней', desc: 'Сканер лучших и опасных дней месяца по транзитам' },
+    { id: 'stars', iconName: 'star', title: 'Звезда Магов', desc: 'Соединения карты с Сириусом, Регулом и Спикой' },
+    { id: 'eclipse', iconName: 'sun', title: 'Врата Затмений и Порталов', desc: 'Точный дом карты, где произойдёт переворот' },
+    { id: 'god', iconName: 'temple', title: 'Астро-Архетип: Древний Бог', desc: 'Твой мифологический покровитель по силе планет' },
   ];
 
   
@@ -408,13 +410,13 @@ export default function ProfileScreen({ onBack }) {
         return (
           <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-              <button onClick={() => setTab('personal')} style={{ ...glass, textAlign: 'left', cursor: 'pointer' }}><strong style={{ color: '#facc15', fontSize: '14px' }}>👤 Личные данные</strong><p style={{ fontSize: '11px', color: '#94a3b8', margin: '3px 0 0' }}>Дата, время и город</p></button>
-              <button onClick={() => setTab('family')} style={{ ...glass, textAlign: 'left', cursor: 'pointer' }}><strong style={{ color: '#facc15', fontSize: '14px' }}>💞 Близкие люди</strong><p style={{ fontSize: '11px', color: '#94a3b8', margin: '3px 0 0' }}>Круг Звёзд ({circle.length})</p></button>
-              <button onClick={() => setTab('shop')} style={{ ...glass, gridColumn: '1 / -1', textAlign: 'left', cursor: 'pointer', borderColor: 'rgba(250,204,21,0.45)' }}><strong style={{ color: '#fef08a', fontSize: '14px' }}>💎 Магазин Кристаллов</strong><p style={{ fontSize: '11px', color: '#cbd5e1', margin: '3px 0 0' }}>Пополнение, подарок другу и VIP ⭐</p></button>
+              <button onClick={() => setTab('personal')} style={{ ...glass, textAlign: 'left', cursor: 'pointer' }}><strong style={{ color: '#facc15', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="profile" size={18} /> Личные данные</strong><p style={{ fontSize: '11px', color: '#94a3b8', margin: '3px 0 0' }}>Дата, время и город</p></button>
+              <button onClick={() => setTab('family')} style={{ ...glass, textAlign: 'left', cursor: 'pointer' }}><strong style={{ color: '#facc15', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="heart" size={18} /> Близкие люди</strong><p style={{ fontSize: '11px', color: '#94a3b8', margin: '3px 0 0' }}>Круг Звёзд ({circle.length})</p></button>
+              <button onClick={() => setTab('shop')} style={{ ...glass, gridColumn: '1 / -1', textAlign: 'left', cursor: 'pointer', borderColor: 'rgba(250,204,21,0.45)' }}><strong style={{ color: '#fef08a', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="crystal" size={18} /> Магазин Кристаллов</strong><p style={{ fontSize: '11px', color: '#cbd5e1', margin: '3px 0 0' }}>Пополнение, подарок другу и VIP ⭐</p></button>
               <button onClick={() => setTab('referrals')} style={{ ...glass, gridColumn: '1 / -1', textAlign: 'left', cursor: 'pointer', borderColor: refStats.double_day ? 'rgba(244,114,182,0.75)' : 'rgba(52,211,153,0.45)', background: refStats.double_day ? 'linear-gradient(135deg, rgba(244,114,182,0.16), rgba(250,204,21,0.12))' : glass.background }}>
                 <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong style={{ color: '#6ee7b7', fontSize: '14px' }}>
-                    🤝 Дар Хранителя {refStats.double_day && <span style={{ fontSize: '10px', padding: '2px 6px', borderRadius: '6px', background: '#f43f5e', color: '#fff', marginLeft: '6px' }}>🔥 x2 СЕГОДНЯ</span>}
+                  <strong style={{ color: '#6ee7b7', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <ThemeIcon name="handshake" size={18} /> Дар Хранителя {refStats.double_day && <span style={{ fontSize: '10px', padding: '2px 6px', borderRadius: '6px', background: '#f43f5e', color: '#fff', marginLeft: '4px' }}>x2 СЕГОДНЯ</span>}
                   </strong>
                   <strong style={{ color: '#ffe066', fontSize: '12.5px' }}>Друзей: {refStats.active_friends} →</strong>
                 </span>
@@ -422,6 +424,7 @@ export default function ProfileScreen({ onBack }) {
                   Подари другу {refStats.friend_bonus} 💎 и получи +{refStats.owner_bonus} 💎 + награды Лестницы Круга
                 </p>
               </button>
+
 
             </section>
             {adCountdown > 0 && <section style={{ ...glass, textAlign: 'center', borderColor: '#ffe066', color: '#fef08a', fontWeight: 700 }}>📺 Эфир Adsgram: осталось {adCountdown} сек...</section>}
@@ -698,8 +701,8 @@ export default function ProfileScreen({ onBack }) {
         <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
           {SANCTUM_TOOLS.map((item) => (
             <button key={item.id} onClick={() => { if (!isSanctumUnlocked) return notify(`🔒 Осталось ${daysLeft} дн.`); if (item.id === 'saros') setTab('saros'); else if (item.id === 'sigil') window.location.href = '/artifact-workshop'; else notify('✨ Ритуал активирован!'); }} style={{ ...glass, textAlign: 'left', color: '#fff', cursor: 'pointer' }}>
-              <p style={{ margin: 0, fontSize: '15px' }}>{item.icon} {isSanctumUnlocked ? '✨' : '🔒'}</p>
-              <strong style={{ color: '#facc15', fontSize: '12px', display: 'block', marginTop: '4px' }}>{item.title}</strong>
+              <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name={item.iconName} size={22} /> <ThemeIcon name={isSanctumUnlocked ? 'star' : 'lock'} size={15} /></p>
+              <strong style={{ color: '#facc15', fontSize: '12px', display: 'block', marginTop: '6px' }}>{item.title}</strong>
               <span style={{ color: '#94a3b8', fontSize: '10.5px' }}>{item.desc}</span>
             </button>
           ))}
