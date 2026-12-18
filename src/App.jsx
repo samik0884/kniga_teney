@@ -3,6 +3,8 @@ import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import './App.css';
 import { API_BASE } from './config/api';
+import { setGlobalAdFree } from './utils/adsgram';
+
 import useTelegramWebApp from './hooks/useTelegramWebApp';
 import MagicBackdrop from './components/MagicBackdrop';
 import MagicEffectsLayer from './components/MagicEffectsLayer';
@@ -61,6 +63,7 @@ function App() {
           if (d?.status === 'ok') {
             setCrystals(d.crystals || 0);
             setAdFree(Boolean(d.ad_free));
+            setGlobalAdFree(Boolean(d.ad_free));
           }
         })
         .catch(() => {});
@@ -82,6 +85,7 @@ function App() {
     const onBalanceSync = (e) => {
       if (e.detail?.crystals !== undefined) setCrystals(e.detail.crystals);
       if (e.detail?.ad_free !== undefined) setAdFree(e.detail.ad_free);
+      if (e.detail?.ad_free !== undefined) setGlobalAdFree(Boolean(e.detail.ad_free));
     };
     window.addEventListener('user_balance_updated', onBalanceSync);
     return () => window.removeEventListener('user_balance_updated', onBalanceSync);
