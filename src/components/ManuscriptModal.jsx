@@ -1,6 +1,9 @@
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function ManuscriptModal({ isOpen, title, html, text, cards, footer, onClose }) {
+  const rawContent = html || text || '';
+  const isHtmlString = typeof rawContent === 'string' && /<[a-z][\s\S]*>/i.test(rawContent);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -13,7 +16,7 @@ export default function ManuscriptModal({ isOpen, title, html, text, cards, foot
             position: 'fixed',
             inset: 0,
             zIndex: 120,
-            background: 'rgba(6, 4, 14, 0.85)',
+            background: 'rgba(6, 4, 14, 0.88)',
             backdropFilter: 'blur(8px)',
             WebkitBackdropFilter: 'blur(8px)',
             padding: '58px 12px 36px',
@@ -31,6 +34,14 @@ export default function ManuscriptModal({ isOpen, title, html, text, cards, foot
               width: '100%',
               maxWidth: '520px',
               margin: '0 auto',
+              background: 'linear-gradient(165deg, rgba(28, 20, 48, 0.98) 0%, rgba(15, 11, 28, 0.98) 100%)',
+              border: '1.5px solid rgba(255, 224, 102, 0.55)',
+              borderRadius: '18px',
+              padding: '18px 16px',
+              color: '#f3e8ff',
+              fontSize: '14.5px',
+              lineHeight: 1.65,
+              boxShadow: '0 24px 48px rgba(0, 0, 0, 0.8), 0 0 24px rgba(168, 85, 247, 0.25)',
             }}
           >
             <section
@@ -43,12 +54,12 @@ export default function ManuscriptModal({ isOpen, title, html, text, cards, foot
                 justifyContent: 'space-between',
                 gap: '10px',
                 paddingBottom: '10px',
-                marginBottom: '10px',
-                borderBottom: '1px dashed rgba(255, 224, 102, 0.28)',
-                background: 'linear-gradient(180deg, rgba(22, 16, 36, 0.96) 75%, rgba(22, 16, 36, 0) 100%)',
+                marginBottom: '12px',
+                borderBottom: '1px dashed rgba(255, 224, 102, 0.35)',
+                background: 'rgba(24, 17, 42, 0.96)',
               }}
             >
-              <strong style={{ fontSize: '15.5px', color: '#ffe066', lineHeight: 1.3 }}>
+              <strong style={{ fontSize: '16px', color: '#ffe066', lineHeight: 1.3 }}>
                 {title || '📜 Свиток Книги Теней'}
               </strong>
               <button
@@ -95,10 +106,10 @@ export default function ManuscriptModal({ isOpen, title, html, text, cards, foot
               </section>
             )}
 
-            {html ? (
-              <section dangerouslySetInnerHTML={{ __html: html }} />
+            {isHtmlString ? (
+              <section style={{ color: '#f3e8ff' }} dangerouslySetInnerHTML={{ __html: rawContent }} />
             ) : (
-              <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{text}</p>
+              <p style={{ whiteSpace: 'pre-wrap', margin: 0, color: '#f3e8ff' }}>{rawContent}</p>
             )}
 
             {footer && <section style={{ marginTop: '14px' }}>{footer}</section>}
