@@ -1,6 +1,20 @@
 const ADSGRAM_BLOCK_ID = '61920';
 let controller = null;
 
+export function setGlobalAdFree(val) {
+  try {
+    localStorage.setItem('user_ad_free', val ? '1' : '0');
+  } catch (e) {}
+}
+
+export function isGlobalAdFree() {
+  try {
+    return localStorage.getItem('user_ad_free') === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
 export function initAdsgramScript() {
   if (document.getElementById('adsgram-sdk-script')) return;
   const s = document.createElement('script');
@@ -10,8 +24,9 @@ export function initAdsgramScript() {
   document.head.appendChild(s);
 }
 
-export async function showRewardedAd({ userId = 0, adFree = false, onProgress, onComplete }) {
-  if (adFree) {
+export async function showRewardedAd({ userId = 0, adFree = false, skipIfAdFree = true, onProgress, onComplete }) {
+  const effectiveAdFree = adFree || (skipIfAdFree && isGlobalAdFree());
+  if (effectiveAdFree) {
     if (onComplete) await onComplete();
     return;
   }
