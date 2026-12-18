@@ -1,4 +1,4 @@
-const ADSGRAM_BLOCK_ID = '6192';
+const ADSGRAM_BLOCK_ID = '61920';
 let controller = null;
 
 export function initAdsgramScript() {
