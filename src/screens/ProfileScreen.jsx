@@ -218,12 +218,22 @@ export default function ProfileScreen({ onBack }) {
       });
       const data = await res.json();
       if (data.status === 'ok') {
-        setOrderState(data);
-        syncAll();
+        const syncedToday = data.today || orderState.today || new Date().toISOString().split('T')[0];
+        setOrderState((prev) => ({
+          ...prev,
+          ...data,
+          today: syncedToday,
+          last_date: syncedToday,
+        }));
         notify(data.milestone_msg || `🔥 Огонь дня зажжён! Серия: ${data.streak} дн.`);
+      } else {
+        notify(`⚠️ ${data.detail || 'Не удалось отметить день'}`);
       }
-    } catch (e) {}
+    } catch (e) {
+      notify('⚠️ Нет связи с сервером');
+    }
   };
+
 
   const handleRestoreStreak = async (method) => {
     const runRestore = async () => {
