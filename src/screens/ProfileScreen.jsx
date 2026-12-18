@@ -63,9 +63,10 @@ export default function ProfileScreen({ onBack }) {
       if (data.status === 'ok') {
         setCrystals(data.crystals ?? 0);
         window.dispatchEvent(new CustomEvent('user_balance_updated', { detail: { crystals: data.crystals ?? 0, ad_free: Boolean(data.ad_free) } }));
-        setCircleSlots(data.profile?.circle_slots || 2);
+        const serverSlots = Number(data.circle_slots ?? data.profile?.circle_slots ?? 2);
+        setCircleSlots(serverSlots);
         setAdFreeDays(data.ad_free ? data.ad_free_days || 1 : 0);
-        if (data.profile?.circle_slots) setCircleSlots(data.profile.circle_slots);
+
         if (data.profile?.birth_date) {
           const synced = {
             name: data.profile.first_name || profile.name,
@@ -128,6 +129,7 @@ export default function ProfileScreen({ onBack }) {
     await showRewardedAd({
       userId: getUserId(),
       adFree: false,
+      skipIfAdFree: false,
       onProgress: (sec) => setAdCountdown(sec),
       onComplete: async () => {
         setAdCountdown(0);
@@ -248,7 +250,7 @@ export default function ProfileScreen({ onBack }) {
       } catch (e) {}
     };
     if (method === 'ad') {
-      await showRewardedAd({ userId: getUserId(), adFree: false, onProgress: (s) => setAdCountdown(s), onComplete: () => { setAdCountdown(0); runRestore(); } });
+      await showRewardedAd({ userId: getUserId(), adFree: false, skipIfAdFree: false, onProgress: (s) => setAdCountdown(s), onComplete: () => { setAdCountdown(0); runRestore(); } });
     } else {
       await runRestore();
     }
@@ -279,7 +281,9 @@ export default function ProfileScreen({ onBack }) {
       const data = await res.json();
       if (data.status === 'ok') {
         setCrystals(data.crystals);
+        window.dispatchEvent(new CustomEvent('user_balance_updated', { detail: { crystals: data.crystals } }));
         if (data.temp_sanctum_until) {
+
           setTempSanctumUntil(data.temp_sanctum_until);
           localStorage.setItem('temp_sanctum_until', data.temp_sanctum_until);
         }
