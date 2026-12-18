@@ -79,7 +79,7 @@ function App() {
       } catch (e) {}
     }
     syncHeaderStatus();
-  }, [classicMode, location.pathname]);
+  }, []);
   
   useEffect(() => {
     const onBalanceSync = (e) => {
