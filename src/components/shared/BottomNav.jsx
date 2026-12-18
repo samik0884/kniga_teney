@@ -1,11 +1,12 @@
 import { Link, useLocation } from 'react-router-dom';
+import ThemeIcon from '../ThemeIcon';
 
 const navItems = [
-  { path: '/classic', label: 'Мой День', icon: '✨' },
-  { path: '/my-day', label: 'На каждый день', icon: '☀️' },
-  { path: '/destiny', label: 'Астропроцессор', icon: '🪐' },
-  { path: '/sign', label: 'Оракул', icon: '🔮' },
-  { path: '/profile', label: 'Профиль', icon: '👤' },
+  { path: '/classic', label: 'Мой День', iconName: 'star' },
+  { path: '/my-day', label: 'На каждый день', iconName: 'sun' },
+  { path: '/destiny', label: 'Астропроцессор', iconName: 'saturn' },
+  { path: '/sign', label: 'Оракул', iconName: 'ball' },
+  { path: '/profile', label: 'Профиль', iconName: 'profile' },
 ];
 
 export default function BottomNav() {
@@ -20,7 +21,7 @@ export default function BottomNav() {
       zIndex: 100,
       display: 'grid',
       gridTemplateColumns: 'repeat(5, 1fr)',
-      background: 'rgba(13, 10, 24, 0.9)',
+      background: 'rgba(13, 10, 24, 0.92)',
       backdropFilter: 'blur(10px)',
       WebkitBackdropFilter: 'blur(10px)',
       borderTop: '1px solid rgba(226, 194, 117, 0.25)',
@@ -38,7 +39,7 @@ export default function BottomNav() {
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '3px',
+              gap: '4px',
               padding: '5px 2px',
               borderRadius: '12px',
               background: active ? 'rgba(250, 204, 21, 0.14)' : 'transparent',
@@ -46,7 +47,14 @@ export default function BottomNav() {
               color: active ? '#facc15' : '#94a3b8',
             }}
           >
-            <span style={{ fontSize: '18px', lineHeight: 1 }}>{item.icon}</span>
+            <ThemeIcon
+              name={item.iconName}
+              size={22}
+              style={{
+                opacity: active ? 1 : 0.72,
+                filter: active ? 'drop-shadow(0 0 6px rgba(250, 204, 21, 0.4))' : 'none',
+              }}
+            />
             <span style={{ fontSize: '10px', fontWeight: active ? 600 : 400, textAlign: 'center', lineHeight: 1.1 }}>
               {item.label}
             </span>
