@@ -9,6 +9,7 @@ import { showRewardedAd } from '../utils/adsgram';
 import ManuscriptModal from '../components/ManuscriptModal';
 import SolarWheelSvg from '../components/SolarWheelSvg';
 import BaziPillarsCard from '../components/BaziPillarsCard';
+import ThemeIcon from '../components/ThemeIcon';
 import { FinanceSealSvg, KarmaAxisSvg } from '../components/SacredSealsSvg';
 
 
@@ -54,13 +55,13 @@ const goldBtn = {
 };
 
 const TABS = [
-  { id: 'natal', icon: '🪐', title: 'Натальная карта', sub: 'Радикс, планеты, дома и синтез' },
-  { id: 'matrix', icon: '⚜️', title: 'Матрица Судьбы', sub: 'Октаграмма, арканы личности и рода' },
-  { id: 'solar', icon: '☀️', title: 'Соляр на год', sub: 'Прогноз и 12 сакральных дней' },
-  { id: 'transit', icon: '⚡', title: 'Личные транзиты', sub: 'Влияние планет на сегодня' },
-  { id: 'bazi', icon: '🧧', title: 'Ба Цзы (Столпы)', sub: 'Восточный сплав сути и удачи' },
-  { id: 'finance', icon: '💼', title: 'Финансовый код', sub: 'Стратегия капитала и профориентация' },
-  { id: 'karma', icon: '🌀', title: 'Кармический паспорт', sub: 'Лунные Узлы Раху/Кету и Лилит' },
+  { id: 'natal', iconName: 'saturn', title: 'Натальная карта', sub: 'Радикс, планеты, дома и синтез' },
+  { id: 'matrix', iconName: 'star', title: 'Матрица Судьбы', sub: 'Октаграмма, арканы личности и рода' },
+  { id: 'solar', iconName: 'sun', title: 'Соляр на год', sub: 'Прогноз и 12 сакральных дней' },
+  { id: 'transit', iconName: 'fire', title: 'Личные транзиты', sub: 'Влияние планет на сегодня' },
+  { id: 'bazi', iconName: 'dragon', title: 'Ба Цзы (Столпы)', sub: 'Восточный сплав сути и удачи' },
+  { id: 'finance', iconName: 'coin', title: 'Финансовый код', sub: 'Стратегия капитала и профориентация' },
+  { id: 'karma', iconName: 'north_node', title: 'Кармический паспорт', sub: 'Лунные Узлы Раху/Кету и Лилит' },
 ];
 
 const TRANSIT_HINTS = {
@@ -298,8 +299,8 @@ export default function DestinyScreen({ isClassic = false }) {
   const allTabs = isClassic
     ? [
         ...TABS,
-        { id: 'synastry_go', icon: '💞', title: 'Синастрия', sub: 'Совместимость и сплав судеб' },
-        { id: 'kids_go', icon: '🌟', title: 'Детский гороскоп', sub: 'Таланты и воспитание ребёнка' },
+        { id: 'synastry_go', iconName: 'heart', title: 'Синастрия', sub: 'Совместимость и сплав судеб' },
+        { id: 'kids_go', iconName: 'star', title: 'Детский гороскоп', sub: 'Таланты и воспитание ребёнка' },
       ]
     : TABS;
 
@@ -364,7 +365,7 @@ export default function DestinyScreen({ isClassic = false }) {
             {!isClassic ? (
               <button onClick={() => navigate('/')} style={{ ...glassCard, padding: '8px 14px', borderRadius: '99px', color: '#ffe066', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>← Назад</button>
             ) : <span style={{ width: '50px' }} />}
-            <strong style={{ fontSize: '18px', color: '#ffe066' }}>🧭 Астропроцессор</strong>
+            <strong style={{ fontSize: '18px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="compass" size={20} /> Астропроцессор</strong>
             <span style={{ width: '50px' }} />
           </section>
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -373,10 +374,12 @@ export default function DestinyScreen({ isClassic = false }) {
                 key={t.id}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => (t.id === 'synastry_go' ? navigate('/relationships?tab=synastry') : t.id === 'kids_go' ? navigate('/relationships?tab=kids') : openTool(t.id))}
-
                 style={{ ...glassCard, gridColumn: idx === 0 || (isClassic && idx === allTabs.length - 1) ? '1 / -1' : 'auto', cursor: 'pointer' }}
               >
-                <strong style={{ fontSize: '14.5px', color: '#fff', display: 'block', marginBottom: '3px' }}>{t.icon} {t.title}</strong>
+                <strong style={{ fontSize: '14.5px', color: '#fff', display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '4px' }}>
+                  <ThemeIcon name={t.iconName} size={20} />
+                  <span>{t.title}</span>
+                </strong>
                 <span style={{ fontSize: '11px', color: 'rgba(243, 232, 255, 0.72)' }}>{t.sub}</span>
               </motion.section>
             ))}
@@ -400,7 +403,8 @@ export default function DestinyScreen({ isClassic = false }) {
 
           {step === 'form' ? (
             <section style={{ ...glassCard, position: 'relative', zIndex: 20 }}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>{currentMeta?.icon} {currentMeta?.title}</strong>
+              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '10px' }}><ThemeIcon name={currentMeta?.iconName} size={20} /> {currentMeta?.title}</strong>
+
               <PersonPresetSelector
                 label="✨ Выбрать из сохранённых:"
                 onSelect={(p) => setFormData({ ...formData, date: p.date, time: p.time, gender: p.gender, city: p.city || '', lat: p.lat, lon: p.lon })}

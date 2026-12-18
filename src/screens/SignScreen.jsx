@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import ThemeIcon from '../components/ThemeIcon';
+
 function OracleVisual({ type, active, color = '#ffe066', step = 0 }) {
   if (type === 'ball') {
     return (
@@ -57,16 +59,16 @@ import ManuscriptModal from '../components/ManuscriptModal';
 
 
 const CLASSIC_TILES = [
-  { id: 'taro', title: 'Таро', sub: 'Расклады Старших Арканов', icon: '🃏' },
-  { id: 'dream', title: 'Сонник', sub: 'Юнгианский толкователь снов', icon: '🌙' },
-  { id: 'iching', title: 'Ицзин', sub: '6 бросков монет Книги Перемен', icon: '☯️' },
-  { id: 'runes', title: 'Руны', sub: 'Скандинавский Старший Футарк', icon: 'ᚱ' },
-  { id: 'ramli', title: 'Рамли', sub: 'Арабская геомантия песка', icon: '⏳' },
-  { id: 'stones', title: 'Камни', sub: 'Подбор минералов-талисманов', icon: '💎' },
-  { id: 'candles', title: 'Магия свечей', sub: 'Огненный ритуал намерения', icon: '🕯️' },
-  { id: 'mantra', title: 'Мантра и Дыхание', sub: 'Сакральная вибрация и ритм 4-4-4-4', icon: '🕉️' },
-  { id: 'ball', title: 'Магический шар', sub: 'Мгновенный ответ на вопрос', icon: '🔮' },
-  { id: 'tea', title: 'Чайный алхимик', sub: 'Рецепт напитка, трав и специй', icon: '🍵' },
+  { id: 'taro', title: 'Таро', sub: 'Расклады Старших Арканов', iconName: 'tarot' },
+  { id: 'dream', title: 'Сонник', sub: 'Юнгианский толкователь снов', iconName: 'dream' },
+  { id: 'iching', title: 'Ицзин', sub: '6 бросков монет Книги Перемен', iconName: 'yinyang' },
+  { id: 'runes', title: 'Руны', sub: 'Скандинавский Старший Футарк', iconName: 'runes' },
+  { id: 'ramli', title: 'Рамли', sub: 'Арабская геомантия песка', iconName: 'hourglass' },
+  { id: 'stones', title: 'Камни', sub: 'Подбор минералов-талисманов', iconName: 'crystal' },
+  { id: 'candles', title: 'Магия свечей', sub: 'Огненный ритуал намерения', iconName: 'candle' },
+  { id: 'mantra', title: 'Мантра и Дыхание', sub: 'Сакральная вибрация и ритм 4-4-4-4', iconName: 'lotus' },
+  { id: 'ball', title: 'Магический шар', sub: 'Мгновенный ответ на вопрос', iconName: 'ball' },
+  { id: 'tea', title: 'Чайный алхимик', sub: 'Рецепт напитка, трав и специй', iconName: 'tea' },
 ];
 
 const MANTRAS = [
@@ -411,18 +413,21 @@ export default function SignScreen({ onBack, isClassic = false }) {
         <section>
           <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
             {!isClassic ? <button onClick={() => (onBack ? onBack() : navigate('/'))} style={{ ...crystalGlass, padding: '8px 14px', borderRadius: '99px', color: '#ffe066', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>← Назад</button> : <span style={{ width: '50px' }} />}
-            <strong style={{ fontSize: '18px', color: '#ffe066' }}>🔮 Оракул Звезд</strong>
+            <strong style={{ fontSize: '18px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="ball" size={20} /> Оракул Звёзд</strong>
             <span style={{ width: '50px' }} />
           </section>
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {CLASSIC_TILES.map((t) => (
               <motion.section key={t.id} whileTap={{ scale: 0.96 }} onClick={() => openOracleTool(t.id)} style={{ ...crystalGlass, cursor: 'pointer' }}>
-                <strong style={{ fontSize: '14.5px', color: '#fff', display: 'block', marginBottom: '2px' }}>{t.icon} {t.title}</strong>
+                <strong style={{ fontSize: '14.5px', color: '#fff', display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '3px' }}>
+                  <ThemeIcon name={t.iconName} size={20} />
+                  <span>{t.title}</span>
+                </strong>
                 <span style={{ fontSize: '11px', color: 'rgba(243, 232, 255, 0.72)' }}>{t.sub}</span>
               </motion.section>
             ))}
           </section>
-        </section>
+        </section>      
       ) : (
         <section>
           <button onClick={() => { setActiveTab(null); setResult(null); setError(''); setSealInfo(null); }} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>← Все инструменты раздела</button>
