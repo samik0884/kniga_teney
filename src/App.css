@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #090514;
+  color: #f3e8ff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.app, .app-content {
+  background: transparent !important;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.tg-bridge-banner {
+  background: rgba(18, 13, 29, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 194, 117, 0.35);
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.tg-bridge-banner a {
+  color: #ffe066;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.action-btn, .primary-btn {
+  background: linear-gradient(135deg, rgba(255, 224, 102, 0.22) 0%, rgba(168, 85, 247, 0.12) 100%);
+  border: 1px solid rgba(226, 194, 117, 0.55);
+  color: #ffe066;
+  border-radius: 14px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@keyframes crystalBobBig {
+  0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1.15); filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.7)); }
+  50% { transform: translateY(-3px) rotate(5deg) scale(1.28); filter: drop-shadow(0 0 11px rgba(255, 224, 102, 0.95)); }
+}
+
+.app button .crystal-bob {
+  display: inline-block;
+  animation: crystalBobBig 3s ease-in-out infinite !important;
+}
+
+.app section > button {
+  transition: transform 0.16s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.app section > button:active {
+  transform: scale(0.94);
+  box-shadow: 0 0 14px rgba(255, 224, 102, 0.55);
+}
+
+
+.crystal-bob {
+  display: inline-block;
+  margin-right: 3px;
+  animation: crystalFloat 3.2s ease-in-out infinite;
+}
+
+body.no-magic-fx * {
+  animation: none !important;
+}
+.scroll-manuscript {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 15px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at center, rgba(42, 30, 62, 0.86) 0%, rgba(12, 9, 20, 0.96) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 224, 102, 0.025) 0px, rgba(255, 224, 102, 0.025) 1px, transparent 1px, transparent 4px);
+  border: 1.5px solid rgba(255, 224, 102, 0.58);
+  outline: 1px solid rgba(226, 194, 117, 0.22);
+  outline-offset: -5px;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(255, 224, 102, 0.14),
+    inset 0 0 26px rgba(0, 0, 0, 0.8),
+    inset 0 2px 0 rgba(255, 235, 150, 0.42),
+    inset 0 -2px 0 rgba(255, 235, 150, 0.32);
+  color: #f3e8ff;
+  font-size: 14px;
+  line-height: 1.62;
+  animation: inkReveal 0.45s ease-out both;
+}
+
+.scroll-manuscript p:first-of-type::first-letter {
+  float: left;
+  font-family: Georgia, serif;
+  font-size: 2.3em;
+  line-height: 0.85;
+  padding-right: 8px;
+  padding-top: 2px;
+  color: #ffe066;
+  text-shadow: 0 0 12px rgba(255, 224, 102, 0.45);
+  font-weight: 700;
+}
+
+.scroll-manuscript > * {
+  opacity: 0;
+  animation: inkReveal 0.42s ease-out forwards;
+}
+
+.scroll-manuscript > *:nth-child(1) { animation-delay: 0.05s; }
+.scroll-manuscript > *:nth-child(2) { animation-delay: 0.13s; }
+.scroll-manuscript > *:nth-child(3) { animation-delay: 0.21s; }
+.scroll-manuscript > *:nth-child(4) { animation-delay: 0.29s; }
+.scroll-manuscript > *:nth-child(n+5) { animation-delay: 0.36s; }
+
+@keyframes inkReveal {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
