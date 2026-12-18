@@ -8,6 +8,8 @@ import BeautyGuideSection from '../components/BeautyGuideSection';
 import RetroTrafficSection from '../components/RetroTrafficSection';
 import ManuscriptModal from '../components/ManuscriptModal';
 import { calculateNumerology } from '../utils/numerology';
+import ThemeIcon from '../components/ThemeIcon';
+
 
 
 const ZODIACS = [
@@ -34,17 +36,15 @@ const TOTEMS = [
 
 
 const TABS = [
-  { id: 'west', icon: '♈', title: 'Западный гороскоп', sub: 'Прогноз по знаку Зодиака' },
-  { id: 'east', icon: '🐉', title: 'Восточный гороскоп', sub: 'Оракул Ба Цзы и Тун Шу' },
-  { id: 'lunar', icon: '🌙', title: 'Луна и Стрижки', sub: 'Лунный день и Бьюти-гид' },
-  { id: 'bio', icon: '⚡', title: 'Биоритмы и Энергия', sub: 'Тонус тела и разума' },
-  { id: 'hours', icon: '⏳', title: 'Астро-часы суток', sub: 'Планетарный управитель' },
-  { id: 'advice', icon: '✨', title: 'Совет дня (3 ключа)', sub: 'Луна, Число и Солнце' },
-  { id: 'retro', icon: '🪐', title: 'Ретро-светофор', sub: 'Петли планет и дела' },
-  { id: 'love', icon: '💞', title: 'Энергия отношений', sub: 'Компас близости на сегодня' },
-  { id: 'numerology', icon: '🔢', title: 'Нумерология', sub: 'Путь судьбы, код имени и союз' },
-
-
+  { id: 'west', icon: <ThemeIcon name="aries" size={18} />, title: 'Западный гороскоп', sub: 'Прогноз по знаку Зодиака' },
+  { id: 'east', icon: <ThemeIcon name="dragon" size={18} />, title: 'Восточный гороскоп', sub: 'Оракул Ба Цзы и Тун Шу' },
+  { id: 'lunar', icon: <ThemeIcon name="moon" size={18} />, title: 'Луна и Стрижки', sub: 'Лунный день и Бьюти-гид' },
+  { id: 'bio', icon: <ThemeIcon name="fire" size={18} />, title: 'Биоритмы и Энергия', sub: 'Тонус тела и разума' },
+  { id: 'hours', icon: <ThemeIcon name="compass" size={18} />, title: 'Астро-часы суток', sub: 'Планетарный управитель' },
+  { id: 'advice', icon: <ThemeIcon name="star" size={18} />, title: 'Совет дня (3 ключа)', sub: 'Луна, Число и Солнце' },
+  { id: 'retro', icon: <ThemeIcon name="saturn" size={18} />, title: 'Ретро-светофор', sub: 'Петли планет и дела' },
+  { id: 'love', icon: <ThemeIcon name="heart" size={18} />, title: 'Энергия отношений', sub: 'Компас близости на сегодня' },
+  { id: 'numerology', icon: <ThemeIcon name="crystal" size={18} />, title: 'Нумерология', sub: 'Путь судьбы, код имени и союз' },
 ];
 
 const BREATH_PHASES = ['Вдох (4с)', 'Задержка (4с)', 'Выдох (4с)', 'Пауза (4с)'];
@@ -365,15 +365,16 @@ export default function MyDayScreen({ isClassic = false }) {
         <section>
           <button onClick={() => { setActiveTab(null); setModalScroll(null); setSetupModal(null); }} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>← Все инструменты раздела</button>
 
-          {activeTab === 'west' && (
+                    {activeTab === 'west' && (
             <section>
               <section style={{ ...crystalGlass, marginBottom: '12px', borderLeft: '3px solid #ffe066', padding: '12px 14px', fontSize: '13px', color: '#e2e8f0' }}>
-                <strong style={{ color: '#ffe066' }}>📅✨ Западный Гороскоп</strong> — Выберите ваш знак зодиака для просмотра актуального прогноза на сегодня
+                <strong style={{ color: '#ffe066' }}><ThemeIcon name="star" size={16} /> Западный Гороскоп</strong> — Выберите ваш знак зодиака для просмотра актуального прогноза на сегодня
               </section>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
                 {ZODIACS.map(([slug, ic, nm]) => (
                   <motion.button key={slug} type="button" whileTap={{ scale: 0.93 }} onClick={() => openZodiacCard(slug)} style={tileCard}>
-                    {!brokenIcons[slug] ? <img src={`${API_BASE}/static/images/zodiac/${slug}.webp`} alt={nm} onError={() => setBrokenIcons((p) => ({ ...p, [slug]: true }))} style={{ width: '84px', height: '84px', objectFit: 'contain' }} /> : <><span style={{ fontSize: '36px' }}>{ic}</span><span style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 600 }}>{nm}</span></>}
+                    <ThemeIcon name={slug} size={58} />
+                    <span style={{ fontSize: '12px', color: '#f3e8ff', fontWeight: 600, marginTop: '2px' }}>{nm}</span>
                   </motion.button>
                 ))}
               </section>
@@ -383,12 +384,13 @@ export default function MyDayScreen({ isClassic = false }) {
           {activeTab === 'east' && (
             <section>
               <section style={{ ...crystalGlass, marginBottom: '12px', borderLeft: '3px solid #ffe066', padding: '12px 14px', fontSize: '13px', color: '#e2e8f0' }}>
-                <strong style={{ color: '#ffe066' }}>🧧 Восточный Оракул Суток</strong> — Нажмите на тотем вашего года рождения для расчёта по системе Ба Цзы и Тун Шу
+                <strong style={{ color: '#ffe066' }}><ThemeIcon name="dragon" size={16} /> Восточный Оракул Суток</strong> — Нажмите на тотем вашего года рождения для расчёта по системе Ба Цзы и Тун Шу
               </section>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
                 {TOTEMS.map(([slug, imgSlug, ic, nm]) => (
                   <motion.button key={slug} type="button" whileTap={{ scale: 0.93 }} onClick={() => openTotemCard(slug)} style={tileCard}>
-                    {!brokenIcons[imgSlug] ? <img src={`${API_BASE}/static/images/zodiac/${imgSlug}.webp`} alt={nm} onError={() => setBrokenIcons((p) => ({ ...p, [imgSlug]: true }))} style={{ width: '84px', height: '84px', objectFit: 'contain' }} /> : <><span style={{ fontSize: '36px' }}>{ic}</span><span style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 600 }}>{nm}</span></>}
+                    <ThemeIcon name={imgSlug} size={58} />
+                    <span style={{ fontSize: '12px', color: '#f3e8ff', fontWeight: 600, marginTop: '2px' }}>{nm}</span>
                   </motion.button>
                 ))}
               </section>

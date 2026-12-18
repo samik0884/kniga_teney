@@ -1,8 +1,9 @@
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import './HelpKeeperScreen.css';
 import { KeeperGlossaryButton } from '../components/TermHint';
-
+import { getAppTheme, setAppTheme } from '../utils/theme';
 
 const cards = [
   {
@@ -68,11 +69,75 @@ const accentGlassStyle = {
 
 export default function HelpKeeperScreen({ onOpenClassic }) {
   const navigate = useNavigate();
+  const [appTheme, setAppThemeState] = useState(() => getAppTheme());
+
+  useEffect(() => {
+    const onTheme = (e) => setAppThemeState(e.detail?.theme || getAppTheme());
+    window.addEventListener('app_theme_changed', onTheme);
+    return () => window.removeEventListener('app_theme_changed', onTheme);
+  }, []);
+
+  const toggleTheme = (nextTheme) => {
+    setAppThemeState(setAppTheme(nextTheme));
+  };
 
   return (
     <div className="help-keeper-container">
-      <div className="help-keeper-header">
+      <div className="help-keeper-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <h1 className="help-keeper-title">Помощь Хранителя Книги Теней</h1>
+
+        <div
+          style={{
+            display: 'inline-flex',
+            gap: '6px',
+            padding: '4px',
+            borderRadius: '999px',
+            background: 'rgba(15, 11, 28, 0.72)',
+            border: '1px solid rgba(255, 255, 255, 0.14)',
+            marginTop: '8px',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => toggleTheme('neon')}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '5px 12px',
+              borderRadius: '999px',
+              border: 'none',
+              cursor: 'pointer',
+              fontSize: '12px',
+              fontWeight: 600,
+              background: appTheme === 'neon' ? 'rgba(192, 132, 252, 0.28)' : 'transparent',
+              color: appTheme === 'neon' ? '#f3e8ff' : '#94a3b8',
+            }}
+          >
+            <img src="/icons/neon/crystal.png" alt="" style={{ width: 16, height: 16 }} />
+            Неон
+          </button>
+          <button
+            type="button"
+            onClick={() => toggleTheme('gold')}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '5px 12px',
+              borderRadius: '999px',
+              border: 'none',
+              cursor: 'pointer',
+              fontSize: '12px',
+              fontWeight: 600,
+              background: appTheme === 'gold' ? 'rgba(251, 191, 36, 0.28)' : 'transparent',
+              color: appTheme === 'gold' ? '#fef08a' : '#94a3b8',
+            }}
+          >
+            <img src="/icons/gold/crown.png" alt="" style={{ width: 16, height: 16 }} />
+            Золото
+          </button>
+        </div>
       </div>
 
       <div className="bento-grid">
@@ -124,6 +189,6 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
           cursor: 'pointer',
         }}
       />
-     </div> 
+    </div>
   );
 }

@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { API_BASE } from '../config/api';
 import { initAdsgramScript, showRewardedAd } from '../utils/adsgram';
 import { isMagicFxEnabled, setMagicFxEnabled } from '../components/MagicEffectsLayer';
+import { getAppTheme, setAppTheme, getThemeIcon } from '../utils/theme';
+
 
 
 
@@ -25,6 +27,8 @@ export default function ProfileScreen({ onBack }) {
   const [toast, setToast] = useState('');
   const [saving, setSaving] = useState(false);
   const [fxOn, setFxOn] = useState(isMagicFxEnabled);
+  const [appTheme, setAppThemeState] = useState(() => getAppTheme());
+
 
 
   const savedLocal = JSON.parse(localStorage.getItem('user_birth_data') || '{}');
@@ -502,6 +506,42 @@ export default function ProfileScreen({ onBack }) {
               <section><strong style={{ fontSize: '13.5px', color: '#fef08a', display: 'block' }}>✨ Магия частиц и звёзд</strong><span style={{ fontSize: '11px', color: '#94a3b8' }}>Дымка, искры тапов и падающие звёзды</span></section>
               <span style={{ padding: '5px 12px', borderRadius: '99px', fontSize: '12px', fontWeight: 700, border: fxOn ? '1px solid #34d399' : '1px solid #64748b', color: fxOn ? '#34d399' : '#94a3b8' }}>{fxOn ? 'ВКЛ' : 'ВЫКЛ'}</span>
             </section>
+
+            <div style={{ padding: '12px', borderRadius: '14px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#e9d5ff', marginBottom: '8px' }}>
+                🎨 Оформление и стиль иконок
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => setAppThemeState(setAppTheme('neon'))}
+                  style={{
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                    padding: '10px 8px', borderRadius: '12px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600,
+                    background: appTheme === 'neon' ? 'rgba(192, 132, 252, 0.22)' : 'rgba(15, 11, 28, 0.6)',
+                    border: appTheme === 'neon' ? '1.5px solid #c084fc' : '1px solid rgba(255,255,255,0.12)',
+                    color: appTheme === 'neon' ? '#f3e8ff' : '#94a3b8',
+                  }}
+                >
+                  <img src="/icons/neon/crystal.png" alt="" style={{ width: 22, height: 22 }} />
+                  Неоновый Астрал
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAppThemeState(setAppTheme('gold'))}
+                  style={{
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                    padding: '10px 8px', borderRadius: '12px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600,
+                    background: appTheme === 'gold' ? 'rgba(251, 191, 36, 0.22)' : 'rgba(15, 11, 28, 0.6)',
+                    border: appTheme === 'gold' ? '1.5px solid #fbbf24' : '1px solid rgba(255,255,255,0.12)',
+                    color: appTheme === 'gold' ? '#fef08a' : '#94a3b8',
+                  }}
+                >
+                  <img src="/icons/gold/crown.png" alt="" style={{ width: 22, height: 22 }} />
+                  Золотой Гримуар
+                </button>
+              </div>
+            </div>
           </section>
         );
       })()}
