@@ -5,6 +5,8 @@ import './App.css';
 import { API_BASE } from './config/api';
 import { setGlobalAdFree } from './utils/adsgram';
 import { initAppTheme, getAppTheme } from './utils/theme';
+import ThemeIcon from './components/ThemeIcon';
+
 
 import useTelegramWebApp from './hooks/useTelegramWebApp';
 import MagicBackdrop from './components/MagicBackdrop';
@@ -143,18 +145,22 @@ function App() {
           background: 'rgba(9, 7, 16, 0.88)', backdropFilter: 'blur(8px)',
           borderBottom: '1px solid rgba(226, 194, 117, 0.25)'
         }}>
-          <button onClick={() => navigate(activeClassic ? '/my-day' : '/keeper-day')} style={{ ...topPill, cursor: 'pointer' }}>🌒 {lunarDay} л.д.</button>
+          <button onClick={() => navigate(activeClassic ? '/my-day' : '/keeper-day')} style={{ ...topPill, cursor: 'pointer' }}>
+            <ThemeIcon name="moon" size={16} /> {lunarDay} л.д.
+          </button>
           <button onClick={() => navigate('/profile')} style={{ ...topPill, overflow: 'visible', cursor: 'pointer' }}>
-            <span className="crystal-bob" style={{ fontSize: '15px', lineHeight: 1, margin: '-6px 2px -6px -2px' }}>💎</span> {crystals}
+            <span className="crystal-bob" style={{ display: 'inline-flex', lineHeight: 1, margin: '-4px 1px -4px -2px' }}>
+              <ThemeIcon name="crystal" size={18} />
+            </span> {crystals}
           </button>
           <button onClick={() => navigate('/profile')} style={{ ...topPill, cursor: 'pointer' }}>
-            {adFree ? '✨ Без рекл.' : '📢 Реклама'}
+            {adFree ? <><ThemeIcon name="shield" size={16} /> Без рекл.</> : <><ThemeIcon name="megaphone" size={16} /> Реклама</>}
           </button>
           <button
             onClick={() => toggleMode(!activeClassic)}
             style={{ ...topPill, borderColor: '#a78bfa', color: '#e9d5ff', cursor: 'pointer' }}
           >
-            {activeClassic ? '🔮 Хранитель' : '📖 Книга'}
+            {activeClassic ? <><ThemeIcon name="ball" size={16} /> Хранитель</> : <><ThemeIcon name="book" size={16} /> Книга</>}
           </button>
         </section>
       )}
