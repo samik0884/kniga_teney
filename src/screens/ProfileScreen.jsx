@@ -120,13 +120,13 @@ export default function ProfileScreen({ onBack }) {
     return () => clearTimeout(t);
   }, [adCooldown]);
 
-  const getRankName = (s) => {
-    if (s >= 30) return '👑 Смотритель Тайной Комнаты';
-    if (s >= 28) return '✨ Мастер Судеб';
-    if (s >= 21) return '🔮 Хранитель Тайн';
-    if (s >= 14) return '📜 Читающий Знамения';
-    if (s >= 7) return '🧭 Искатель Знаков';
-    return '🕯 Новичок Круга (Путь 30 дней)';
+  const getRankInfo = (s) => {
+    if (s >= 30) return { icon: 'crown', title: 'Смотритель Тайной Комнаты' };
+    if (s >= 28) return { icon: 'star', title: 'Мастер Судеб' };
+    if (s >= 21) return { icon: 'ball', title: 'Хранитель Тайн' };
+    if (s >= 14) return { icon: 'scroll', title: 'Читающий Знамения' };
+    if (s >= 7) return { icon: 'compass', title: 'Искатель Знаков' };
+    return { icon: 'candle', title: 'Новичок Круга (Путь 30 дней)' };
   };
 
   const handleWatchAdReward = async () => {
@@ -386,9 +386,12 @@ export default function ProfileScreen({ onBack }) {
       {toast && <div style={{ position: 'fixed', bottom: '84px', left: '50%', transform: 'translateX(-50%)', zIndex: 99, background: '#161224', border: '1px solid #facc15', color: '#fef08a', padding: '9px 16px', borderRadius: '12px', fontSize: '13px' }}>{toast}</div>}
 
       <div style={{ textAlign: 'center', marginBottom: '14px' }}>
-        <span style={{ fontSize: '19px', fontWeight: 700, color: '#facc15' }}>
-                    {tab === 'sanctum' ? '🔮 Святилище Посвящённых' : tab === 'saros' ? '🌀 Колесо Сароса' : tab === 'shop' ? '💎 Магазин Кристаллов' : tab === 'referrals' ? '🤝 Круг Посвящённых' : '👤 Профиль Хранителя'}
-
+        <span style={{ fontSize: '19px', fontWeight: 700, color: '#facc15', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          {tab === 'sanctum' ? <><ThemeIcon name="ball" size={21} /> Святилище Посвящённых</>
+            : tab === 'saros' ? <><ThemeIcon name="north_node" size={21} /> Колесо Сароса</>
+            : tab === 'shop' ? <><ThemeIcon name="crystal" size={21} /> Магазин Кристаллов</>
+            : tab === 'referrals' ? <><ThemeIcon name="handshake" size={21} /> Круг Посвящённых</>
+            : <><ThemeIcon name="profile" size={21} /> Профиль Хранителя</>}
         </span>
         {tab === 'sanctum' && (
           <p style={{ margin: '6px 0 0', fontSize: '12px', color: '#cbd5e1' }}>
@@ -430,8 +433,13 @@ export default function ProfileScreen({ onBack }) {
             {adCountdown > 0 && <section style={{ ...glass, textAlign: 'center', borderColor: '#ffe066', color: '#fef08a', fontWeight: 700 }}>📺 Эфир Adsgram: осталось {adCountdown} сек...</section>}
 
             <section style={glass}>
-              <p style={{ display: 'flex', justifyContent: 'space-between', margin: '0 0 4px', fontWeight: 700, color: '#facc15' }}><span>🕯 Алтарь Посвящения</span><span>{orderState.streak || 0} / 30 дн.</span></p>
-              <p style={{ margin: '0 0 8px', fontSize: '12px', color: '#a78bfa' }}>Титул: {getRankName(orderState.streak || 0)}</p>
+              <p style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0 0 4px', fontWeight: 700, color: '#facc15' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="brazier" size={18} /> Алтарь Посвящения</span>
+                <span>{orderState.streak || 0} / 30 дн.</span>
+              </p>
+              <p style={{ margin: '0 0 8px', fontSize: '12px', color: '#a78bfa', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                Титул: <ThemeIcon name={getRankInfo(orderState.streak || 0).icon} size={15} /> {getRankInfo(orderState.streak || 0).title}
+              </p>
               <section style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '10px' }}>
                 {Object.entries(MILESTONES).map(([d, [, lbl]]) => (
                   <span key={d} style={{ fontSize: '10px', padding: '2px 6px', borderRadius: '8px', border: '1px solid rgba(226,194,117,0.25)', color: claimed.includes(Number(d)) ? '#6ee7b7' : '#cbd5e1', textDecoration: claimed.includes(Number(d)) ? 'line-through' : 'none' }}>{claimed.includes(Number(d)) ? `✓ ${lbl}` : lbl}</span>
@@ -442,24 +450,24 @@ export default function ProfileScreen({ onBack }) {
                 <section style={{ padding: '10px', borderRadius: '12px', background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.45)', marginBottom: '10px' }}>
                   <p style={{ margin: '0 0 8px', fontSize: '12px', color: '#fca5a5', textAlign: 'center' }}>❄️ Огонь угас вчера! Спаси серию ({orderState.streak} дн.):</p>
                   <section style={{ display: 'flex', gap: '8px' }}>
-                    <button onClick={() => handleRestoreStreak('ad')} style={{ ...goldBtn, flex: 1, padding: '8px', fontSize: '12px' }}>🎬 За 1 рекламу</button>
-                    <button onClick={() => handleRestoreStreak('crystals')} style={{ ...goldBtn, flex: 1, padding: '8px', fontSize: '12px' }}>💎 За 5 💎</button>
+                    <button onClick={() => handleRestoreStreak('ad')} style={{ ...goldBtn, flex: 1, padding: '8px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><ThemeIcon name="megaphone" size={14} /> За 1 рекламу</button>
+                    <button onClick={() => handleRestoreStreak('crystals')} style={{ ...goldBtn, flex: 1, padding: '8px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><ThemeIcon name="crystal" size={14} /> За 5</button>
                   </section>
                 </section>
               ) : !checkedToday ? (
                 <button onClick={handleCheckin} style={goldBtn}>
-                  <span style={{ display: 'block', fontSize: '14px' }}>🔥 Зажечь огонь дня</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px' }}><ThemeIcon name="fire" size={17} /> Зажечь огонь дня</span>
                   <span style={{ display: 'block', fontSize: '11px', color: '#e2c275', fontWeight: 400, marginTop: '2px' }}>
-                    Отметка в календаре + доступ к добыче 💎 за просмотр рекламы
+                    Отметка в календаре + доступ к добыче кристаллов за просмотр рекламы
                   </span>
                 </button>
               ) : (
                 <section style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <section style={{ padding: '8px 10px', borderRadius: '10px', background: 'rgba(13,10,22,0.65)', border: '1px solid rgba(255,224,102,0.28)' }}>
-                    <p style={{ margin: '0 0 6px', fontSize: '11.5px', display: 'flex', justifyContent: 'space-between', color: '#fef08a' }}>
-                      <span>📺 Эфиры сегодня: <strong>{adsDone} / 10</strong></span>
-                      <span style={{ color: '#38bdf8' }}>
-                        {adsDone >= 10 ? '✨ Добыча завершена' : `До 💎: ${5 - (adsDone % 5)} эфир(а)`}
+                    <p style={{ margin: '0 0 6px', fontSize: '11.5px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#fef08a' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="megaphone" size={14} /> Эфиры сегодня: <strong>{adsDone} / 10</strong></span>
+                      <span style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        {adsDone >= 10 ? '✨ Добыча завершена' : <>До <ThemeIcon name="crystal" size={13} />: {5 - (adsDone % 5)} эфир(а)</>}
                       </span>
                     </p>
                     <section style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: '3px' }}>
@@ -477,7 +485,7 @@ export default function ProfileScreen({ onBack }) {
                   </section>
 
                   <button onClick={handleWatchAdReward} disabled={adCooldown > 0 || adsDone >= 10} style={{ ...goldBtn, opacity: adsDone >= 10 ? 0.65 : 1 }}>
-                    {adsDone >= 10 ? '✅ Суточный лимит эфиров (10/10) исчерпан' : adCooldown > 0 ? `⏳ Восстановление эфира: ${adCooldown} сек...` : `🎬 Смотреть эфир (${adsDone}/10)`}
+                    {adsDone >= 10 ? '✅ Суточный лимит эфиров (10/10) исчерпан' : adCooldown > 0 ? `⏳ Восстановление эфира: ${adCooldown} сек...` : <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="megaphone" size={17} /> Смотреть эфир ({adsDone}/10)</span>}
                   </button>
                 </section>
               )}
@@ -490,29 +498,31 @@ export default function ProfileScreen({ onBack }) {
                   const isClaimed = claimed.includes(d);
                   return (
                     <span key={d} onClick={() => ms && notify(`${ms[1]} ${isClaimed ? '(уже получено)' : '(одноразовая веха)'}`)} style={{ height: '28px', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: ms && !done ? '9.5px' : '10.5px', cursor: ms ? 'pointer' : 'default', background: done ? 'rgba(250,204,21,0.28)' : ms ? 'rgba(167,139,250,0.14)' : 'rgba(255,255,255,0.05)', border: `1px solid ${done ? '#e2c275' : ms ? 'rgba(226,194,117,0.45)' : 'rgba(255,255,255,0.08)'}`, color: '#fef08a', fontWeight: done || ms ? 700 : 400 }}>
-                      {done ? '🔥' : ms ? (isClaimed ? '✓' : ms[0]) : d}
+                      {done ? <ThemeIcon name="fire" size={14} /> : ms ? (isClaimed ? '✓' : ms[0]) : d}
                     </span>
                   );
                 })}
               </section>
               <button onClick={() => setTab('sanctum')} style={{ width: '100%', marginTop: '12px', padding: '12px', borderRadius: '12px', cursor: 'pointer', background: 'rgba(108,92,231,0.25)', border: '1px solid #facc15', color: '#fef08a', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }}>
                 <span>
-                  <strong style={{ display: 'block', fontSize: '13.5px' }}>🔮 Тайная Комната (10 ритуалов)</strong>
-                  <span style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 400 }}>+ Дар усиления кристаллов 💎 (с 30-го дня)</span>
+                  <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px' }}><ThemeIcon name="ball" size={18} /> Тайная Комната (10 ритуалов)</strong>
+                  <span style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 400 }}>+ Дар усиления кристаллов (с 30-го дня)</span>
                 </span>
-                <span>{isSanctumUnlocked ? '🗝️' : '🔒'}</span>
+                <ThemeIcon name={isSanctumUnlocked ? 'key' : 'lock'} size={20} />
               </button>
-
             </section>
 
             <section onClick={() => { const next = !fxOn; setFxOn(next); setMagicFxEnabled(next); notify(next ? '✨ Магия частиц включена' : '🌙 Спокойный экран включён'); }} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}>
-              <section><strong style={{ fontSize: '13.5px', color: '#fef08a', display: 'block' }}>✨ Магия частиц и звёзд</strong><span style={{ fontSize: '11px', color: '#94a3b8' }}>Дымка, искры тапов и падающие звёзды</span></section>
+              <section>
+                <strong style={{ fontSize: '13.5px', color: '#fef08a', display: 'flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="star" size={16} /> Магия частиц и звёзд</strong>
+                <span style={{ fontSize: '11px', color: '#94a3b8' }}>Дымка, искры тапов и падающие звёзды</span>
+              </section>
               <span style={{ padding: '5px 12px', borderRadius: '99px', fontSize: '12px', fontWeight: 700, border: fxOn ? '1px solid #34d399' : '1px solid #64748b', color: fxOn ? '#34d399' : '#94a3b8' }}>{fxOn ? 'ВКЛ' : 'ВЫКЛ'}</span>
             </section>
 
             <div style={{ padding: '12px', borderRadius: '14px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#e9d5ff', marginBottom: '8px' }}>
-                🎨 Оформление и стиль иконок
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#e9d5ff', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <ThemeIcon name="palette" size={16} /> Оформление и стиль иконок
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <button
@@ -649,48 +659,48 @@ export default function ProfileScreen({ onBack }) {
       {tab === 'shop' && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
           <p style={{ margin: 0, fontSize: '12px', color: '#cbd5e1', textAlign: 'center', lineHeight: 1.4 }}>
-            Кристаллы 💎 открывают PDF-книги Судьбы, Матрицу, слоты Круга и снимают 12-часовые печати Оракула
+            Кристаллы <ThemeIcon name="crystal" size={14} /> открывают PDF-книги Судьбы, Матрицу, слоты Круга и снимают 12-часовые печати Оракула
           </p>
 
           <label style={{ ...glass, display: 'flex', alignItems: 'center', gap: '10px', borderColor: isGiftMode ? '#f472b6' : 'rgba(244,114,182,0.35)', background: isGiftMode ? 'rgba(244,114,182,0.16)' : glass.background, cursor: 'pointer' }}>
             <input type="checkbox" checked={isGiftMode} onChange={(e) => setIsGiftMode(e.target.checked)} style={{ width: '18px', height: '18px', accentColor: '#f472b6', cursor: 'pointer' }} />
-            <span><strong style={{ display: 'block', fontSize: '13px', color: '#f9a8d4' }}>🎁 Купить в подарок другу</strong><span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1' }}>Бот пришлёт подарочную ссылку для Stars-пакетов</span></span>
+            <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#f9a8d4' }}><ThemeIcon name="gift" size={16} /> Купить в подарок другу</strong><span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1' }}>Бот пришлёт подарочную ссылку для Stars-пакетов</span></span>
           </label>
 
-          <strong style={{ fontSize: '12px', color: '#34d399', letterSpacing: '0.4px' }}>🔥 СПЕЦПРЕДЛОЖЕНИЯ И АРТЕФАКТЫ</strong>
+          <strong style={{ fontSize: '12px', color: '#34d399', letterSpacing: '0.4px', display: 'flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="fire" size={14} /> СПЕЦПРЕДЛОЖЕНИЯ И АРТЕФАКТЫ</strong>
           <button onClick={() => buyWithStars('starter_pack')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: 'rgba(52,211,153,0.5)' }}>
-            <span><strong style={{ display: 'block', fontSize: '13.5px', color: '#6ee7b7' }}>🎒 Стартовый Набор Путника <span style={{ fontSize: '10px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(52,211,153,0.2)' }}>АКЦИЯ</span></strong><span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1' }}>25 💎 + 3 дня без рекламы</span></span>
+            <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#6ee7b7' }}><ThemeIcon name="chest" size={18} /> Стартовый Набор Путника <span style={{ fontSize: '10px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(52,211,153,0.2)' }}>АКЦИЯ</span></strong><span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1' }}>25 💎 + 3 дня без рекламы</span></span>
             <strong style={{ color: '#ffe066', fontSize: '14px' }}>50 ⭐</strong>
           </button>
           <button onClick={() => buyArtifact('sanctum_key_24h')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: 'rgba(250,204,21,0.4)' }}>
-            <span><strong style={{ display: 'block', fontSize: '13.5px', color: '#fef08a' }}>🗝️ Ключ в Тайную Комнату (24ч)</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>Открывает все 10 ритуалов Святилища на сутки</span></span>
+            <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#fef08a' }}><ThemeIcon name="key" size={18} /> Ключ в Тайную Комнату (24ч)</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>Открывает все 10 ритуалов Святилища на сутки</span></span>
             <strong style={{ color: '#38bdf8', fontSize: '14px' }}>20 💎</strong>
           </button>
           <button onClick={() => buyArtifact('circle_slot')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer' }}>
-            <span><strong style={{ display: 'block', fontSize: '13.5px', color: '#f9a8d4' }}>💞 Слот +1 в Круг Близких</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>Сейчас доступно мест: {circleSlots}</span></span>
+            <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#f9a8d4' }}><ThemeIcon name="heart" size={18} /> Слот +1 в Круг Близких</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>Сейчас доступно мест: {circleSlots}</span></span>
             <strong style={{ color: '#38bdf8', fontSize: '14px' }}>3 💎</strong>
           </button>
 
-          <strong style={{ fontSize: '12px', color: '#ffe066', letterSpacing: '0.4px', marginTop: '2px' }}>💎 ЗАПАС КРИСТАЛЛОВ</strong>
+          <strong style={{ fontSize: '12px', color: '#ffe066', letterSpacing: '0.4px', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="crystal" size={14} /> ЗАПАС КРИСТАЛЛОВ</strong>
           {[
-            ['crystals_30', '🔹 30 Кристаллов', 'Книга по Акции Дня или 15 печатей', '100 ⭐', null],
-            ['crystals_70', '🔮 70 Кристаллов', 'Полная персональная PDF-книга Судьбы', '200 ⭐', 'ХИТ • +10 💎'],
-            ['crystals_180', '👑 180 Кристаллов', 'Максимальный запас на книги и расклады', '450 ⭐', 'ВЫГОДА 25%'],
-          ].map(([id, title, sub, price, badge]) => (
+            ['crystals_30', 'crystal', '30 Кристаллов', 'Книга по Акции Дня или 15 печатей', '100 ⭐', null],
+            ['crystals_70', 'money_bag', '70 Кристаллов', 'Полная персональная PDF-книга Судьбы', '200 ⭐', 'ХИТ • +10 💎'],
+            ['crystals_180', 'crown', '180 Кристаллов', 'Максимальный запас на книги и расклады', '450 ⭐', 'ВЫГОДА 25%'],
+          ].map(([id, iconName, title, sub, price, badge]) => (
             <button key={id} onClick={() => buyWithStars(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(250,204,21,0.45)' : 'rgba(255,255,255,0.15)' }}>
-              <span><strong style={{ display: 'block', fontSize: '13.5px', color: '#fef08a' }}>{title} {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(250,204,21,0.2)', color: '#ffe066' }}>{badge}</span>}</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span></span>
+              <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#fef08a' }}><ThemeIcon name={iconName} size={18} /> {title} {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(250,204,21,0.2)', color: '#ffe066' }}>{badge}</span>}</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span></span>
               <strong style={{ color: '#ffe066', fontSize: '14px' }}>{price}</strong>
             </button>
           ))}
 
-          <strong style={{ fontSize: '12px', color: '#c084fc', letterSpacing: '0.4px', marginTop: '2px' }}>🛡️ ЗАЩИТА ОТ РЕКЛАМЫ</strong>
+          <strong style={{ fontSize: '12px', color: '#c084fc', letterSpacing: '0.4px', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="shield" size={14} /> ЗАЩИТА ОТ РЕКЛАМЫ</strong>
           {[
-            ['noads_1m', '🛡️ Без рекламы на 1 месяц', 'Комфортное чтение всех свитков 30 дней', '100 ⭐', null],
-            ['noads_6m', '✨ Без рекламы на 6 месяцев', 'Лучший баланс цены и комфорта на полгода', '200 ⭐', 'ХИТ • -65%'],
-            ['noads_1y', '👑 Без рекламы на 1 год', 'Свободный доступ без ожидания на 365 дней', '300 ⭐', 'МАКСИМУМ'],
-          ].map(([id, title, sub, price, badge]) => (
+            ['noads_1m', 'shield', 'Без рекламы на 1 месяц', 'Комфортное чтение всех свитков 30 дней', '100 ⭐', null],
+            ['noads_6m', 'star', 'Без рекламы на 6 месяцев', 'Лучший баланс цены и комфорта на полгода', '200 ⭐', 'ХИТ • -65%'],
+            ['noads_1y', 'crown', 'Без рекламы на 1 год', 'Свободный доступ без ожидания на 365 дней', '300 ⭐', 'МАКСИМУМ'],
+          ].map(([id, iconName, title, sub, price, badge]) => (
             <button key={id} onClick={() => buyWithStars(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(192,132,252,0.5)' : 'rgba(167,139,250,0.25)' }}>
-              <span><strong style={{ display: 'block', fontSize: '13.5px', color: '#e9d5ff' }}>{title} {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(192,132,252,0.22)', color: '#e9d5ff' }}>{badge}</span>}</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span></span>
+              <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#e9d5ff' }}><ThemeIcon name={iconName} size={18} /> {title} {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(192,132,252,0.22)', color: '#e9d5ff' }}>{badge}</span>}</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span></span>
               <strong style={{ color: '#ffe066', fontSize: '14px' }}>{price}</strong>
             </button>
           ))}
