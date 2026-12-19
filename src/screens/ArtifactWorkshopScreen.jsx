@@ -4,6 +4,8 @@ import { API_BASE } from '../config/api';
 import PersonPresetSelector from '../components/shared/PersonPresetSelector';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import ThemeIcon from '../components/ThemeIcon';
+
 
 
 const METALS = [
@@ -47,12 +49,12 @@ const METHODS = [
 ];
 
 const WORKSHOP_TILES = [
-  { id: 'sigil', title: 'Мастерская Сигил', sub: 'Ювелирные обои 1080×1920 и Код Судьбы', icon: '🛡️' },
-  { id: 'tea', title: 'Чайный алхимик', sub: 'Рецепт напитка и трав под стихию', icon: '🍵' },
-  { id: 'stones', title: 'Камни-талисманы', sub: 'Подбор минералов по натальной карте', icon: '💎' },
-  { id: 'candles', title: 'Магия свечей', sub: 'Огненный ритуал намерения', icon: '🕯️' },
-  { id: 'money', title: 'Денежный код', sub: 'Нумерологический код богатства', icon: '💰' },
-  { id: 'ward', title: 'Рунический оберег', sub: 'Скандинавская формула защиты', icon: 'ᚱ' },
+  { id: 'sigil', title: 'Мастерская Сигил', sub: 'Ювелирные обои 1080×1920 и Код Судьбы', iconName: 'amulet' },
+  { id: 'tea', title: 'Чайный алхимик', sub: 'Рецепт напитка и трав под стихию', iconName: 'tea' },
+  { id: 'stones', title: 'Камни-талисманы', sub: 'Подбор минералов по натальной карте', iconName: 'crystal' },
+  { id: 'candles', title: 'Магия свечей', sub: 'Огненный ритуал намерения', iconName: 'candle' },
+  { id: 'money', title: 'Денежный код', sub: 'Нумерологический код богатства', iconName: 'money_bag' },
+  { id: 'ward', title: 'Рунический оберег', sub: 'Скандинавская формула защиты', iconName: 'runes' },
 ];
 
 export default function ArtifactWorkshopScreen({ onBack }) {
@@ -216,15 +218,18 @@ export default function ArtifactWorkshopScreen({ onBack }) {
                 ← Назад
               </button>
             )}
-            <strong style={{ fontSize: '18px', color: '#ffe066' }}>🛡️ Мастерская Талисманов</strong>
+            <strong style={{ fontSize: '18px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="shield" size={20} /> Мастерская Талисманов</strong>
             <span style={{ width: '50px' }} />
           </section>
 
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {WORKSHOP_TILES.map((t, idx) => (
               <motion.button key={t.id} whileTap={{ scale: 0.96 }} onClick={() => { setActiveTab(t.id); setResult(null); setSendStatus(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...crystalGlass, gridColumn: idx === 0 ? '1 / -1' : 'auto', textAlign: 'left', cursor: 'pointer' }}>
-                <strong style={{ fontSize: '15px', color: '#fef08a', display: 'block' }}>{t.icon} {t.title}</strong>
-                <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.72)', display: 'block', marginTop: '3px' }}>{t.sub}</span>
+                <strong style={{ fontSize: '15px', color: '#fef08a', display: 'flex', alignItems: 'center', gap: '7px' }}>
+                  <ThemeIcon name={t.iconName} size={20} />
+                  <span>{t.title}</span>
+                </strong>
+                <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.72)', display: 'block', marginTop: '4px' }}>{t.sub}</span>
               </motion.button>
             ))}
           </section>

@@ -7,11 +7,14 @@ import PersonPresetSelector from '../components/shared/PersonPresetSelector';
 import CityAutocompleteInput from '../components/shared/CityAutocompleteInput';
 import ManuscriptModal from '../components/ManuscriptModal';
 import { KidsStarSvg } from '../components/SacredSealsSvg';
+import ThemeIcon from '../components/ThemeIcon';
+
+
 
 
 const TILES = [
-  { id: 'synastry', title: 'Синастрия', sub: 'Наложение двух Радиксов и аспекты', icon: '💞' },
-  { id: 'kids', title: 'Детский гороскоп', sub: 'Таланты, характер и сказка судьбы', icon: '🌟' },
+  { id: 'synastry', title: 'Синастрия', sub: 'Наложение двух Радиксов и аспекты', iconName: 'heart' },
+  { id: 'kids', title: 'Детский гороскоп', sub: 'Таланты, характер и сказка судьбы', iconName: 'star' },
 ];
 
 const SYNASTRY_HINTS = {
@@ -294,14 +297,14 @@ export default function RelationshipsScreen({ onBack }) {
                 ← Назад
               </button>
             )}
-            <strong style={{ fontSize: '19px', color: '#ffe066' }}>❤️ Отношения</strong>
+            <strong style={{ fontSize: '19px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="heart" size={20} /> Отношения</strong>
             <span style={{ width: '50px' }} />
           </section>
 
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {TILES.map((t) => (
               <motion.button key={t.id} whileTap={{ scale: 0.96 }} onClick={() => openTool(t.id)} style={{ ...crystalGlass, textAlign: 'left', cursor: 'pointer' }}>
-                <span style={{ fontSize: '22px', display: 'block', marginBottom: '4px' }}>{t.icon}</span>
+                <span style={{ display: 'block', marginBottom: '6px' }}><ThemeIcon name={t.iconName} size={26} /></span>
                 <strong style={{ fontSize: '14px', color: '#fff', display: 'block' }}>{t.title}</strong>
                 <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.72)' }}>{t.sub}</span>
               </motion.button>
