@@ -439,3 +439,28 @@ body.theme-gold .app-content [style*="c4b5fd"],
 body.theme-gold .app-content [style*="f3e8ff"] {
   color: #4a3860 !important;
 }
+/* =========================================================
+   ЧИТАЕМОСТЬ ВНУТРИ СВИТКОВ И КАРТОЧЕК БА ЦЗЫ В СВЕТЛОЙ ТЕМЕ
+   ========================================================= */
+body.theme-gold .scroll-manuscript,
+body.theme-gold .scroll-manuscript * {
+  color: #2b1d0e !important;
+  text-shadow: none !important;
+}
+
+body.theme-gold .scroll-manuscript strong,
+body.theme-gold .scroll-manuscript b,
+body.theme-gold .scroll-manuscript h1,
+body.theme-gold .scroll-manuscript h2,
+body.theme-gold .scroll-manuscript h3,
+body.theme-gold .scroll-manuscript h4 {
+  color: #8a5d0b !important;
+}
+
+body.theme-gold .app-content section[style*="rgba(18, 13, 30"],
+body.theme-gold .app-content section[style*="rgba(18,13,30"],
+body.theme-gold .app-content section[style*="rgba(16,12,28"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 242, 255, 0.48) 100%) !important;
+  border-color: rgba(180, 125, 20, 0.35) !important;
+  color: #241734 !important;
+}
