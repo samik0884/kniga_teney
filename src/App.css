@@ -480,3 +480,58 @@ body.theme-gold .app-content [style*="f87171"],
 body.theme-gold .app-content [style*="fda4af"] {
   color: #991b1b !important;
 }
+/* =========================================================
+   СВЕТЛЫЕ КНОПКИ «НА СЕГОДНЯ» / «СЕГОДНЯ» В МОДАЛКАХ И ФОРМАХ
+   ========================================================= */
+body.theme-gold button[style*="rgba(13, 10, 22"],
+body.theme-gold button[style*="rgba(13,10,22"] {
+  background: #ffffff !important;
+  border: 1px solid rgba(180, 125, 20, 0.45) !important;
+  color: #8a5d0b !important;
+  font-weight: 600 !important;
+}
+/* =========================================================
+   КОНТРАСТ АСТРО-СХЕМ (МАТРИЦА, СОЛЯР, ФИНАНСЫ, КАРМА) В СВЕТЛОЙ ТЕМЕ
+   ========================================================= */
+body.theme-gold .app-content svg circle[fill="#0d0a14"],
+body.theme-gold .app-content svg circle[fill="#161224"],
+body.theme-gold .app-content svg circle[fill="#18122b"],
+body.theme-gold .app-content svg circle[fill="#1a1330"],
+body.theme-gold .app-content svg circle[fill*="rgba(16, 12, 28"],
+body.theme-gold .app-content svg ellipse[fill*="rgba(16, 12, 28"] {
+  fill: #fffdf9 !important;
+}
+
+body.theme-gold .app-content svg text[fill="#cbd5e1"],
+body.theme-gold .app-content svg text[fill="#94a3b8"],
+body.theme-gold .app-content svg text[fill="#e9d5ff"],
+body.theme-gold .app-content svg text[fill="#f9a8d4"],
+body.theme-gold .app-content svg text[fill="#fbcfe8"] {
+  fill: #241734 !important;
+}
+
+body.theme-gold .app-content svg text[fill="#ffe066"],
+body.theme-gold .app-content svg text[fill="#fef08a"],
+body.theme-gold .app-content svg text[fill="#fbbf24"] {
+  fill: #8a5d0b !important;
+}
+
+body.theme-gold .app-content svg text[fill="#a78bfa"],
+body.theme-gold .app-content svg text[fill="#7dd3fc"],
+body.theme-gold .app-content svg text[fill="#38bdf8"] {
+  fill: #5b21b6 !important;
+}
+
+body.theme-gold .app-content svg text[fill="#6ee7b7"] {
+  fill: #065f46 !important;
+}
+
+body.theme-gold .app-content svg polygon[stroke="#ffe066"],
+body.theme-gold .app-content svg line[stroke="#ffe066"] {
+  stroke: #b47d14 !important;
+}
+
+body.theme-gold .app-content svg line[stroke*="rgba(255,255,255"] {
+  stroke: rgba(88, 60, 125, 0.25) !important;
+}
+natal_graph.js
