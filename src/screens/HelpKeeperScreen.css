@@ -17,9 +17,9 @@
 .help-keeper-title {
   font-size: 20px;
   font-weight: 700;
-  color: #ffe066;
-  text-shadow: 0 2px 16px rgba(255, 224, 102, 0.45);
+  color: var(--accent-title);
   margin: 0;
+  text-align: center;
 }
 
 .bento-grid {
@@ -48,14 +48,17 @@
 .bento-card h3 {
   font-size: 16px;
   font-weight: 700;
-  color: #fff;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  color: var(--text-primary);
   margin: 0 0 6px 0;
+}
+
+body.theme-neon .bento-card h3 {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .bento-card p {
   font-size: 12.5px;
-  color: rgba(243, 232, 255, 0.85);
+  color: var(--text-secondary);
   line-height: 1.38;
   margin: 0 0 12px 0;
 }
@@ -63,14 +66,14 @@
 .bento-action {
   font-size: 12.5px;
   font-weight: 700;
-  color: #ffe066;
+  color: var(--accent-primary);
 }
 
 .open-full-book-btn {
   width: 100%;
   padding: 16px;
   border-radius: 22px;
-  color: #ffe066;
+  color: var(--btn-text);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;

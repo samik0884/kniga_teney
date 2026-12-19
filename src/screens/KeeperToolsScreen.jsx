@@ -5,6 +5,7 @@ import { API_BASE } from '../config/api';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import ManuscriptModal from '../components/ManuscriptModal';
 import { KeeperGlossaryButton } from '../components/TermHint';
+import { getAppTheme } from '../utils/theme';
 
 
 function detectSign(dateStr) {
@@ -305,46 +306,72 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
     a.click();
     setSendMsg('📲 Обои сохранены на устройство!');
   };
-  const crystalGlass = {
-    background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 100%)',
-    backdropFilter: 'blur(5px)',
-    WebkitBackdropFilter: 'blur(5px)',
-    borderTop: '1px solid rgba(255, 255, 255, 0.52)',
-    borderLeft: '1px solid rgba(255, 255, 255, 0.38)',
-    borderRight: '1px solid rgba(255, 255, 255, 0.12)',
-    borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
-    borderRadius: '18px',
-    padding: '15px',
-    boxShadow: '0 18px 36px -8px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45)',
-  };
+  
+  const isGold = getAppTheme() === 'gold';
+  const titleColor = isGold ? '#8a5d0b' : '#7dd3fc';
+  const subTextColor = isGold ? '#4a3860' : '#cbd5e1';
 
-  const field = {
-    width: '100%', background: 'rgba(13, 10, 22, 0.72)', border: '1px solid rgba(226, 194, 117, 0.35)',
-    borderRadius: '10px', padding: '10px', color: '#fff', fontSize: '13.5px', boxSizing: 'border-box',
-  };
+  const crystalGlass = isGold
+    ? {
+        background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 242, 255, 0.86) 100%)',
+        border: '1px solid rgba(180, 125, 20, 0.30)',
+        borderRadius: '18px',
+        padding: '15px',
+        color: '#241734',
+        boxShadow: '0 10px 26px -6px rgba(88, 60, 125, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
+      }
+    : {
+        background: 'linear-gradient(135deg, rgba(30, 25, 65, 0.72) 0%, rgba(16, 13, 38, 0.82) 100%)',
+        borderTop: '1px solid rgba(56, 189, 248, 0.45)',
+        borderLeft: '1px solid rgba(168, 85, 247, 0.38)',
+        borderRight: '1px solid rgba(255, 255, 255, 0.10)',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.10)',
+        borderRadius: '18px',
+        padding: '15px',
+        color: '#f4f1ff',
+        boxShadow: '0 16px 34px -8px rgba(0, 0, 0, 0.68), inset 0 1px 1px rgba(56, 189, 248, 0.22)',
+      };
 
-  const goldBtn = {
-    width: '100%', padding: '12px', borderRadius: '12px',
-    borderTop: '1px solid rgba(255, 235, 150, 0.75)', borderLeft: '1px solid rgba(255, 235, 150, 0.5)',
-    borderRight: '1px solid rgba(255, 255, 255, 0.1)', borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-    background: 'linear-gradient(135deg, rgba(255,224,102,0.24), rgba(168,85,247,0.3))',
-    color: '#fef08a', fontWeight: 700, fontSize: '14px', cursor: 'pointer',
-  };
+  const field = isGold
+    ? {
+        width: '100%', background: '#ffffff', border: '1px solid rgba(180, 125, 20, 0.42)',
+        borderRadius: '10px', padding: '10px', color: '#241734', fontSize: '13.5px', boxSizing: 'border-box',
+      }
+    : {
+        width: '100%', background: 'rgba(13, 10, 28, 0.78)', border: '1px solid rgba(56, 189, 248, 0.4)',
+        borderRadius: '10px', padding: '10px', color: '#fff', fontSize: '13.5px', boxSizing: 'border-box',
+      };
+
+  const goldBtn = isGold
+    ? {
+        width: '100%', padding: '12px', borderRadius: '12px',
+        border: '1px solid rgba(180, 125, 20, 0.52)',
+        background: 'linear-gradient(135deg, rgba(245, 196, 81, 0.35), rgba(192, 132, 252, 0.25))',
+        color: '#784f08', fontWeight: 700, fontSize: '14px', cursor: 'pointer',
+      }
+    : {
+        width: '100%', padding: '12px', borderRadius: '12px',
+        borderTop: '1px solid rgba(56, 189, 248, 0.75)', borderLeft: '1px solid rgba(232, 121, 249, 0.5)',
+        borderRight: '1px solid rgba(255, 255, 255, 0.1)', borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+        background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.32))',
+        color: '#e0f2fe', fontWeight: 700, fontSize: '14px', cursor: 'pointer',
+      };
 
   const renderBookBridge = (text) => (
     <button
       onClick={onOpenClassic}
-      style={{ ...crystalGlass, width: '100%', marginTop: '14px', textAlign: 'center', borderColor: 'rgba(167,139,250,0.45)', color: '#e9d5ff', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}
+      style={{ ...crystalGlass, width: '100%', marginTop: '14px', textAlign: 'center', borderColor: isGold ? 'rgba(124, 58, 237, 0.35)' : 'rgba(167,139,250,0.45)', color: isGold ? '#6d28d9' : '#e9d5ff', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}
     >
       📖 {text} →
     </button>
   );
 
   return (
-    <section style={{ padding: '14px 14px 40px', color: '#fff' }}>
-      <button onClick={() => navigate('/')} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '14px', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>
+    <section style={{ padding: '14px 14px 40px', color: isGold ? '#241734' : '#fff' }}>
+      <button onClick={() => navigate('/')} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '14px', color: titleColor, fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>
         ← Вернуться к Хранителю
       </button>
+
 
       {tool === 'day' && (
         <section>

@@ -54,25 +54,6 @@ const cards = [
   },
 ];
 
-const glassStyle = {
-  background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 100%)',
-  backdropFilter: 'blur(5px)',
-  WebkitBackdropFilter: 'blur(5px)',
-  borderTop: '1px solid rgba(255, 255, 255, 0.55)',
-  borderLeft: '1px solid rgba(255, 255, 255, 0.4)',
-  borderRight: '1px solid rgba(255, 255, 255, 0.12)',
-  borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
-  boxShadow: '0 18px 36px -8px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45)',
-};
-
-const accentGlassStyle = {
-  ...glassStyle,
-  background: 'linear-gradient(135deg, rgba(255, 224, 102, 0.12) 0%, rgba(168, 85, 247, 0.05) 100%)',
-  borderTop: '1px solid rgba(255, 235, 150, 0.8)',
-  borderLeft: '1px solid rgba(255, 235, 150, 0.55)',
-  boxShadow: '0 20px 40px -8px rgba(226, 194, 117, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.55)',
-};
-
 export default function HelpKeeperScreen({ onOpenClassic }) {
   const navigate = useNavigate();
   const [appTheme, setAppThemeState] = useState(() => getAppTheme());
@@ -87,6 +68,38 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
     setAppThemeState(setAppTheme(nextTheme));
   };
 
+  const isGold = appTheme === 'gold';
+
+  const glassStyle = isGold
+    ? {
+        background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 242, 255, 0.84) 100%)',
+        border: '1px solid rgba(180, 125, 20, 0.30)',
+        boxShadow: '0 10px 26px -6px rgba(88, 60, 125, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
+      }
+    : {
+        background: 'linear-gradient(135deg, rgba(30, 25, 65, 0.72) 0%, rgba(16, 13, 38, 0.82) 100%)',
+        borderTop: '1px solid rgba(56, 189, 248, 0.45)',
+        borderLeft: '1px solid rgba(168, 85, 247, 0.38)',
+        borderRight: '1px solid rgba(255, 255, 255, 0.10)',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.10)',
+        boxShadow: '0 16px 34px -8px rgba(0, 0, 0, 0.68), inset 0 1px 1px rgba(56, 189, 248, 0.25)',
+      };
+
+  const accentGlassStyle = isGold
+    ? {
+        ...glassStyle,
+        background: 'linear-gradient(135deg, rgba(254, 243, 199, 0.88) 0%, rgba(243, 232, 255, 0.88) 100%)',
+        border: '1.5px solid rgba(180, 125, 20, 0.48)',
+        boxShadow: '0 12px 28px -6px rgba(180, 125, 20, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.95)',
+      }
+    : {
+        ...glassStyle,
+        background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(168, 85, 247, 0.16) 100%)',
+        borderTop: '1px solid rgba(56, 189, 248, 0.72)',
+        borderLeft: '1px solid rgba(232, 121, 249, 0.55)',
+        boxShadow: '0 18px 36px -8px rgba(56, 189, 248, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.35)',
+      };
+
   return (
     <div className="help-keeper-container">
       <div className="help-keeper-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -98,8 +111,9 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
             gap: '6px',
             padding: '4px',
             borderRadius: '999px',
-            background: 'rgba(15, 11, 28, 0.72)',
-            border: '1px solid rgba(255, 255, 255, 0.14)',
+            background: isGold ? 'rgba(255, 255, 255, 0.88)' : 'rgba(15, 11, 28, 0.78)',
+            border: isGold ? '1px solid rgba(180, 125, 20, 0.32)' : '1px solid rgba(56, 189, 248, 0.3)',
+            boxShadow: isGold ? '0 4px 12px rgba(88, 60, 125, 0.08)' : 'none',
             marginTop: '8px',
           }}
         >
@@ -116,8 +130,8 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
               cursor: 'pointer',
               fontSize: '12px',
               fontWeight: 600,
-              background: appTheme === 'neon' ? 'rgba(192, 132, 252, 0.28)' : 'transparent',
-              color: appTheme === 'neon' ? '#f3e8ff' : '#94a3b8',
+              background: !isGold ? 'rgba(56, 189, 248, 0.26)' : 'transparent',
+              color: !isGold ? '#e0f2fe' : '#6e5b85',
             }}
           >
             <img src="/icons/neon/crystal.png" alt="" style={{ width: 16, height: 16 }} />
@@ -136,8 +150,8 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
               cursor: 'pointer',
               fontSize: '12px',
               fontWeight: 600,
-              background: appTheme === 'gold' ? 'rgba(251, 191, 36, 0.28)' : 'transparent',
-              color: appTheme === 'gold' ? '#fef08a' : '#94a3b8',
+              background: isGold ? 'rgba(245, 196, 81, 0.32)' : 'transparent',
+              color: isGold ? '#784f08' : '#94a3b8',
             }}
           >
             <img src="/icons/gold/crown.png" alt="" style={{ width: 16, height: 16 }} />
@@ -194,7 +208,7 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
           padding: '12px',
           borderRadius: '14px',
           textAlign: 'center',
-          color: '#fef08a',
+          color: isGold ? '#8a5d0b' : '#7dd3fc',
           fontSize: '13.5px',
           fontWeight: 600,
           cursor: 'pointer',
