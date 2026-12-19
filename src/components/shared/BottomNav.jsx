@@ -21,7 +21,8 @@ export default function BottomNav() {
     return () => window.removeEventListener('app_theme_changed', onTheme);
   }, []);
 
-  const isGold = theme === 'gold';
+  const isLight = theme === 'gold';
+  const isDarkGold = theme === 'dark-gold';
 
   return (
     <nav style={{
@@ -32,11 +33,19 @@ export default function BottomNav() {
       zIndex: 100,
       display: 'grid',
       gridTemplateColumns: 'repeat(5, 1fr)',
-      background: isGold ? 'rgba(252, 248, 255, 0.94)' : 'rgba(11, 9, 26, 0.92)',
+      background: isLight
+        ? 'rgba(252, 248, 255, 0.94)'
+        : isDarkGold
+        ? 'rgba(13, 10, 24, 0.92)'
+        : 'rgba(11, 9, 26, 0.92)',
       backdropFilter: 'blur(10px)',
       WebkitBackdropFilter: 'blur(10px)',
-      borderTop: isGold ? '1px solid rgba(180, 125, 20, 0.28)' : '1px solid rgba(56, 189, 248, 0.28)',
-      boxShadow: isGold ? '0 -4px 16px rgba(88, 60, 125, 0.08)' : '0 -4px 20px rgba(0, 0, 0, 0.5)',
+      borderTop: isLight
+        ? '1px solid rgba(180, 125, 20, 0.28)'
+        : isDarkGold
+        ? '1px solid rgba(226, 194, 117, 0.25)'
+        : '1px solid rgba(56, 189, 248, 0.28)',
+      boxShadow: isLight ? '0 -4px 16px rgba(88, 60, 125, 0.08)' : '0 -4px 20px rgba(0, 0, 0, 0.5)',
       padding: '6px 4px 10px',
     }}>
       {navItems.map((item) => {
@@ -55,23 +64,27 @@ export default function BottomNav() {
               padding: '5px 2px',
               borderRadius: '12px',
               background: active
-                ? (isGold ? 'rgba(245, 196, 81, 0.24)' : 'rgba(56, 189, 248, 0.16)')
+                ? (isLight ? 'rgba(245, 196, 81, 0.24)' : isDarkGold ? 'rgba(250, 204, 21, 0.14)' : 'rgba(56, 189, 248, 0.16)')
                 : 'transparent',
               border: active
-                ? (isGold ? '1px solid rgba(180, 125, 20, 0.45)' : '1px solid rgba(56, 189, 248, 0.48)')
+                ? (isLight ? '1px solid rgba(180, 125, 20, 0.45)' : isDarkGold ? '1px solid rgba(250, 204, 21, 0.45)' : '1px solid rgba(56, 189, 248, 0.48)')
                 : '1px solid transparent',
               color: active
-                ? (isGold ? '#8a5d0b' : '#38bdf8')
-                : (isGold ? '#6e5b85' : '#94a3b8'),
+                ? (isLight ? '#8a5d0b' : isDarkGold ? '#facc15' : '#38bdf8')
+                : (isLight ? '#6e5b85' : '#94a3b8'),
             }}
           >
             <ThemeIcon
               name={item.iconName}
               size={22}
               style={{
-                opacity: active ? 1 : (isGold ? 0.82 : 0.72),
+                opacity: active ? 1 : (isLight ? 0.82 : 0.72),
                 filter: active
-                  ? (isGold ? 'drop-shadow(0 1px 4px rgba(180, 125, 20, 0.35))' : 'drop-shadow(0 0 6px rgba(56, 189, 248, 0.5))')
+                  ? (isLight
+                      ? 'drop-shadow(0 1px 4px rgba(180, 125, 20, 0.35))'
+                      : isDarkGold
+                      ? 'drop-shadow(0 0 6px rgba(250, 204, 21, 0.4))'
+                      : 'drop-shadow(0 0 6px rgba(56, 189, 248, 0.5))')
                   : 'none',
               }}
             />
