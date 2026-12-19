@@ -40,10 +40,26 @@ function App() {
   const [appTheme, setAppThemeState] = useState(() => initAppTheme());
 
   useEffect(() => {
-    const onTheme = (e) => setAppThemeState(e.detail?.theme || getAppTheme());
+    const applyTgChrome = (theme) => {
+      const tg = window.Telegram?.WebApp;
+      if (!tg) return;
+      try {
+        const bg = theme === 'gold' ? '#faf6fe' : '#090616';
+        tg.setHeaderColor?.(bg);
+        tg.setBackgroundColor?.(bg);
+      } catch (e) {}
+    };
+
+    applyTgChrome(appTheme);
+    const onTheme = (e) => {
+      const next = e.detail?.theme || getAppTheme();
+      setAppThemeState(next);
+      applyTgChrome(next);
+    };
     window.addEventListener('app_theme_changed', onTheme);
     return () => window.removeEventListener('app_theme_changed', onTheme);
   }, []);
+
 
 
   const syncHeaderStatus = () => {
@@ -111,54 +127,33 @@ function App() {
     sessionStorage.setItem('app_mode', toClassic ? 'classic' : 'keeper');
     navigate(toClassic ? '/classic' : '/');
   };
-  const topPill = {
-    background: 'rgba(18, 22, 38, 0.78)',
-    backdropFilter: 'blur(6px)',
-    border: '1px solid rgba(226, 194, 117, 0.35)',
-    borderRadius: '99px',
-    padding: '5px 11px',
-    fontSize: '12px',
-    color: '#fef08a',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '5px',
-  };
-
-  return (
+  
+    return (
     <section className="app" style={{ position: 'relative', minHeight: '100vh' }}>
       <MagicBackdrop />
       <MagicEffectsLayer />
       <CosmicAmbientBg />
-
 
       <AnimatePresence>
         {showCover && <CoverScreen onOpen={() => setShowCover(false)} />}
       </AnimatePresence>
 
       {!showCover && (
-        <section style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 45,
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '10px 12px', gap: '6px',
-          background: 'rgba(9, 7, 16, 0.88)', backdropFilter: 'blur(8px)',
-          borderBottom: '1px solid rgba(226, 194, 117, 0.25)'
-        }}>
-          <button onClick={() => navigate(activeClassic ? '/my-day' : '/keeper-day')} style={{ ...topPill, cursor: 'pointer' }}>
+        <section className="app-sticky-header">
+          <button onClick={() => navigate(activeClassic ? '/my-day' : '/keeper-day')} className="top-pill-btn">
             <ThemeIcon name="moon" size={16} /> {lunarDay} л.д.
           </button>
-          <button onClick={() => navigate('/profile')} style={{ ...topPill, overflow: 'visible', cursor: 'pointer' }}>
+          <button onClick={() => navigate('/profile')} className="top-pill-btn" style={{ overflow: 'visible' }}>
             <span className="crystal-bob" style={{ display: 'inline-flex', lineHeight: 1, margin: '-4px 1px -4px -2px' }}>
               <ThemeIcon name="crystal" size={18} />
             </span> {crystals}
           </button>
-          <button onClick={() => navigate('/profile')} style={{ ...topPill, cursor: 'pointer' }}>
+          <button onClick={() => navigate('/profile')} className="top-pill-btn">
             {adFree ? <><ThemeIcon name="shield" size={16} /> Без рекл.</> : <><ThemeIcon name="megaphone" size={16} /> Реклама</>}
           </button>
           <button
             onClick={() => toggleMode(!activeClassic)}
-            style={{ ...topPill, borderColor: '#a78bfa', color: '#e9d5ff', cursor: 'pointer' }}
+            className="top-pill-btn top-pill-mode"
           >
             {activeClassic ? <><ThemeIcon name="ball" size={16} /> Хранитель</> : <><ThemeIcon name="book" size={16} /> Книга</>}
           </button>

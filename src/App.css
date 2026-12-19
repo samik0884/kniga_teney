@@ -4,13 +4,68 @@
   box-sizing: border-box;
 }
 
+/* =========================================================
+   КОРОБКА 1: ТЁМНАЯ ТЕМА «НЕОНОВЫЙ АСТРАЛ» (по умолчанию)
+   ========================================================= */
+:root,
+body.theme-neon {
+  --bg-main: #090616;
+  --bg-gradient: radial-gradient(circle at 20% 0%, #19123b 0%, #090616 65%, #06040f 100%);
+  --bg-header: rgba(10, 8, 24, 0.88);
+  --bg-pill: rgba(22, 19, 48, 0.85);
+  --bg-card: rgba(20, 17, 44, 0.84);
+
+  --text-primary: #f4f1ff;
+  --text-secondary: #cbd5e1;
+
+  --accent-primary: #38bdf8;      /* Неоновый голубой */
+  --accent-secondary: #e879f9;    /* Неоновая фуксия */
+  --accent-title: #7dd3fc;        /* Светло-голубой заголовок */
+  --pill-text: #e0f2fe;
+  --pill-border: rgba(56, 189, 248, 0.42);
+
+  --card-border: rgba(168, 85, 247, 0.35);
+  --card-shadow: 0 8px 28px rgba(4, 3, 14, 0.72), inset 0 0 18px rgba(56, 189, 248, 0.08);
+  --btn-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(217, 70, 239, 0.22) 100%);
+  --btn-border: rgba(56, 189, 248, 0.55);
+  --btn-text: #7dd3fc;
+}
+
+/* =========================================================
+   КОРОБКА 2: СВЕТЛАЯ ТЕМА «ЗОЛОТОЙ ГРИМУАР» (Лаванда + Пергамент)
+   ========================================================= */
+body.theme-gold {
+  --bg-main: #f3ecfa;
+  --bg-gradient: linear-gradient(160deg, #faf6fe 0%, #ede2f8 50%, #e4d4f4 100%);
+  --bg-header: rgba(250, 246, 254, 0.92);
+  --bg-pill: rgba(255, 253, 255, 0.94);
+  --bg-card: rgba(255, 252, 255, 0.86);
+
+  --text-primary: #241734;        /* Тёмные чернила для читаемости */
+  --text-secondary: #4a3860;      /* Приглушённый сливовый */
+
+  --accent-primary: #9a6b11;      /* Античное золото / бронза */
+  --accent-secondary: #7c3aed;    /* Королевский аметист */
+  --accent-title: #8a5d0b;        /* Насыщенный золотой заголовок */
+  --pill-text: #4a3510;
+  --pill-border: rgba(180, 125, 20, 0.38);
+
+  --card-border: rgba(180, 125, 20, 0.32);
+  --card-shadow: 0 6px 22px rgba(88, 60, 125, 0.10), inset 0 0 14px rgba(251, 191, 36, 0.08);
+  --btn-bg: linear-gradient(135deg, rgba(245, 196, 81, 0.32) 0%, rgba(192, 132, 252, 0.22) 100%);
+  --btn-border: rgba(180, 125, 20, 0.52);
+  --btn-text: #784f08;
+}
+
+/* --- Общий фон и текст --- */
 html, body, #root {
   margin: 0;
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  background-color: #090514;
-  color: #f3e8ff;
+  background-color: var(--bg-main);
+  background-image: var(--bg-gradient);
+  color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
 }
 
@@ -18,35 +73,158 @@ html, body, #root {
   background: transparent !important;
   min-height: 100vh;
   width: 100%;
+  color: var(--text-primary);
 }
 
-.tg-bridge-banner {
-  background: rgba(18, 13, 29, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(226, 194, 117, 0.35);
-  padding: 10px 16px;
-  text-align: center;
-  font-size: 13px;
+/* --- Верхняя панель и кнопки баланса (для App.jsx) --- */
+.app-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  gap: 6px;
+  background: var(--bg-header);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pill-border);
 }
 
-.tg-bridge-banner a {
-  color: #ffe066;
-  text-decoration: none;
+.top-pill-btn {
+  background: var(--bg-pill);
+  border: 1px solid var(--pill-border);
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pill-text);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.top-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.top-pill-mode {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
   font-weight: 600;
 }
 
+/* --- Кнопки действий --- */
 .action-btn, .primary-btn {
-  background: linear-gradient(135deg, rgba(255, 224, 102, 0.22) 0%, rgba(168, 85, 247, 0.12) 100%);
-  border: 1px solid rgba(226, 194, 117, 0.55);
-  color: #ffe066;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--btn-text);
   border-radius: 14px;
   padding: 10px 18px;
   font-weight: 600;
   cursor: pointer;
 }
+
+/* --- Карточки и заголовки --- */
+.glass-card,
+.grimoire-card {
+  background: var(--bg-card) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: var(--card-shadow) !important;
+  color: var(--text-primary) !important;
+}
+
+body.theme-neon h1,
+body.theme-neon h2,
+body.theme-neon .gold-title {
+  color: var(--accent-title) !important;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+}
+
+body.theme-gold h1,
+body.theme-gold h2,
+body.theme-gold .gold-title {
+  color: var(--accent-title) !important;
+  text-shadow: none;
+}
+
+/* --- Свитки для Неоновой темы (тёмные) --- */
+body.theme-neon .scroll-manuscript {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 15px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at center, rgba(26, 22, 58, 0.92) 0%, rgba(10, 8, 24, 0.98) 100%),
+    repeating-linear-gradient(0deg, rgba(56, 189, 248, 0.03) 0px, rgba(56, 189, 248, 0.03) 1px, transparent 1px, transparent 4px);
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  outline: 1px solid rgba(232, 121, 249, 0.25);
+  outline-offset: -5px;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(56, 189, 248, 0.16),
+    inset 0 0 24px rgba(0, 0, 0, 0.75);
+  color: #f4f1ff;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+body.theme-neon .scroll-manuscript p:first-of-type::first-letter {
+  float: left;
+  font-family: Georgia, serif;
+  font-size: 2.3em;
+  line-height: 0.85;
+  padding-right: 8px;
+  padding-top: 2px;
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+  font-weight: 700;
+}
+
+/* --- Свитки для Золотой темы (светлый пергамент) --- */
+body.theme-gold .scroll-manuscript {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 15px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at center, #fffdf9 0%, #f5ecdc 100%),
+    repeating-linear-gradient(0deg, rgba(154, 107, 17, 0.035) 0px, rgba(154, 107, 17, 0.035) 1px, transparent 1px, transparent 4px);
+  border: 1.5px solid rgba(180, 125, 20, 0.55);
+  outline: 1px solid rgba(180, 125, 20, 0.22);
+  outline-offset: -5px;
+  box-shadow:
+    0 12px 28px rgba(74, 53, 16, 0.14),
+    inset 0 0 22px rgba(212, 175, 55, 0.15);
+  color: #2b1d0e;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+body.theme-gold .scroll-manuscript p:first-of-type::first-letter {
+  float: left;
+  font-family: Georgia, serif;
+  font-size: 2.3em;
+  line-height: 0.85;
+  padding-right: 8px;
+  padding-top: 2px;
+  color: #9a6b11;
+  font-weight: 700;
+}
+
+.scroll-manuscript > * {
+  opacity: 1 !important;
+}
+
+/* --- Анимация кристалла --- */
 @keyframes crystalBobBig {
   0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1.15); filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.7)); }
-  50% { transform: translateY(-3px) rotate(5deg) scale(1.28); filter: drop-shadow(0 0 11px rgba(255, 224, 102, 0.95)); }
+  50% { transform: translateY(-3px) rotate(5deg) scale(1.28); filter: drop-shadow(0 0 11px rgba(232, 121, 249, 0.9)); }
 }
 
 .app button .crystal-bob {
@@ -58,72 +236,7 @@ html, body, #root {
   transition: transform 0.16s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.app section > button:active {
-  transform: scale(0.94);
-  box-shadow: 0 0 14px rgba(255, 224, 102, 0.55);
-}
-
-
-.crystal-bob {
-  display: inline-block;
-  margin-right: 3px;
-  animation: crystalFloat 3.2s ease-in-out infinite;
-}
-
 body.no-magic-fx * {
   animation: none !important;
 }
-.scroll-manuscript {
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 18px 15px;
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse at center, rgba(42, 30, 62, 0.86) 0%, rgba(12, 9, 20, 0.96) 100%),
-    repeating-linear-gradient(0deg, rgba(255, 224, 102, 0.025) 0px, rgba(255, 224, 102, 0.025) 1px, transparent 1px, transparent 4px);
-  border: 1.5px solid rgba(255, 224, 102, 0.58);
-  outline: 1px solid rgba(226, 194, 117, 0.22);
-  outline-offset: -5px;
-  box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.8),
-    0 0 18px rgba(255, 224, 102, 0.14),
-    inset 0 0 26px rgba(0, 0, 0, 0.8),
-    inset 0 2px 0 rgba(255, 235, 150, 0.42),
-    inset 0 -2px 0 rgba(255, 235, 150, 0.32);
-  color: #f3e8ff;
-  font-size: 14px;
-  line-height: 1.62;
-  animation: inkReveal 0.45s ease-out both;
-}
 
-.scroll-manuscript p:first-of-type::first-letter {
-  float: left;
-  font-family: Georgia, serif;
-  font-size: 2.3em;
-  line-height: 0.85;
-  padding-right: 8px;
-  padding-top: 2px;
-  color: #ffe066;
-  text-shadow: 0 0 12px rgba(255, 224, 102, 0.45);
-  font-weight: 700;
-}
-
-.scroll-manuscript > * {
-  opacity: 1 !important;
-}
-body.theme-gold {
-  --accent-primary: #fbbf24;
-  --accent-secondary: #a855f7;
-  --card-border: rgba(251, 191, 36, 0.35);
-}
-body.theme-gold .glass-card,
-body.theme-gold .grimoire-card {
-  border-color: rgba(251, 191, 36, 0.32) !important;
-  box-shadow: 0 8px 28px rgba(24, 14, 36, 0.65), inset 0 0 18px rgba(251, 191, 36, 0.06) !important;
-}
-body.theme-gold h1,
-body.theme-gold h2,
-body.theme-gold .gold-title {
-  color: #fde68a !important;
-}
