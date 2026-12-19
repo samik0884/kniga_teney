@@ -592,3 +592,49 @@ body.theme-gold #transit-svg-container line[stroke*="239, 68, 68"],
 body.theme-gold #synastry-svg-container line[stroke*="239, 68, 68"] {
   stroke: rgba(220, 38, 38, 0.72) !important;
 }
+/* =========================================================
+   КРАСИВАЯ ПОДЛОЖКА-МЕДАЛЬОН ПОД ГРАФИКИ РАДИКСОВ (ВСЕ 3 ТЕМЫ)
+   ========================================================= */
+#natal-svg-container,
+#transit-svg-container,
+#synastry-svg-container {
+  position: relative;
+  border-radius: 50%;
+  padding: 14px;
+  box-sizing: border-box;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Подложка для СВЕТЛОЙ темы — жемчужный пергамент с золотой окантовкой */
+body.theme-gold #natal-svg-container,
+body.theme-gold #transit-svg-container,
+body.theme-gold #synastry-svg-container {
+  background: radial-gradient(circle, rgba(255, 253, 255, 0.94) 0%, rgba(244, 236, 252, 0.88) 72%, rgba(235, 223, 248, 0.75) 100%) !important;
+  border: 1.5px solid rgba(180, 125, 20, 0.38) !important;
+  box-shadow:
+    0 16px 36px -8px rgba(72, 44, 110, 0.22),
+    inset 0 0 24px rgba(251, 191, 36, 0.14),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Подложка для НЕОНА — глубокий космос с неоновым сиянием */
+body.theme-neon #natal-svg-container,
+body.theme-neon #transit-svg-container,
+body.theme-neon #synastry-svg-container {
+  background: radial-gradient(circle, rgba(20, 17, 46, 0.88) 0%, rgba(9, 6, 22, 0.94) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.75),
+    inset 0 0 28px rgba(56, 189, 248, 0.12) !important;
+}
+
+/* Подложка для ТЁМНОГО ЗОЛОТА — бархатный гримуар с золотым ободком */
+body.theme-dark-gold #natal-svg-container,
+body.theme-dark-gold #transit-svg-container,
+body.theme-dark-gold #synastry-svg-container {
+  background: radial-gradient(circle, rgba(24, 18, 40, 0.88) 0%, rgba(9, 5, 20, 0.94) 100%) !important;
+  border: 1px solid rgba(226, 194, 117, 0.32) !important;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.78),
+    inset 0 0 26px rgba(255, 224, 102, 0.08) !important;
+}
