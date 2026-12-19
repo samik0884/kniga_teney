@@ -493,13 +493,13 @@ export default function MyDayScreen({ isClassic = false }) {
 
               {activeTab === 'advice' && (
                 <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '12px' }}>
-                  {[['luna', '🌙 Луна', true], ['numeric', '🔢 Число', false], ['sun', '🪐 Солнце', false]].map(([m, lbl, isFree]) => {
+                  {[['luna', 'moon', 'Луна', true], ['numeric', 'square_magic', 'Число', false], ['sun', 'sun', 'Солнце', false]].map(([m, icName, lbl, isFree]) => {
                     const adKey = `advice_${m}`;
                     const open = isFree || Boolean(unlocked[adKey]);
                     const active = adviceMode === m;
                     return (
                       <button key={m} type="button" onClick={() => { if (open) setAdviceMode(m); else unlockWithAd(adKey, () => setAdviceMode(m)); }} style={{ padding: '9px 6px', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, fontSize: '12px', border: active ? '1px solid #ffe066' : '1px solid rgba(255,255,255,0.15)', background: active ? 'rgba(255,224,102,0.2)' : 'rgba(255,255,255,0.04)', color: active ? '#ffe066' : '#cbd5e1' }}>
-                        <span style={{ display: 'block' }}>{lbl}</span>
+                        <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><ThemeIcon name={icName} size={15} /> {lbl}</span>
                         <span style={{ fontSize: '10px', color: open ? '#34d399' : '#c084fc', fontWeight: 600 }}>{open ? 'Открыто' : '🎬 Реклама'}</span>
                       </button>
                     );
@@ -597,32 +597,40 @@ export default function MyDayScreen({ isClassic = false }) {
 
               {activeTab === 'advice' && adviceData && (
                 <section style={crystalGlass}>
-                  <strong style={{ fontSize: '15px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>✨ {adviceData.title_addon || 'Совет Дня'}</strong>
-                  <button onClick={() => setModalScroll({ title: `✨ ${adviceData.title_addon || 'Совет Дня'}`, html: adviceData.data })} style={goldBtn}>📜 Читать Совет Дня в свитке</button>
+                  <strong style={{ fontSize: '15px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                    <ThemeIcon name="star" size={18} /> {adviceData.title_addon || 'Совет Дня'}
+                  </strong>
+                  <button onClick={() => setModalScroll({ title: `✨ ${adviceData.title_addon || 'Совет Дня'}`, html: adviceData.data })} style={goldBtn}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                      <ThemeIcon name="scroll" size={17} /> Читать Совет Дня в свитке
+                    </span>
+                  </button>
                 </section>
               )}
 
               {activeTab === 'numerology' && numResult && (
                 <section style={crystalGlass}>
-                  <strong style={{ fontSize: '15.5px', color: '#ffe066', display: 'block', marginBottom: '10px', textAlign: 'center' }}>
-                    🔢 Нумерологический Код • {numName}
+                  <strong style={{ fontSize: '15.5px', color: '#ffe066', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '10px' }}>
+                    <ThemeIcon name="square_magic" size={18} /> Нумерологический Код • {numName}
                   </strong>
                   <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '12px' }}>
                     {[
-                      ['🧭 Путь Судьбы', numResult.destiny, numResult.meta.destiny, '#ffe066'],
-                      ['✨ Код Имени', numResult.nameCode, numResult.meta.nameCode, '#c084fc'],
-                      ['☀️ Число Дня', numResult.dayCode, numResult.meta.dayCode, '#38bdf8'],
-                      ...(numResult.unionCode ? [['💞 Число Союза', numResult.unionCode, numResult.meta.unionCode, '#f472b6']] : []),
-                    ].map(([lbl, val, m, col]) => (
+                      ['compass', 'Путь Судьбы', numResult.destiny, numResult.meta.destiny, '#ffe066'],
+                      ['star', 'Код Имени', numResult.nameCode, numResult.meta.nameCode, '#c084fc'],
+                      ['sun', 'Число Дня', numResult.dayCode, numResult.meta.dayCode, '#38bdf8'],
+                      ...(numResult.unionCode ? [['heart', 'Число Союза', numResult.unionCode, numResult.meta.unionCode, '#f472b6']] : []),
+                    ].map(([icName, lbl, val, m, col]) => (
                       <section key={lbl} style={{ padding: '10px', borderRadius: '14px', background: 'rgba(13,10,22,0.78)', border: `1px solid ${col}66`, textAlign: 'center' }}>
-                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block' }}>{lbl}</span>
+                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}><ThemeIcon name={icName} size={14} /> {lbl}</span>
                         <strong style={{ fontSize: '26px', color: col, display: 'block', lineHeight: 1.2, margin: '3px 0' }}>{val}</strong>
                         <span style={{ fontSize: '11px', color: '#fef08a', fontWeight: 600 }}>{m?.name}</span>
                       </section>
                     ))}
                   </section>
                   <button type="button" onClick={() => setModalScroll({ title: `🔢 Нумерология: ${numName}`, html: numResult.html })} style={goldBtn}>
-                    📜 Открыть полную расшифровку
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                      <ThemeIcon name="scroll" size={17} /> Открыть полную расшифровку
+                    </span>
                   </button>
                 </section>
               )}
@@ -659,13 +667,13 @@ export default function MyDayScreen({ isClassic = false }) {
                         )}
 
                         {[
-                          ['💖 Романтика и нежность', loveData.scores?.romance, '#f472b6'],
-                          ['🔥 Страсть и инициатива', loveData.scores?.passion, '#f87171'],
-                          ['💬 Взаимопонимание и диалог', loveData.scores?.dialogue, '#34d399'],
-                        ].map(([lbl, val, col]) => (
+                          ['heart', 'Романтика и нежность', loveData.scores?.romance, '#f472b6'],
+                          ['fire', 'Страсть и инициатива', loveData.scores?.passion, '#f87171'],
+                          ['mercury', 'Взаимопонимание и диалог', loveData.scores?.dialogue, '#34d399'],
+                        ].map(([icName, lbl, val, col]) => (
                           <section key={lbl} style={{ marginBottom: '8px' }}>
-                            <p style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', margin: '0 0 3px' }}>
-                              <span>{lbl}</span>
+                            <p style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12.5px', margin: '0 0 3px' }}>
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name={icName} size={15} /> {lbl}</span>
                               <strong style={{ color: col }}>{val}%</strong>
                             </p>
                             <section style={{ height: '6px', background: 'rgba(255,255,255,0.1)', borderRadius: '99px', overflow: 'hidden' }}>
@@ -676,10 +684,10 @@ export default function MyDayScreen({ isClassic = false }) {
                       </section>
 
                       {[
-                        ['love_t1', `💗 Часть I: Атмосфера и Магнит Суток`, loveData.title, loveData.tab1, true],
-                        ['love_t2', '🔥 Часть II: Личный Резонанс и Сценарий', 'Идеальный ход для свидания и инициативы', loveData.tab2, false],
-                        ['love_t3', '🛡️ Часть III: Теневые Ловушки и Ключ', 'Триггеры ревности и защита гармонии пары', loveData.tab3, false],
-                      ].map(([k, title, sub, body, isFree]) => {
+                        ['love_t1', 'heart', 'Часть I: Атмосфера и Магнит Суток', loveData.title, loveData.tab1, true],
+                        ['love_t2', 'fire', 'Часть II: Личный Резонанс и Сценарий', 'Идеальный ход для свидания и инициативы', loveData.tab2, false],
+                        ['love_t3', 'shield', 'Часть III: Теневые Ловушки и Ключ', 'Триггеры ревности и защита гармонии пары', loveData.tab3, false],
+                      ].map(([k, icName, title, sub, body, isFree]) => {
                         const open = isFree || Boolean(unlocked[k]);
                         return (
                           <section
@@ -692,8 +700,10 @@ export default function MyDayScreen({ isClassic = false }) {
                             style={{ ...crystalGlass, marginBottom: '8px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.42)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}
                           >
                             <section>
-                              <strong style={{ color: '#ffe066', fontSize: '13.5px', display: 'block' }}>{title}</strong>
-                              <span style={{ color: '#cbd5e1', fontSize: '11.5px' }}>{sub}</span>
+                              <strong style={{ color: '#ffe066', fontSize: '13.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                <ThemeIcon name={icName} size={16} /> {title}
+                              </strong>
+                              <span style={{ color: '#cbd5e1', fontSize: '11.5px', display: 'block', marginTop: '2px' }}>{sub}</span>
                             </section>
                             <span style={{ padding: '4px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
                               {open ? 'ОТКРЫТО' : '🎬 За рекламу'}
