@@ -534,4 +534,61 @@ body.theme-gold .app-content svg line[stroke="#ffe066"] {
 body.theme-gold .app-content svg line[stroke*="rgba(255,255,255"] {
   stroke: rgba(88, 60, 125, 0.25) !important;
 }
-natal_graph.js
+/* =========================================================
+   КОНТРАСТ НАТАЛЬНОЙ КАРТЫ, ТРАНЗИТОВ И СИНАСТРИИ В СВЕТЛОЙ ТЕМЕ
+   ========================================================= */
+body.theme-gold #natal-svg-container svg,
+body.theme-gold #transit-svg-container svg,
+body.theme-gold #synastry-svg-container svg {
+  filter: drop-shadow(0 4px 12px rgba(88, 60, 125, 0.12));
+}
+
+/* Тёмные кружки планет делаем светлыми пергаментными */
+body.theme-gold #natal-svg-container circle[fill="#090710"],
+body.theme-gold #transit-svg-container circle[fill="#090710"],
+body.theme-gold #transit-svg-container circle[fill="#0f0f1a"],
+body.theme-gold #synastry-svg-container circle[fill="#090710"] {
+  fill: #fffdf9 !important;
+}
+
+/* Знаки Зодиака (Ari, Tau, Gem...) и метки Asc/MC делаем тёмно-аметистовыми */
+body.theme-gold #natal-svg-container text[fill*="167, 139, 250"],
+body.theme-gold #natal-svg-container text[fill="#a78bfa"],
+body.theme-gold #transit-svg-container text[fill*="167, 139, 250"],
+body.theme-gold #transit-svg-container text[fill="#a78bfa"],
+body.theme-gold #synastry-svg-container text[fill="#a78bfa"] {
+  fill: #4c1d95 !important;
+}
+
+/* Глифы планет и знаки синастрии делаем насыщенно-бронзовыми */
+body.theme-gold #natal-svg-container text[fill="#e2c275"],
+body.theme-gold #transit-svg-container text[fill="#e2c275"],
+body.theme-gold #synastry-svg-container text[fill="#e2c275"],
+body.theme-gold #synastry-svg-container text[fill*="226, 194, 117"] {
+  fill: #784f08 !important;
+}
+
+/* Изумрудные транзитные планеты делаем глубоко-изумрудными */
+body.theme-gold #transit-svg-container text[fill="#10b981"] {
+  fill: #047857 !important;
+}
+
+/* Обода кругов, спицы знаков и линии аспектов */
+body.theme-gold #natal-svg-container circle[stroke*="167, 139, 250"],
+body.theme-gold #natal-svg-container line[stroke*="167, 139, 250"],
+body.theme-gold #transit-svg-container circle[stroke*="167, 139, 250"],
+body.theme-gold #transit-svg-container line[stroke*="167, 139, 250"] {
+  stroke: rgba(109, 40, 217, 0.45) !important;
+}
+
+body.theme-gold #natal-svg-container line[stroke*="226, 194, 117"],
+body.theme-gold #transit-svg-container line[stroke="#e2c275"],
+body.theme-gold #synastry-svg-container line[stroke*="226, 194, 117"] {
+  stroke: rgba(180, 125, 20, 0.8) !important;
+}
+
+body.theme-gold #natal-svg-container line[stroke*="239, 68, 68"],
+body.theme-gold #transit-svg-container line[stroke*="239, 68, 68"],
+body.theme-gold #synastry-svg-container line[stroke*="239, 68, 68"] {
+  stroke: rgba(220, 38, 38, 0.72) !important;
+}
