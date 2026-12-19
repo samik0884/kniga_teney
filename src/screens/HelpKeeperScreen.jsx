@@ -4,44 +4,50 @@ import { motion } from 'framer-motion';
 import './HelpKeeperScreen.css';
 import { KeeperGlossaryButton } from '../components/TermHint';
 import { getAppTheme, setAppTheme } from '../utils/theme';
+import ThemeIcon from '../components/ThemeIcon';
 
 const cards = [
   {
     id: 'today',
+    iconName: 'sun',
     className: 'wide-top',
-    title: '🌅 Что меня ждёт сегодня',
+    title: 'Что меня ждёт сегодня',
     desc: 'Космический Компас Дня: вектор суток и погода Неба',
     action: 'Открыть →',
     path: '/keeper-day',
   },
   {
     id: 'destiny',
+    iconName: 'compass',
     className: 'tall-left',
-    title: '🧭 Посмотреть Судьбу',
+    title: 'Посмотреть Судьбу',
     desc: 'Ядро Личности, главный Аркан и положение светил',
     action: 'Изучить →',
     path: '/keeper-destiny',
   },
   {
     id: 'love',
+    iconName: 'heart',
     className: 'right-top',
-    title: '❤️ Отношения',
+    title: 'Отношения',
     desc: 'Экспресс-Код Союза по двум датам рождения',
     action: 'Проверить →',
     path: '/keeper-love',
   },
   {
     id: 'sign',
+    iconName: 'ball',
     className: 'right-bottom',
-    title: '🔮 Получить знак',
+    title: 'Получить знак',
     desc: 'Карта Дня Таро и Магический шар ответов',
     action: 'Спросить →',
     path: '/keeper-sign',
   },
   {
     id: 'talisman',
+    iconName: 'metal',
     className: 'accent-bottom',
-    title: '🛡️ Создать Талисман',
+    title: 'Создать Талисман',
     desc: 'Экспресс-Сигила Дня на обои 1080×1920 в один клик',
     action: 'Создать артефакт →',
     path: '/keeper-talisman',
@@ -154,7 +160,10 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
             onClick={() => navigate(card.path)}
           >
             <div>
-              <h3>{card.title}</h3>
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <ThemeIcon name={card.iconName} size={22} />
+                <span>{card.title}</span>
+              </h3>
               <p>{card.desc}</p>
             </div>
             <span className="bento-action">{card.action}</span>
@@ -172,7 +181,9 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
           else navigate('/my-day');
         }}
       >
-        📖 Раскрыть Книгу Теней
+        <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <ThemeIcon name="book" size={18} /> Раскрыть Книгу Теней
+        </span>
       </motion.button>
 
       <KeeperGlossaryButton
