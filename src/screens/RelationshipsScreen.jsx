@@ -8,6 +8,8 @@ import CityAutocompleteInput from '../components/shared/CityAutocompleteInput';
 import ManuscriptModal from '../components/ManuscriptModal';
 import { KidsStarSvg } from '../components/SacredSealsSvg';
 import ThemeIcon from '../components/ThemeIcon';
+import { getAppTheme } from '../utils/theme';
+
 
 
 
@@ -204,6 +206,7 @@ export default function RelationshipsScreen({ onBack }) {
         body: JSON.stringify({
           date: kid.date, time: kid.time, gender: kid.gender === 'male' ? 'man' : 'woman',
           lat: Number(kid.lat) || 55.7558, lon: Number(kid.lon) || 37.6173,
+          
         }),
       });
       if (!res.ok) throw new Error(`Ошибка сервера: ${res.status}`);
@@ -223,7 +226,8 @@ export default function RelationshipsScreen({ onBack }) {
       const res = await fetch(`${API_BASE}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, user_id: getUserId(), cost, title }),
+        body: JSON.stringify({ ...payload, user_id: getUserId(), cost, title, theme: getAppTheme() }),
+
       });
       const data = await res.json();
       if (!res.ok) {

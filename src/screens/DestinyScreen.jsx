@@ -11,6 +11,8 @@ import SolarWheelSvg from '../components/SolarWheelSvg';
 import BaziPillarsCard from '../components/BaziPillarsCard';
 import ThemeIcon from '../components/ThemeIcon';
 import { FinanceSealSvg, KarmaAxisSvg } from '../components/SacredSealsSvg';
+import { getAppTheme } from '../utils/theme';
+
 
 
 
@@ -277,7 +279,8 @@ export default function DestinyScreen({ isClassic = false }) {
     try {
       const res = await fetch(`${API_BASE}${endpoint}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, user_id: getUserId(), cost, title }),
+        body: JSON.stringify({ ...payload, user_id: getUserId(), cost, title, theme: getAppTheme() }),
+
       });
       const data = await res.json();
       if (!res.ok) {
