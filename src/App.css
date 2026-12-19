@@ -387,3 +387,55 @@ body.theme-gold textarea {
   color: #241734 !important;
   border-color: rgba(180, 125, 20, 0.45) !important;
 }
+/* =========================================================
+   ФИНАЛЬНАЯ ПОЛИРОВКА СВЕТЛОЙ ТЕМЫ ДЛЯ ВСЕХ 6 ЭКРАНОВ КНИГИ
+   ========================================================= */
+
+/* 1. Квадратные плитки Зодиака/Тотемов, карточки нумерологии и внутренние плашки */
+body.theme-gold .app-content button[style*="rgba(46, 32, 74"],
+body.theme-gold .app-content section[style*="rgba(13, 10, 22"],
+body.theme-gold .app-content section[style*="rgba(13,10,22"],
+body.theme-gold .app-content section[style*="rgba(0,0,0,0.25)"],
+body.theme-gold .app-content section[style*="rgba(255,255,255,0.05)"],
+body.theme-gold .app-content section[style*="rgba(255,255,255,0.04)"],
+body.theme-gold .app-content p[style*="rgba(255,255,255,0.05)"],
+body.theme-gold .app-content p[style*="rgba(13,10,22"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(248, 242, 255, 0.45) 100%) !important;
+  border-color: rgba(180, 125, 20, 0.35) !important;
+  box-shadow: 0 8px 20px -6px rgba(72, 44, 110, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+/* 2. Модальное окно настройки гороскопа (#161224) и окно Печати Хранителя */
+body.theme-gold div[style*="#161224"],
+body.theme-gold section[style*="#161224"],
+body.theme-gold section[style*="rgba(22, 18, 38"] {
+  background: linear-gradient(160deg, #fcf9ff 0%, #f1e8fa 100%) !important;
+  border-color: rgba(180, 125, 20, 0.5) !important;
+  color: #241734 !important;
+  box-shadow: 0 20px 50px rgba(72, 44, 110, 0.25) !important;
+}
+
+/* 3. Бейджи статусов («ОТКРЫТО», «За рекламу», «Свиток») на светлом фоне */
+body.theme-gold span[style*="rgba(0,0,0,0.35)"],
+body.theme-gold span[style*="rgba(0, 0, 0, 0.35)"] {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #6d28d9 !important;
+}
+
+/* 4. Золотые заголовки внутри карточек и кнопок */
+body.theme-gold .app-content button strong,
+body.theme-gold .app-content section > strong[style*="ffe066"],
+body.theme-gold .app-content section > strong[style*="fef08a"],
+body.theme-gold .app-content section > strong[style*="facc15"] {
+  color: #8a5d0b !important;
+}
+
+/* 5. Читаемость светло-серых и сиреневых текстов (#cbd5e1, #e2e8f0, #e9d5ff, #c4b5fd) */
+body.theme-gold .app-content [style*="cbd5e1"],
+body.theme-gold .app-content [style*="e2e8f0"],
+body.theme-gold .app-content [style*="94a3b8"],
+body.theme-gold .app-content [style*="e9d5ff"],
+body.theme-gold .app-content [style*="c4b5fd"],
+body.theme-gold .app-content [style*="f3e8ff"] {
+  color: #4a3860 !important;
+}
