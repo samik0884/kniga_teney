@@ -464,3 +464,19 @@ body.theme-gold .app-content section[style*="rgba(16,12,28"] {
   border-color: rgba(180, 125, 20, 0.35) !important;
   color: #241734 !important;
 }
+/* =========================================================
+   КОНТРАСТ СПИСКОВ «ДЕНЬ БЛАГОПРИЯТЕН» И «СЕГОДНЯ НЕ СТОИТ»
+   ========================================================= */
+body.theme-gold .app-content [style*="6ee7b7"],
+body.theme-gold .app-content [style*="a7f3d0"],
+body.theme-gold .app-content [style*="34d399"],
+body.theme-gold .app-content [style*="10b981"] {
+  color: #065f46 !important;
+}
+
+body.theme-gold .app-content [style*="fca5a5"],
+body.theme-gold .app-content [style*="fecaca"],
+body.theme-gold .app-content [style*="f87171"],
+body.theme-gold .app-content [style*="fda4af"] {
+  color: #991b1b !important;
+}
