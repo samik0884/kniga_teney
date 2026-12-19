@@ -520,38 +520,52 @@ export default function ProfileScreen({ onBack }) {
               <span style={{ padding: '5px 12px', borderRadius: '99px', fontSize: '12px', fontWeight: 700, border: fxOn ? '1px solid #34d399' : '1px solid #64748b', color: fxOn ? '#34d399' : '#94a3b8' }}>{fxOn ? 'ВКЛ' : 'ВЫКЛ'}</span>
             </section>
 
-            <div style={{ padding: '12px', borderRadius: '14px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#e9d5ff', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ ...glass, padding: '12px', borderRadius: '14px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: appTheme === 'gold' ? '#8a5d0b' : '#e9d5ff', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <ThemeIcon name="palette" size={16} /> Оформление и стиль иконок
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
                 <button
                   type="button"
                   onClick={() => setAppThemeState(setAppTheme('neon'))}
                   style={{
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                    padding: '10px 8px', borderRadius: '12px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600,
-                    background: appTheme === 'neon' ? 'rgba(192, 132, 252, 0.22)' : 'rgba(15, 11, 28, 0.6)',
-                    border: appTheme === 'neon' ? '1.5px solid #c084fc' : '1px solid rgba(255,255,255,0.12)',
-                    color: appTheme === 'neon' ? '#f3e8ff' : '#94a3b8',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
+                    padding: '9px 6px', borderRadius: '12px', cursor: 'pointer', fontSize: '12px', fontWeight: 600,
+                    background: appTheme === 'neon' ? 'rgba(56, 189, 248, 0.24)' : appTheme === 'gold' ? 'rgba(255, 255, 255, 0.65)' : 'rgba(15, 11, 28, 0.6)',
+                    border: appTheme === 'neon' ? '1.5px solid #38bdf8' : appTheme === 'gold' ? '1px solid rgba(180, 125, 20, 0.28)' : '1px solid rgba(255,255,255,0.12)',
+                    color: appTheme === 'neon' ? '#e0f2fe' : appTheme === 'gold' ? '#4a3860' : '#94a3b8',
                   }}
                 >
-                  <img src="/icons/neon/crystal.png" alt="" style={{ width: 22, height: 22 }} />
-                  Неоновый Астрал
+                  <img src="/icons/neon/crystal.png" alt="" style={{ width: 18, height: 18 }} />
+                  Неон
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAppThemeState(setAppTheme('dark-gold'))}
+                  style={{
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
+                    padding: '9px 6px', borderRadius: '12px', cursor: 'pointer', fontSize: '12px', fontWeight: 600,
+                    background: appTheme === 'dark-gold' ? 'rgba(251, 191, 36, 0.24)' : appTheme === 'gold' ? 'rgba(255, 255, 255, 0.65)' : 'rgba(15, 11, 28, 0.6)',
+                    border: appTheme === 'dark-gold' ? '1.5px solid #fbbf24' : appTheme === 'gold' ? '1px solid rgba(180, 125, 20, 0.28)' : '1px solid rgba(255,255,255,0.12)',
+                    color: appTheme === 'dark-gold' ? '#fef08a' : appTheme === 'gold' ? '#4a3860' : '#94a3b8',
+                  }}
+                >
+                  <img src="/icons/gold/crown.png" alt="" style={{ width: 18, height: 18 }} />
+                  Золото
                 </button>
                 <button
                   type="button"
                   onClick={() => setAppThemeState(setAppTheme('gold'))}
                   style={{
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                    padding: '10px 8px', borderRadius: '12px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600,
-                    background: appTheme === 'gold' ? 'rgba(251, 191, 36, 0.22)' : 'rgba(15, 11, 28, 0.6)',
-                    border: appTheme === 'gold' ? '1.5px solid #fbbf24' : '1px solid rgba(255,255,255,0.12)',
-                    color: appTheme === 'gold' ? '#fef08a' : '#94a3b8',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
+                    padding: '9px 6px', borderRadius: '12px', cursor: 'pointer', fontSize: '12px', fontWeight: 600,
+                    background: appTheme === 'gold' ? 'rgba(245, 196, 81, 0.35)' : 'rgba(15, 11, 28, 0.6)',
+                    border: appTheme === 'gold' ? '1.5px solid #b47d14' : '1px solid rgba(255,255,255,0.12)',
+                    color: appTheme === 'gold' ? '#784f08' : '#94a3b8',
                   }}
                 >
-                  <img src="/icons/gold/crown.png" alt="" style={{ width: 22, height: 22 }} />
-                  Золотой Гримуар
+                  <img src="/icons/gold/sun.png" alt="" style={{ width: 18, height: 18 }} />
+                  Светлая
                 </button>
               </div>
             </div>
