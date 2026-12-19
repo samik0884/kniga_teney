@@ -174,7 +174,7 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
               color: isDarkGold ? '#fef08a' : isLight ? '#6e5b85' : '#94a3b8',
             }}
           >
-            <img src="/icons/gold/crown.png" alt="" style={{ width: 15, height: 15 }} />
+            <img src="/icons/pure-gold/crown.png" alt="" style={{ width: 15, height: 15 }} />
             Золото
           </button>
           <button

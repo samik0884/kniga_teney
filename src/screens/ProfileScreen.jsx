@@ -550,7 +550,7 @@ export default function ProfileScreen({ onBack }) {
                     color: appTheme === 'dark-gold' ? '#fef08a' : appTheme === 'gold' ? '#4a3860' : '#94a3b8',
                   }}
                 >
-                  <img src="/icons/gold/crown.png" alt="" style={{ width: 18, height: 18 }} />
+                  <img src="/icons/pure-gold/crown.png" alt="" style={{ width: 18, height: 18 }} />
                   Золото
                 </button>
                 <button
