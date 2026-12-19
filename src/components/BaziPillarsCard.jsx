@@ -1,37 +1,39 @@
+import ThemeIcon from './ThemeIcon';
+
 const STEMS = [
-  { ch: '甲', ru: 'Цзя (Ян Дерево)', el: 'Дерево 🌿', col: '#34d399' },
-  { ch: '乙', ru: 'И (Инь Дерево)', el: 'Дерево 🌿', col: '#34d399' },
-  { ch: '丙', ru: 'Бин (Ян Огонь)', el: 'Огонь 🔥', col: '#f87171' },
-  { ch: '丁', ru: 'Дин (Инь Огонь)', el: 'Огонь 🔥', col: '#f87171' },
-  { ch: '戊', ru: 'У (Ян Земля)', el: 'Земля ⛰️', col: '#fbbf24' },
-  { ch: '己', ru: 'Цзи (Инь Земля)', el: 'Земля ⛰️', col: '#fbbf24' },
-  { ch: '庚', ru: 'Гэн (Ян Металл)', el: 'Металл ⚔️', col: '#e2e8f0' },
-  { ch: '辛', ru: 'Синь (Инь Металл)', el: 'Металл ⚔️', col: '#e2e8f0' },
-  { ch: '壬', ru: 'Жэнь (Ян Вода)', el: 'Вода 💧', col: '#38bdf8' },
-  { ch: '癸', ru: 'Гуй (Инь Вода)', el: 'Вода 💧', col: '#38bdf8' },
+  { ch: '甲', ru: 'Цзя (Ян Дерево)', el: 'Дерево', iconName: 'wood', col: '#34d399' },
+  { ch: '乙', ru: 'И (Инь Дерево)', el: 'Дерево', iconName: 'wood', col: '#34d399' },
+  { ch: '丙', ru: 'Бин (Ян Огонь)', el: 'Огонь', iconName: 'fire', col: '#f87171' },
+  { ch: '丁', ru: 'Дин (Инь Огонь)', el: 'Огонь', iconName: 'fire', col: '#f87171' },
+  { ch: '戊', ru: 'У (Ян Земля)', el: 'Земля', iconName: 'earth', col: '#fbbf24' },
+  { ch: '己', ru: 'Цзи (Инь Земля)', el: 'Земля', iconName: 'earth', col: '#fbbf24' },
+  { ch: '庚', ru: 'Гэн (Ян Металл)', el: 'Металл', iconName: 'metal', col: '#e2e8f0' },
+  { ch: '辛', ru: 'Синь (Инь Металл)', el: 'Металл', iconName: 'metal', col: '#e2e8f0' },
+  { ch: '壬', ru: 'Жэнь (Ян Вода)', el: 'Вода', iconName: 'water', col: '#38bdf8' },
+  { ch: '癸', ru: 'Гуй (Инь Вода)', el: 'Вода', iconName: 'water', col: '#38bdf8' },
 ];
 
 const BRANCHES = [
-  { ch: '子', ru: 'Крыса', el: 'Вода 💧', col: '#38bdf8' },
-  { ch: '丑', ru: 'Бык', el: 'Земля ⛰️', col: '#fbbf24' },
-  { ch: '寅', ru: 'Тигр', el: 'Дерево 🌿', col: '#34d399' },
-  { ch: '卯', ru: 'Кролик', el: 'Дерево 🌿', col: '#34d399' },
-  { ch: '辰', ru: 'Дракон', el: 'Земля ⛰️', col: '#fbbf24' },
-  { ch: '巳', ru: 'Змея', el: 'Огонь 🔥', col: '#f87171' },
-  { ch: '午', ru: 'Лошадь', el: 'Огонь 🔥', col: '#f87171' },
-  { ch: '未', ru: 'Коза', el: 'Земля ⛰️', col: '#fbbf24' },
-  { ch: '申', ru: 'Обезьяна', el: 'Металл ⚔️', col: '#e2e8f0' },
-  { ch: '酉', ru: 'Петух', el: 'Металл ⚔️', col: '#e2e8f0' },
-  { ch: '戌', ru: 'Собака', el: 'Земля ⛰️', col: '#fbbf24' },
-  { ch: '亥', ru: 'Свинья', el: 'Вода 💧', col: '#38bdf8' },
+  { ch: '子', ru: 'Крыса', el: 'Вода', col: '#38bdf8' },
+  { ch: '丑', ru: 'Бык', el: 'Земля', col: '#fbbf24' },
+  { ch: '寅', ru: 'Тигр', el: 'Дерево', col: '#34d399' },
+  { ch: '卯', ru: 'Кролик', el: 'Дерево', col: '#34d399' },
+  { ch: '辰', ru: 'Дракон', el: 'Земля', col: '#fbbf24' },
+  { ch: '巳', ru: 'Змея', el: 'Огонь', col: '#f87171' },
+  { ch: '午', ru: 'Лошадь', el: 'Огонь', col: '#f87171' },
+  { ch: '未', ru: 'Коза', el: 'Земля', col: '#fbbf24' },
+  { ch: '申', ru: 'Обезьяна', el: 'Металл', col: '#e2e8f0' },
+  { ch: '酉', ru: 'Петух', el: 'Металл', col: '#e2e8f0' },
+  { ch: '戌', ru: 'Собака', el: 'Земля', col: '#fbbf24' },
+  { ch: '亥', ru: 'Свинья', el: 'Вода', col: '#38bdf8' },
 ];
 
 const YEAR_EL_ADJ = {
-  'Дерево 🌿': 'Деревянная',
-  'Огонь 🔥': 'Огненная',
-  'Земля ⛰️': 'Земляная',
-  'Металл ⚔️': 'Металлическая',
-  'Вода 💧': 'Водяная',
+  Дерево: 'Деревянная',
+  Огонь: 'Огненная',
+  Земля: 'Земляная',
+  Металл: 'Металлическая',
+  Вода: 'Водяная',
 };
 
 export default function BaziPillarsCard({ dateStr = '1993-04-23', timeStr = '12:00' }) {
@@ -83,7 +85,9 @@ export default function BaziPillarsCard({ dateStr = '1993-04-23', timeStr = '12:
 
             <section style={{ padding: '6px 0', borderTop: '1px dashed rgba(255,255,255,0.1)', borderBottom: '1px dashed rgba(255,255,255,0.1)', marginBottom: '6px' }}>
               <strong style={{ fontSize: '22px', color: p.stem.col, display: 'block', lineHeight: 1.1 }}>{p.stem.ch}</strong>
-              <span style={{ fontSize: '9.5px', color: '#e2e8f0', display: 'block', marginTop: '2px' }}>{p.stem.el}</span>
+              <span style={{ fontSize: '9.5px', color: '#e2e8f0', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '3px', marginTop: '3px' }}>
+                <ThemeIcon name={p.stem.iconName} size={12} /> {p.stem.el}
+              </span>
             </section>
 
             <strong style={{ fontSize: '22px', color: p.branch.col, display: 'block', lineHeight: 1.1 }}>{p.branch.ch}</strong>
@@ -100,10 +104,14 @@ export default function BaziPillarsCard({ dateStr = '1993-04-23', timeStr = '12:
           padding: '9px 12px',
           fontSize: '12px',
           color: '#fef08a',
-          textAlign: 'center',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '6px',
         }}
       >
-        🧧 Твой элемент: <strong>{dStem.ru}</strong> • Год: <strong>{yearFullTitle}</strong>
+        <ThemeIcon name={dStem.iconName} size={15} />
+        <span>Твой элемент: <strong>{dStem.ru}</strong> • Год: <strong>{yearFullTitle}</strong></span>
       </section>
     </section>
   );

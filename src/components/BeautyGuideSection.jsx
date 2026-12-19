@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { API_BASE } from '../config/api';
+import ThemeIcon from './ThemeIcon';
 
 const GOOD_DAYS = new Set([5, 6, 8, 11, 13, 14, 19, 21, 22, 23, 27, 28]);
 const BAD_DAYS = new Set([9, 12, 15, 18, 20, 26, 29]);
@@ -78,6 +79,7 @@ export default function BeautyGuideSection({ initialDate }) {
       .catch(() => setDays([]))
       .finally(() => setLoading(false));
   }, [selectedDate]);
+
   const currentDay = days[0] ? getDayDetails(days[0]) : null;
   const bestUpcoming = days.slice(1).find((d) => GOOD_DAYS.has(Number(d.lunar_day)));
 
@@ -103,7 +105,7 @@ export default function BeautyGuideSection({ initialDate }) {
   return (
     <section style={{ marginTop: '14px' }}>
       <section style={{ ...cardBox, borderLeft: '3px solid #ffe066', color: '#e2e8f0', fontSize: '13px', lineHeight: 1.5 }}>
-        💇 <strong style={{ color: '#ffe066' }}>Лунный Бьюти-Гид</strong> — подбор лучших дней для стрижки, окрашивания и ухода по фазам Луны.
+        <ThemeIcon name="scissors" size={16} /> <strong style={{ color: '#ffe066' }}>Лунный Бьюти-Гид</strong> — подбор лучших дней для стрижки, окрашивания и ухода по фазам Луны.
       </section>
 
       <section style={cardBox}>
@@ -120,16 +122,16 @@ export default function BeautyGuideSection({ initialDate }) {
         <button
           type="button"
           onClick={() => setSelectedDate(todayIso)}
-          style={{ padding: '11px', borderRadius: '12px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+          style={{ padding: '11px', borderRadius: '12px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
         >
-          📅 Сегодня
+          <ThemeIcon name="calendar" size={16} /> Сегодня
         </button>
         <button
           type="button"
           onClick={() => bestUpcoming && setSelectedDate(bestUpcoming.date)}
-          style={{ padding: '11px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(52, 211, 153, 0.5)', color: '#6ee7b7', fontWeight: 700, fontSize: '12.5px', cursor: 'pointer' }}
+          style={{ padding: '11px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(52, 211, 153, 0.5)', color: '#6ee7b7', fontWeight: 700, fontSize: '12.5px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
         >
-          ✨ Ближайший лучший {bestUpcoming ? `(${fmtShort(bestUpcoming.date)})` : ''}
+          <ThemeIcon name="star" size={15} /> Ближайший лучший {bestUpcoming ? `(${fmtShort(bestUpcoming.date)})` : ''}
         </button>
       </section>
 
@@ -138,43 +140,45 @@ export default function BeautyGuideSection({ initialDate }) {
       ) : currentDay && (
         <section style={{ ...cardBox, border: `1.5px solid ${currentDay.statusColor}`, boxShadow: `0 0 20px ${currentDay.statusColor}22` }}>
           <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-            <strong style={{ fontSize: '16px', color: '#ffe066' }}>🌕 {currentDay.ld}-й Лунный день</strong>
+            <strong style={{ fontSize: '16px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <ThemeIcon name="moon" size={18} /> {currentDay.ld}-й Лунный день
+            </strong>
             <span style={{ padding: '5px 11px', borderRadius: '99px', fontSize: '12px', fontWeight: 700, border: `1px solid ${currentDay.statusColor}`, color: currentDay.statusColor, background: 'rgba(0,0,0,0.35)' }}>
               {currentDay.status}
             </span>
           </section>
 
           <section style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
-            <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '12px', background: 'rgba(255,255,255,0.07)', color: '#e2e8f0' }}>
-              {currentDay.isWaxing ? '🌒 Растущая Луна' : '🌘 Убывающая Луна'}
+            <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '12px', background: 'rgba(255,255,255,0.07)', color: '#e2e8f0', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <ThemeIcon name="moon" size={14} /> {currentDay.isWaxing ? 'Растущая Луна' : 'Убывающая Луна'}
             </span>
-            <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '12px', background: 'rgba(255,255,255,0.07)', color: '#fef08a' }}>
-              ♈ Луна в знаке: {currentDay.sign}
+            <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '12px', background: 'rgba(255,255,255,0.07)', color: '#fef08a', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <ThemeIcon name="star" size={14} /> Луна в знаке: {currentDay.sign}
             </span>
             {currentDay.isMoney && (
-              <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '12px', background: 'rgba(255,224,102,0.16)', border: '1px solid rgba(255,224,102,0.45)', color: '#ffe066', fontWeight: 600 }}>
-                💰 Денежная стрижка
+              <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '12px', background: 'rgba(255,224,102,0.16)', border: '1px solid rgba(255,224,102,0.45)', color: '#ffe066', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <ThemeIcon name="coin" size={14} /> Денежная стрижка
               </span>
             )}
           </section>
 
           <p style={{ margin: '0 0 12px', padding: '10px', borderRadius: '10px', background: 'rgba(168,85,247,0.14)', border: '1px solid rgba(168,85,247,0.35)', fontSize: '12.5px', lineHeight: 1.45, color: '#f3e8ff' }}>
-            ✨ {currentDay.hint}
+            <ThemeIcon name="star" size={14} /> {currentDay.hint}
           </p>
 
           <section style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', lineHeight: 1.5 }}>
-            <p style={{ margin: 0 }}><strong style={{ color: '#ffe066' }}>✂️ Стрижка и форма:</strong> {currentDay.haircut}</p>
-            <p style={{ margin: 0 }}><strong style={{ color: '#f472b6' }}>🎨 Окрашивание:</strong> {currentDay.color}</p>
-            <p style={{ margin: 0 }}><strong style={{ color: '#60a5fa' }}>💅 Маникюр и уход:</strong> {currentDay.nails}</p>
-            <p style={{ margin: 0 }}><strong style={{ color: '#34d399' }}>🧴 Кожа и тело:</strong> {currentDay.skin}</p>
+            <p style={{ margin: 0 }}><strong style={{ color: '#ffe066' }}><ThemeIcon name="scissors" size={15} /> Стрижка и форма:</strong> {currentDay.haircut}</p>
+            <p style={{ margin: 0 }}><strong style={{ color: '#f472b6' }}><ThemeIcon name="palette" size={15} /> Окрашивание:</strong> {currentDay.color}</p>
+            <p style={{ margin: 0 }}><strong style={{ color: '#60a5fa' }}><ThemeIcon name="crystal" size={15} /> Маникюр и уход:</strong> {currentDay.nails}</p>
+            <p style={{ margin: 0 }}><strong style={{ color: '#34d399' }}><ThemeIcon name="herb" size={15} /> Кожа и тело:</strong> {currentDay.skin}</p>
           </section>
         </section>
       )}
 
       {days.length > 1 && (
         <section style={cardBox}>
-          <strong style={{ display: 'block', fontSize: '13.5px', color: '#ffe066', marginBottom: '10px' }}>
-            📅 Прогноз на 7 дней (нажмите на дату для разбора)
+          <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#ffe066', marginBottom: '10px' }}>
+            <ThemeIcon name="calendar" size={16} /> Прогноз на 7 дней (нажмите на дату для разбора)
           </strong>
           {days.slice(1).map((d) => {
             const info = getDayDetails(d);

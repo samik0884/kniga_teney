@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { API_BASE } from '../config/api';
+import ThemeIcon from './ThemeIcon';
 
 const PLANET_ADVICE = {
   Mercury: {
@@ -54,6 +55,7 @@ export default function RetroTrafficSection({ initialDate }) {
       .catch(() => setPlanets([]))
       .finally(() => setLoading(false));
   }, [selectedDate]);
+
   const byKey = (k) => planets.find((p) => p.key === k) || {};
   const merc = byKey('Mercury');
   const ven = byKey('Venus');
@@ -64,22 +66,22 @@ export default function RetroTrafficSection({ initialDate }) {
 
   const traffic = [
     {
-      icon: '📱', label: 'Техника',
+      iconName: 'shield', label: 'Техника',
       state: merc.retro ? 'Нельзя' : merc.shadow ? 'Осторожно' : 'Можно',
       color: merc.retro ? '#f87171' : merc.shadow ? '#fbbf24' : '#34d399',
     },
     {
-      icon: '📝', label: 'Сделки',
+      iconName: 'scroll', label: 'Сделки',
       state: merc.retro || jup.retro ? 'Осторожно' : 'Можно',
       color: merc.retro || jup.retro ? '#fbbf24' : '#34d399',
     },
     {
-      icon: '💍', label: 'Отношения',
+      iconName: 'heart', label: 'Отношения',
       state: ven.retro ? 'Осторожно' : 'Можно',
       color: ven.retro ? '#fbbf24' : '#34d399',
     },
     {
-      icon: '🚀', label: 'Старт дел',
+      iconName: 'fire', label: 'Старт дел',
       state: mars.retro ? 'Нельзя' : merc.retro || jup.retro ? 'Осторожно' : 'Можно',
       color: mars.retro ? '#f87171' : merc.retro || jup.retro ? '#fbbf24' : '#34d399',
     },
@@ -96,7 +98,7 @@ export default function RetroTrafficSection({ initialDate }) {
   return (
     <section>
       <section style={{ ...cardBox, borderLeft: '3px solid #ffe066', color: '#e2e8f0', fontSize: '13px', lineHeight: 1.5 }}>
-        ⚡ <strong style={{ color: '#ffe066' }}>Ретроградные Планеты</strong> — космический светофор для важных покупок, договоров и отношений.
+        <ThemeIcon name="saturn" size={16} /> <strong style={{ color: '#ffe066' }}>Ретроградные Планеты</strong> — космический светофор для важных покупок, договоров и отношений.
       </section>
 
       <section style={cardBox}>
@@ -113,17 +115,17 @@ export default function RetroTrafficSection({ initialDate }) {
         <button
           type="button"
           onClick={() => setSelectedDate(todayIso)}
-          style={{ padding: '11px', borderRadius: '12px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+          style={{ padding: '11px', borderRadius: '12px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
         >
-          📅 Сегодня
+          <ThemeIcon name="calendar" size={16} /> Сегодня
         </button>
         {nearestRetro && (
           <button
             type="button"
             onClick={() => setSelectedDate(nearestRetro.next_turn)}
-            style={{ padding: '11px', borderRadius: '12px', background: 'rgba(255, 224, 102, 0.14)', border: '1px solid rgba(255, 224, 102, 0.5)', color: '#ffe066', fontWeight: 700, fontSize: '12.5px', cursor: 'pointer' }}
+            style={{ padding: '11px', borderRadius: '12px', background: 'rgba(255, 224, 102, 0.14)', border: '1px solid rgba(255, 224, 102, 0.5)', color: '#ffe066', fontWeight: 700, fontSize: '12.5px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
           >
-            ☀️ Выход {nearestRetro.name} ({fmtRuDate(nearestRetro.next_turn)})
+            <ThemeIcon name="sun" size={15} /> Выход {nearestRetro.name} ({fmtRuDate(nearestRetro.next_turn)})
           </button>
         )}
       </section>
@@ -131,7 +133,7 @@ export default function RetroTrafficSection({ initialDate }) {
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', marginBottom: '12px' }}>
         {traffic.map((t) => (
           <section key={t.label} style={{ ...cardBox, padding: '10px 4px', marginBottom: 0, textAlign: 'center' }}>
-            <span style={{ fontSize: '16px', display: 'block', marginBottom: '4px' }}>{t.icon}</span>
+            <span style={{ display: 'block', marginBottom: '4px' }}><ThemeIcon name={t.iconName} size={22} /></span>
             <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block', marginBottom: '3px' }}>{t.label}</span>
             <strong style={{ fontSize: '11.5px', color: t.color }}>{t.state}</strong>
           </section>
@@ -152,11 +154,14 @@ export default function RetroTrafficSection({ initialDate }) {
               : `Директ • до ${fmtRuDate(p.next_turn)}`;
           const adviceMap = PLANET_ADVICE[p.key] || {};
           const text = isRetro ? (adviceMap.retro || p.desc) : isShadow ? (adviceMap.shadow || p.desc) : (adviceMap.direct || p.desc);
+          const planetIcon = String(p.key || '').toLowerCase();
 
           return (
             <section key={p.key} style={{ ...cardBox, border: `1px solid ${accent}66` }}>
               <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                <strong style={{ fontSize: '15px', color: '#ffe066' }}>{p.glyph} {p.name}</strong>
+                <strong style={{ fontSize: '15px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <ThemeIcon name={planetIcon} size={20} /> {p.name}
+                </strong>
                 <span style={{ padding: '4px 10px', borderRadius: '99px', fontSize: '11.5px', fontWeight: 700, border: `1px solid ${accent}`, color: accent, background: 'rgba(0,0,0,0.35)', whiteSpace: 'nowrap' }}>
                   {badgeText}
                 </span>
