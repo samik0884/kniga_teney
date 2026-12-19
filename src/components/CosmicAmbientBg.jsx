@@ -20,19 +20,19 @@ export default function CosmicAmbientBg() {
     return () => window.removeEventListener('app_theme_changed', onTheme);
   }, []);
 
-  const isGold = theme === 'gold';
+  const isLight = theme === 'gold';
+  const isDarkGold = theme === 'dark-gold';
 
-  // Палитра гравировки для светлого Золота и голограмм для тёмного Неона
-  const c1 = isGold ? '#9a6b11' : '#38bdf8';       // Основной контур (бронза / циан)
-  const c2 = isGold ? '#7c3aed' : '#e879f9';       // Второй контур (аметист / фуксия)
-  const cSoft = isGold ? '#b47d14' : '#7dd3fc';    // Мягкий акцент
-  const glow1 = isGold ? 'rgba(180, 125, 20, 0.25)' : 'rgba(56, 189, 248, 0.45)';
-  const glow2 = isGold ? 'rgba(124, 58, 237, 0.22)' : 'rgba(232, 121, 249, 0.42)';
+  const c1 = isLight ? '#9a6b11' : isDarkGold ? '#ffe066' : '#38bdf8';
+  const c2 = isLight ? '#7c3aed' : isDarkGold ? '#c084fc' : '#e879f9';
+  const cSoft = isLight ? '#b47d14' : isDarkGold ? '#fbbf24' : '#7dd3fc';
+  const glow1 = isLight ? 'rgba(180, 125, 20, 0.25)' : isDarkGold ? 'rgba(255, 224, 102, 0.45)' : 'rgba(56, 189, 248, 0.45)';
+  const glow2 = isLight ? 'rgba(124, 58, 237, 0.22)' : isDarkGold ? 'rgba(192, 132, 252, 0.4)' : 'rgba(232, 121, 249, 0.42)';
 
   return (
     <section aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
       {(pathname.includes('my-day') || pathname.includes('keeper-day')) && (
-        <motion.svg viewBox="0 0 400 400" animate={{ rotate: 360 }} transition={{ duration: 75, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', top: '12%', left: '50%', width: '430px', height: '430px', marginLeft: '-215px', opacity: isGold ? 0.24 : 0.38, filter: `drop-shadow(0 0 16px ${glow1})` }}>
+        <motion.svg viewBox="0 0 400 400" animate={{ rotate: 360 }} transition={{ duration: 75, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', top: '12%', left: '50%', width: '430px', height: '430px', marginLeft: '-215px', opacity: isLight ? 0.24 : 0.38, filter: `drop-shadow(0 0 18px ${glow1})` }}>
           <circle cx="200" cy="200" r="160" fill="none" stroke={c1} strokeWidth="1.8" strokeDasharray="6 6" />
           <circle cx="200" cy="40" r="22" fill={cSoft} />
           <circle cx="200" cy="40" r="34" fill="none" stroke={c1} strokeWidth="1.5" opacity="0.75" />
@@ -41,11 +41,11 @@ export default function CosmicAmbientBg() {
       )}
 
       {(pathname.includes('destiny') || pathname.includes('keeper-destiny')) && (
-        <motion.svg viewBox="0 0 420 320" animate={{ y: [-10, 10, -10], rotate: [-2, 2, -2] }} transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }} style={{ position: 'absolute', top: '13%', right: '-35px', width: '380px', opacity: isGold ? 0.26 : 0.42, filter: `drop-shadow(0 0 20px ${glow2})` }}>
+        <motion.svg viewBox="0 0 420 320" animate={{ y: [-10, 10, -10], rotate: [-2, 2, -2] }} transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }} style={{ position: 'absolute', top: '13%', right: '-35px', width: '380px', opacity: isLight ? 0.26 : 0.42, filter: `drop-shadow(0 0 22px ${glow2})` }}>
           <defs>
             <radialGradient id="satBody" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stopColor={isGold ? '#f59e0b' : '#38bdf8'} />
-              <stop offset="100%" stopColor={isGold ? '#6d28d9' : '#7c3aed'} />
+              <stop offset="0%" stopColor={isLight ? '#f59e0b' : isDarkGold ? '#fef08a' : '#38bdf8'} />
+              <stop offset="100%" stopColor={isLight ? '#6d28d9' : '#7c3aed'} />
             </radialGradient>
           </defs>
           <ellipse cx="210" cy="160" rx="190" ry="48" transform="rotate(-22 210 160)" fill="none" stroke={c1} strokeWidth="8" opacity="0.65" />
@@ -60,9 +60,9 @@ export default function CosmicAmbientBg() {
             <motion.span
               key={idx}
               initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: [0, isGold ? 0.35 : 0.58, 0], scale: [0.9, 1.15, 0.95], y: [0, -16, -28] }}
+              animate={{ opacity: [0, isLight ? 0.35 : 0.58, 0], scale: [0.9, 1.15, 0.95], y: [0, -16, -28] }}
               transition={{ duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }}
-              style={{ position: 'absolute', left, top, fontSize: '42px', fontWeight: 700, color: c1, textShadow: `0 0 18px ${glow1}, 0 0 34px ${glow2}`, fontFamily: 'serif' }}
+              style={{ position: 'absolute', left, top, fontSize: '42px', fontWeight: 700, color: c1, textShadow: `0 0 20px ${glow1}, 0 0 38px ${glow2}`, fontFamily: 'serif' }}
             >
               {char}
             </motion.span>
@@ -71,14 +71,14 @@ export default function CosmicAmbientBg() {
       )}
 
       {(pathname.includes('relationships') || pathname.includes('keeper-love')) && (
-        <motion.svg viewBox="0 0 360 360" animate={{ rotate: -360 }} transition={{ duration: 90, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', top: '17%', left: '50%', width: '380px', marginLeft: '-190px', opacity: isGold ? 0.24 : 0.34, filter: `drop-shadow(0 0 16px ${glow2})` }}>
-          <circle cx="150" cy="180" r="110" fill="none" stroke={isGold ? '#db2777' : '#f472b6'} strokeWidth="2.2" />
+        <motion.svg viewBox="0 0 360 360" animate={{ rotate: -360 }} transition={{ duration: 90, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', top: '17%', left: '50%', width: '380px', marginLeft: '-190px', opacity: isLight ? 0.24 : 0.34, filter: `drop-shadow(0 0 18px ${glow2})` }}>
+          <circle cx="150" cy="180" r="110" fill="none" stroke={isLight ? '#db2777' : '#f472b6'} strokeWidth="2.2" />
           <circle cx="210" cy="180" r="110" fill="none" stroke={c1} strokeWidth="2.2" />
         </motion.svg>
       )}
 
       {(pathname === '/' || pathname.includes('classic') || pathname.includes('profile') || pathname.includes('help-keeper')) && (
-        <motion.svg viewBox="0 0 400 400" animate={{ rotate: 360 }} transition={{ duration: 140, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', top: '14%', left: '50%', width: '420px', marginLeft: '-210px', opacity: isGold ? 0.22 : 0.3, filter: `drop-shadow(0 0 16px ${glow1})` }}>
+        <motion.svg viewBox="0 0 400 400" animate={{ rotate: 360 }} transition={{ duration: 140, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', top: '14%', left: '50%', width: '420px', marginLeft: '-210px', opacity: isLight ? 0.22 : 0.3, filter: `drop-shadow(0 0 18px ${glow1})` }}>
           <circle cx="200" cy="200" r="175" fill="none" stroke={c1} strokeWidth="1.6" strokeDasharray="3 7" />
           <circle cx="200" cy="200" r="145" fill="none" stroke={c2} strokeWidth="1.3" />
           <circle cx="200" cy="200" r="95" fill="none" stroke={c1} strokeWidth="1.2" strokeDasharray="8 6" />
