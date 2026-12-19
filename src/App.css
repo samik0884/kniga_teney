@@ -253,9 +253,14 @@ body.theme-gold .app-content section[style*="rgba(1"],
 body.theme-gold .app-content section[style*="rgba(2"],
 body.theme-gold .app-content div[style*="rgba(1"],
 body.theme-gold .app-content div[style*="rgba(2"] {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 240, 255, 0.88) 100%) !important;
-  border-color: rgba(180, 125, 20, 0.32) !important;
-  box-shadow: 0 8px 24px -6px rgba(88, 60, 125, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.18) 100%) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  border-right: 1px solid rgba(180, 125, 20, 0.25) !important;
+  border-bottom: 1px solid rgba(180, 125, 20, 0.28) !important;
+  box-shadow: 0 16px 32px -8px rgba(72, 44, 110, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
 }
 
 /* Перекрашиваем белый и светло-серый текст в тёмные чернила */
