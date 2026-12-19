@@ -168,6 +168,9 @@ export default function MyDayScreen({ isClassic = false }) {
   const [selectedPresetIdx, setSelectedPresetIdx] = useState('manual');
 
   const [moonHtml, setMoonHtml] = useState('');
+  const [moonIcon, setMoonIcon] = useState('moon');
+  const [moonSymbolTitle, setMoonSymbolTitle] = useState('');
+
   const [bioData, setBioData] = useState(null);
   const [hoursData, setHoursData] = useState(null);
   const [adviceData, setAdviceData] = useState(null);
@@ -263,9 +266,18 @@ export default function MyDayScreen({ isClassic = false }) {
       if (tabId === 'lunar') {
         const moon = await fetch(`${API_BASE}/api/v1/moon-calendar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: targetDate }) }).then((r) => r.json());
         const mHtml = moon?.data || 'Лунный календарь недоступен.';
+        const ic = moon?.lunar_icon || 'moon';
+        const sym = moon?.lunar_symbol || '';
         setMoonHtml(mHtml);
-        setModalScroll({ title: `🌙 Лунный день на ${targetDate}`, html: mHtml });
-      } else if (tabId === 'bio') {
+        setMoonIcon(ic);
+        setMoonSymbolTitle(sym);
+        setModalScroll({
+          title: `Лунный день на ${targetDate}`,
+          html: mHtml,
+          cards: [<span key="lunar-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 6px' }}><ThemeIcon name={ic} size={36} /> <strong>Символ суток: {sym || 'Луна'}</strong></span>],
+        });
+      }
+ else if (tabId === 'bio') {
         const res = await fetch(`${API_BASE}/api/v1/astrology/biorhythms`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ birthdate: person.date, gender: person.gender, target_date: targetDate, tz_offset: tzOffset }) }).then((r) => r.json());
         setBioData(res);
       } else if (tabId === 'hours') {
@@ -561,12 +573,24 @@ export default function MyDayScreen({ isClassic = false }) {
 
               {activeTab === 'lunar' && (
                 <section>
-                  <section onClick={() => setModalScroll({ title: `🌙 Лунный день на ${targetDate}`, html: moonHtml })} style={{ ...crystalGlass, marginBottom: '12px', cursor: 'pointer', borderColor: 'rgba(52,211,153,0.45)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
-                    <section>
-                      <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block', marginBottom: '2px' }}>🌙 Характеристика Лунного дня</strong>
-                      <span style={{ color: '#cbd5e1', fontSize: '12px' }}>Символ суток, энергия Луны и рекомендации</span>
+                  <section
+                    onClick={() => setModalScroll({
+                      title: `Лунный день на ${targetDate}`,
+                      html: moonHtml,
+                      cards: [<span key="lunar-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 6px' }}><ThemeIcon name={moonIcon} size={36} /> <strong>Символ суток: {moonSymbolTitle || 'Луна'}</strong></span>],
+                    })}
+                    style={{ ...crystalGlass, marginBottom: '12px', cursor: 'pointer', borderColor: 'rgba(52,211,153,0.45)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
+                  >
+                    <section style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <ThemeIcon name={moonIcon} size={38} />
+                      <section>
+                        <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block', marginBottom: '2px' }}>Характеристика Лунного дня</strong>
+                        <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{moonSymbolTitle ? `Символ: ${moonSymbolTitle}` : 'Символ суток, энергия Луны и рекомендации'}</span>
+                      </section>
                     </section>
-                    <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, border: '1px solid #34d399', color: '#34d399', background: 'rgba(0,0,0,0.35)', whiteSpace: 'nowrap' }}>📜 Свиток</span>
+                    <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, border: '1px solid #34d399', color: '#34d399', background: 'rgba(0,0,0,0.35)', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <ThemeIcon name="scroll" size={14} /> Свиток
+                    </span>
                   </section>
                   <BeautyGuideSection initialDate={targetDate} />
                 </section>
@@ -795,7 +819,8 @@ export default function MyDayScreen({ isClassic = false }) {
         </section>
       )}
 
-      <ManuscriptModal isOpen={Boolean(modalScroll)} title={modalScroll?.title} html={modalScroll?.html} text={modalScroll?.text} onClose={() => setModalScroll(null)} />
+      <ManuscriptModal isOpen={Boolean(modalScroll)} title={modalScroll?.title} html={modalScroll?.html} text={modalScroll?.text} cards={modalScroll?.cards} onClose={() => setModalScroll(null)} />
+
     </section>
   );
 }
