@@ -49,6 +49,6 @@ export function initAppTheme() {
 
 export function getThemeIcon(iconName, themeOverride) {
   const current = themeOverride || getAppTheme();
-  const folder = current === 'neon' ? 'neon' : 'gold';
+  const folder = current === 'neon' ? 'neon' : current === 'dark-gold' ? 'pure-gold' : 'gold';
   return `/icons/${folder}/${iconName}.png`;
 }
