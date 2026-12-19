@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { API_BASE } from '../config/api';
 import { useState, useEffect, useRef } from 'react';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
+import ThemeIcon from '../components/ThemeIcon';
 
 
 const GOOD_BEAUTY_DAYS = new Set([5, 6, 8, 11, 13, 14, 19, 21, 22, 23, 27, 28]);
@@ -232,8 +233,8 @@ export default function ClassicDashboardScreen() {
       ) : (
         <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} style={{ ...crystalGlass, textAlign: 'center', marginBottom: '12px' }}>
           <strong style={{ fontSize: '17px', color: '#ffe066', display: 'block' }}>Приветствую, {userName}! 🔮</strong>
-          <span style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginTop: '4px' }}>
-            {zIcon} {zName} • {eIcon} {eName} • 📍 {userCity}
+          <span style={{ fontSize: '12px', color: '#cbd5e1', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '4px' }}>
+            <ThemeIcon name={zSlug} size={15} /> {zName} • <ThemeIcon name={eSlug} size={15} /> {eName} • 📍 {userCity}
           </span>
         </motion.section>
       )}
@@ -241,18 +242,22 @@ export default function ClassicDashboardScreen() {
       <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px' }}>
         <section style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <motion.section whileTap={{ scale: 0.96 }} onClick={() => navigate('/my-day?tab=west')} style={{ ...crystalGlass, textAlign: 'center', cursor: 'pointer' }}>
-            <img src={`${API_BASE}/static/images/zodiac/${zSlug}.webp`} alt={zName} style={{ width: '56px', height: '56px', objectFit: 'contain', display: 'block', margin: '0 auto 2px' }} />
+            <ThemeIcon name={zSlug} size={56} style={{ display: 'block', margin: '0 auto 4px' }} />
+            <strong style={{ fontSize: '12.5px', color: '#fef08a', display: 'block' }}>{zName}</strong>
             <span style={{ fontSize: '11px', color: '#cbd5e1' }}>Прогноз суток →</span>
           </motion.section>
 
           <motion.section whileTap={{ scale: 0.96 }} onClick={() => navigate('/my-day?tab=east')} style={{ ...crystalGlass, textAlign: 'center', cursor: 'pointer' }}>
-            <img src={`${API_BASE}/static/images/zodiac/${eSlug}.webp`} alt={eName} style={{ width: '56px', height: '56px', objectFit: 'contain', display: 'block', margin: '0 auto 2px' }} />
+            <ThemeIcon name={eSlug} size={56} style={{ display: 'block', margin: '0 auto 4px' }} />
+            <strong style={{ fontSize: '12.5px', color: '#fef08a', display: 'block' }}>{eName}</strong>
             <span style={{ fontSize: '11px', color: '#cbd5e1' }}>Восточный цикл →</span>
           </motion.section>
         </section>
 
         <motion.section whileTap={{ scale: 0.96 }} onClick={() => navigate('/artifact-workshop')} style={{ ...goldCrystal, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}>
-          <strong style={{ fontSize: '14px', color: '#fef08a', textAlign: 'center' }}>🧿 Талисман Дня</strong>
+          <strong style={{ fontSize: '14px', color: '#fef08a', textAlign: 'center', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <ThemeIcon name="amulet" size={18} /> Талисман Дня
+          </strong>
           <canvas
             ref={miniSigilRef}
             style={{
@@ -265,7 +270,7 @@ export default function ClassicDashboardScreen() {
           />
           <strong style={{ fontSize: '12px', color: '#ffe066' }}>Создать обои →</strong>
         </motion.section>
-       </section>
+      </section>
       <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} style={{ ...crystalGlass, marginBottom: '12px' }}>
         <strong style={{ fontSize: '14px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>
           📊 Кривые Биологической Активности
@@ -283,12 +288,16 @@ export default function ClassicDashboardScreen() {
 
       <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px' }}>
         <motion.section whileTap={{ scale: 0.96 }} onClick={() => navigate('/my-day?tab=lunar')} style={{ ...crystalGlass, cursor: 'pointer', padding: '12px' }}>
-          <strong style={{ fontSize: '13px', color: '#f1f5f9', display: 'block', marginBottom: '4px' }}>💇 Стрижка сегодня</strong>
+          <strong style={{ fontSize: '13px', color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+            <ThemeIcon name="scissors" size={16} /> Стрижка сегодня
+          </strong>
           <strong style={{ fontSize: '12px', color: haircutStatus.color }}>{haircutStatus.label}</strong>
         </motion.section>
 
         <motion.section whileTap={{ scale: 0.96 }} onClick={() => navigate('/my-day?tab=retro')} style={{ ...crystalGlass, cursor: 'pointer', padding: '12px' }}>
-          <strong style={{ fontSize: '13px', color: '#f1f5f9', display: 'block', marginBottom: '4px' }}>☿ Статус Меркурия</strong>
+          <strong style={{ fontSize: '13px', color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+            <ThemeIcon name="mercury" size={16} /> Статус Меркурия
+          </strong>
           <strong style={{ fontSize: '12px', color: mercuryStatus.color }}>{mercuryStatus.label}</strong>
         </motion.section>
       </section>
@@ -298,7 +307,7 @@ export default function ClassicDashboardScreen() {
         return (
           <motion.section whileTap={{ scale: 0.98 }} onClick={() => navigate(deal.path)} style={{ ...goldCrystal, marginBottom: '12px', cursor: 'pointer' }}>
             <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-              <strong style={{ fontSize: '12px', color: '#ffe066', letterSpacing: '0.5px' }}>🎁 БЛАГОСЛОВЕНИЕ ЗВЁЗД ДНЯ</strong>
+              <strong style={{ fontSize: '12px', color: '#ffe066', letterSpacing: '0.5px' }}><ThemeIcon name="gift" size={15} /> БЛАГОСЛОВЕНИЕ ЗВЁЗД ДНЯ</strong>
               <span style={{ fontSize: '11.5px', color: '#fef08a', fontWeight: 700, padding: '2px 8px', borderRadius: '8px', background: 'rgba(0,0,0,0.35)' }}>
                 ⏳ {countdown}
               </span>
