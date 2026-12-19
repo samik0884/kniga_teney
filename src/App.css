@@ -31,6 +31,77 @@ body.theme-neon {
   --btn-text: #7dd3fc;
 }
 
+
+/* =========================================================
+   КОРОБКА 1.5: ТЁМНОЕ ЗОЛОТО «ЗОЛОТОЙ ГРИМУАР» (Родной тёмный)
+   ========================================================= */
+body.theme-dark-gold {
+  --bg-main: #090514;
+  --bg-gradient: radial-gradient(circle at 20% 0%, #1c1330 0%, #090514 65%, #06030d 100%);
+  --bg-header: rgba(9, 7, 16, 0.88);
+  --bg-pill: rgba(18, 22, 38, 0.78);
+  --bg-card: rgba(24, 18, 40, 0.82);
+
+  --text-primary: #f3e8ff;
+  --text-secondary: #cbd5e1;
+
+  --accent-primary: #ffe066;      /* Родное тёплое золото */
+  --accent-secondary: #c084fc;    /* Магический сиреневый */
+  --accent-title: #ffe066;        /* Золотой заголовок */
+  --pill-text: #fef08a;
+  --pill-border: rgba(226, 194, 117, 0.35);
+
+  --card-border: rgba(226, 194, 117, 0.35);
+  --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.72), inset 0 0 18px rgba(255, 224, 102, 0.06);
+  --btn-bg: linear-gradient(135deg, rgba(255, 224, 102, 0.22) 0%, rgba(168, 85, 247, 0.14) 100%);
+  --btn-border: rgba(226, 194, 117, 0.55);
+  --btn-text: #ffe066;
+}
+
+body.theme-dark-gold h1,
+body.theme-dark-gold h2,
+body.theme-dark-gold .gold-title {
+  color: var(--accent-title) !important;
+  text-shadow: 0 2px 16px rgba(255, 224, 102, 0.35);
+}
+
+body.theme-dark-gold .scroll-manuscript {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 15px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at center, rgba(42, 30, 62, 0.86) 0%, rgba(12, 9, 20, 0.96) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 224, 102, 0.025) 0px, rgba(255, 224, 102, 0.025) 1px, transparent 1px, transparent 4px);
+  border: 1.5px solid rgba(255, 224, 102, 0.58);
+  outline: 1px solid rgba(226, 194, 117, 0.22);
+  outline-offset: -5px;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(255, 224, 102, 0.14),
+    inset 0 0 26px rgba(0, 0, 0, 0.8),
+    inset 0 2px 0 rgba(255, 235, 150, 0.42),
+    inset 0 -2px 0 rgba(255, 235, 150, 0.32);
+  color: #f3e8ff;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+body.theme-dark-gold .scroll-manuscript p:first-of-type::first-letter {
+  float: left;
+  font-family: Georgia, serif;
+  font-size: 2.3em;
+  line-height: 0.85;
+  padding-right: 8px;
+  padding-top: 2px;
+  color: #ffe066;
+  text-shadow: 0 0 12px rgba(255, 224, 102, 0.45);
+  font-weight: 700;
+}
+
+
+
 /* =========================================================
    КОРОБКА 2: СВЕТЛАЯ ТЕМА «ЗОЛОТОЙ ГРИМУАР» (Лаванда + Пергамент)
    ========================================================= */
