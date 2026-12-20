@@ -272,10 +272,10 @@ export default function MyDayScreen({ isClassic = false }) {
         setMoonIcon(ic);
         setMoonSymbolTitle(sym);
         setModalScroll({
-          title: `Лунный день на ${targetDate}`,
-          html: mHtml,
-          cards: [<span key="lunar-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 6px' }}><ThemeIcon name={ic} size={36} /> <strong>Символ суток: {sym || 'Луна'}</strong></span>],
-        });
+       title: <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}><ThemeIcon name={ic} size={38} /> <span>Лунный день на {targetDate}</span></span>,
+       html: mHtml,
+     });
+
       }
  else if (tabId === 'bio') {
         const res = await fetch(`${API_BASE}/api/v1/astrology/biorhythms`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ birthdate: person.date, gender: person.gender, target_date: targetDate, tz_offset: tzOffset }) }).then((r) => r.json());
@@ -574,11 +574,11 @@ export default function MyDayScreen({ isClassic = false }) {
               {activeTab === 'lunar' && (
                 <section>
                   <section
-                    onClick={() => setModalScroll({
-                      title: `Лунный день на ${targetDate}`,
-                      html: moonHtml,
-                      cards: [<span key="lunar-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 6px' }}><ThemeIcon name={moonIcon} size={36} /> <strong>Символ суток: {moonSymbolTitle || 'Луна'}</strong></span>],
-                    })}
+                 onClick={() => setModalScroll({
+                   title: <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}><ThemeIcon name={moonIcon} size={38} /> <span>Лунный день на {targetDate}</span></span>,
+                   html: moonHtml,
+                 })}
+
                     style={{ ...crystalGlass, marginBottom: '12px', cursor: 'pointer', borderColor: 'rgba(52,211,153,0.45)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                   >
                     <section style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
