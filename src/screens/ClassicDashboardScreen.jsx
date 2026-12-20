@@ -265,9 +265,9 @@ export default function ClassicDashboardScreen() {
       {(() => {
         const isLightTheme = typeof document !== 'undefined' && document.body.classList.contains('theme-gold');
         const rings = [
-          { key: 'phys', icon: 'fire', label: 'Физика', val: bio.physical, color: '#f43f5e' },
-          { key: 'emot', icon: 'heart', label: 'Эмоции', val: bio.emotional, color: '#3b82f6' },
-          { key: 'intl', icon: 'crystal', label: 'Интеллект', val: bio.intellectual, color: '#10b981' },
+          { key: 'phys', icon: 'fire', label: 'Физика', val: bio.physical, color: isLightTheme ? '#e11d48' : '#f43f5e' },
+          { key: 'emot', icon: 'heart', label: 'Эмоции', val: bio.emotional, color: isLightTheme ? '#2563eb' : '#3b82f6' },
+          { key: 'intl', icon: 'crystal', label: 'Интеллект', val: bio.intellectual, color: isLightTheme ? '#059669' : '#10b981' },
         ];
         const r = 34;
         const circumference = 2 * Math.PI * r;
@@ -278,14 +278,14 @@ export default function ClassicDashboardScreen() {
               <strong style={{ fontSize: '13.5px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                 <ThemeIcon name="compass" size={16} /> Биологическая Активность
               </strong>
-              <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 7px', borderRadius: '99px', background: isLightTheme ? 'rgba(180,125,20,0.14)' : 'rgba(255,224,102,0.14)', color: isLightTheme ? '#8a5d0b' : '#fef08a' }}>
+              <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 8px', borderRadius: '99px', background: isLightTheme ? 'rgba(245, 196, 81, 0.28)' : 'rgba(255,224,102,0.14)', border: isLightTheme ? '1px solid rgba(180,125,20,0.35)' : 'none', color: isLightTheme ? '#8a5d0b' : '#fef08a' }}>
                 СЕГОДНЯ
               </span>
             </section>
 
             <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '10px' }}>
               {rings.map((item) => {
-                const safeVal = Math.max(2, Math.min(100, Number(item.val) || 0));
+                const safeVal = Math.max(4, Math.min(100, Number(item.val) || 0));
                 const dashOffset = circumference * (1 - safeVal / 100);
 
                 return (
@@ -295,10 +295,17 @@ export default function ClassicDashboardScreen() {
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'center',
-                      padding: '8px 4px',
-                      borderRadius: '14px',
-                      background: isLightTheme ? 'rgba(255,255,255,0.58)' : 'rgba(10, 8, 22, 0.45)',
-                      border: `1px solid ${item.color}38`,
+                      padding: '10px 4px 8px',
+                      borderRadius: '16px',
+                      background: isLightTheme
+                        ? 'radial-gradient(circle at 50% 35%, #ffffff 0%, #f5ecfd 100%)'
+                        : 'rgba(10, 8, 22, 0.45)',
+                      border: isLightTheme
+                        ? '1px solid rgba(180, 125, 20, 0.35)'
+                        : `1px solid ${item.color}38`,
+                      boxShadow: isLightTheme
+                        ? '0 6px 14px rgba(88, 60, 125, 0.10), inset 0 1px 1px #ffffff'
+                        : 'none',
                     }}
                   >
                     <section style={{ position: 'relative', width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -312,14 +319,18 @@ export default function ClassicDashboardScreen() {
                             </feMerge>
                           </filter>
                         </defs>
+                        {/* Внешний золотой ободок в светлой теме */}
+                        {isLightTheme && (
+                          <circle cx="42" cy="42" r={r + 5} fill="none" stroke="rgba(180, 125, 20, 0.25)" strokeWidth="1" />
+                        )}
                         {/* Фоновая дорожка кольца */}
                         <circle
                           cx="42"
                           cy="42"
                           r={r}
-                          fill="none"
-                          stroke={isLightTheme ? 'rgba(88, 60, 125, 0.14)' : 'rgba(255, 255, 255, 0.1)'}
-                          strokeWidth="5.5"
+                          fill={isLightTheme ? 'rgba(255, 253, 255, 0.85)' : 'none'}
+                          stroke={isLightTheme ? 'rgba(124, 58, 237, 0.14)' : 'rgba(255, 255, 255, 0.1)'}
+                          strokeWidth="6"
                         />
                         {/* Декоративный пунктирный ободок внутри */}
                         <circle
@@ -327,7 +338,7 @@ export default function ClassicDashboardScreen() {
                           cy="42"
                           r={r - 6}
                           fill="none"
-                          stroke={isLightTheme ? 'rgba(180, 125, 20, 0.25)' : 'rgba(255, 255, 255, 0.12)'}
+                          stroke={isLightTheme ? 'rgba(180, 125, 20, 0.38)' : 'rgba(255, 255, 255, 0.12)'}
                           strokeWidth="1"
                           strokeDasharray="2 3"
                         />
@@ -338,7 +349,7 @@ export default function ClassicDashboardScreen() {
                           r={r}
                           fill="none"
                           stroke={item.color}
-                          strokeWidth="5.5"
+                          strokeWidth="6"
                           strokeLinecap="round"
                           strokeDasharray={circumference}
                           strokeDashoffset={dashOffset}
@@ -348,12 +359,12 @@ export default function ClassicDashboardScreen() {
 
                       {/* Центр кольца: 3D-иконка + цифра */}
                       <section style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
-                        <ThemeIcon name={item.icon} size={20} />
-                        <strong style={{ fontSize: '13px', color: item.color, lineHeight: 1.1, marginTop: '2px' }}>{item.val}%</strong>
+                        <ThemeIcon name={item.icon} size={21} />
+                        <strong style={{ fontSize: '13.5px', color: item.color, lineHeight: 1.1, marginTop: '2px', fontWeight: 800 }}>{item.val}%</strong>
                       </section>
                     </section>
 
-                    <span style={{ fontSize: '11.5px', fontWeight: 600, color: isLightTheme ? '#3b2a52' : '#e2e8f0', marginTop: '4px' }}>
+                    <span style={{ fontSize: '11.5px', fontWeight: 700, color: isLightTheme ? '#3b2a52' : '#e2e8f0', marginTop: '5px' }}>
                       {item.label}
                     </span>
                   </section>
