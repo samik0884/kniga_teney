@@ -4,6 +4,9 @@ import { API_BASE } from '../config/api';
 import { useState, useEffect, useRef } from 'react';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import ThemeIcon from '../components/ThemeIcon';
+import ThemeIcon from '../components/ThemeIcon';
+import { initAdsgramScript } from '../utils/adsgram';
+
 
 
 const GOOD_BEAUTY_DAYS = new Set([5, 6, 8, 11, 13, 14, 19, 21, 22, 23, 27, 28]);
@@ -332,14 +335,22 @@ export default function ClassicDashboardScreen() {
       )}
 
       {!adFree && (
-        <section id="adsgram-native-dashboard" style={{ ...crystalGlass, padding: '12px', textAlign: 'center', borderColor: 'rgba(167,139,250,0.3)' }}>
-          <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '1px', color: '#94a3b8', display: 'block', marginBottom: '4px' }}>
-            Партнёрский блок
-          </span>
-          <p style={{ margin: 0, fontSize: '12px', color: '#cbd5e1' }}>
-            ✨ Откройте полную силу Книги Теней без рекламы в разделе <strong onClick={() => navigate('/profile')} style={{ color: '#ffe066', cursor: 'pointer' }}>Профиль → Магазин</strong>
-           </p>
-        </section>
+        <section
+          id="myday-bottom-ad-slot"
+          ref={(el) => {
+            if (!el || el.dataset.adsMounted === '1') return;
+            el.dataset.adsMounted = '1';
+            initAdsgramScript();
+            el.innerHTML = '<adsgram-task data-block-id="task-61930" style="display:block;width:100%;"></adsgram-task>';
+            const taskEl = el.querySelector('adsgram-task');
+            if (taskEl) {
+              taskEl.addEventListener('onError', () => {
+                el.style.display = 'none';
+              });
+            }
+          }}
+          style={{ width: '100%', minHeight: '60px', borderRadius: '16px', overflow: 'hidden' }}
+        />
       )}
     </section>
   );

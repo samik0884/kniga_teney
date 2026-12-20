@@ -200,6 +200,21 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
         </div>
       </div>
 
+      <motion.button
+        className="open-full-book-btn"
+        style={{ ...accentGlassStyle, marginBottom: '10px' }}
+        whileHover={{ scale: 1.01 }}
+        whileTap={{ scale: 0.98 }}
+        onClick={() => {
+          if (onOpenClassic) onOpenClassic();
+          else navigate('/my-day');
+        }}
+      >
+        <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <ThemeIcon name="book" size={18} /> Раскрыть Книгу Теней
+        </span>
+      </motion.button>
+
       <div className="bento-grid">
         {cards.map((card, index) => (
           <motion.div
@@ -214,8 +229,8 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
             onClick={() => navigate(card.path)}
           >
             <div>
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ThemeIcon name={card.iconName} size={22} />
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                <ThemeIcon name={card.iconName} size={20} />
                 <span>{card.title}</span>
               </h3>
               <p>{card.desc}</p>
@@ -225,35 +240,17 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
         ))}
       </div>
 
-      <motion.button
-        className="open-full-book-btn"
-        style={accentGlassStyle}
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
-        onClick={() => {
-          if (onOpenClassic) onOpenClassic();
-          else navigate('/my-day');
-        }}
-      >
-        <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-          <ThemeIcon name="book" size={18} /> Раскрыть Книгу Теней
-        </span>
-      </motion.button>
-
       <KeeperGlossaryButton
         style={{
           ...glassStyle,
           width: '100%',
-          marginTop: '10px',
-          padding: '12px',
+          marginTop: '0px',
+          padding: '10px',
           borderRadius: '14px',
           textAlign: 'center',
           color: isLight ? '#8a5d0b' : isDarkGold ? '#fef08a' : '#7dd3fc',
-          fontSize: '13.5px',
+          fontSize: '13px',
           fontWeight: 600,
           cursor: 'pointer',
         }}
       />
-    </div>
-  );
-}
