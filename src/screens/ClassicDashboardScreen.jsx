@@ -264,114 +264,106 @@ export default function ClassicDashboardScreen() {
       </section>
       {(() => {
         const isLightTheme = typeof document !== 'undefined' && document.body.classList.contains('theme-gold');
-        const capsules = [
-          {
-            key: 'phys',
-            icon: 'fire',
-            label: 'Физическая энергия',
-            val: bio.physical,
-            color: '#f43f5e',
-            grad: 'linear-gradient(90deg, rgba(244,63,94,0.35) 0%, #f43f5e 100%)',
-          },
-          {
-            key: 'emot',
-            icon: 'heart',
-            label: 'Эмоциональный баланс',
-            val: bio.emotional,
-            color: '#3b82f6',
-            grad: 'linear-gradient(90deg, rgba(59,130,246,0.35) 0%, #3b82f6 100%)',
-          },
-          {
-            key: 'intl',
-            icon: 'crystal',
-            label: 'Интеллектуальный тонус',
-            val: bio.intellectual,
-            color: '#10b981',
-            grad: 'linear-gradient(90deg, rgba(16,185,129,0.35) 0%, #10b981 100%)',
-          },
+        const rings = [
+          { key: 'phys', icon: 'fire', label: 'Физика', val: bio.physical, color: '#f43f5e' },
+          { key: 'emot', icon: 'heart', label: 'Эмоции', val: bio.emotional, color: '#3b82f6' },
+          { key: 'intl', icon: 'crystal', label: 'Интеллект', val: bio.intellectual, color: '#10b981' },
         ];
+        const r = 34;
+        const circumference = 2 * Math.PI * r;
 
         return (
-          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} style={{ ...crystalGlass, marginBottom: '12px' }}>
-            <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <strong style={{ fontSize: '14px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <ThemeIcon name="compass" size={17} /> Кривые Биологической Активности
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} style={{ ...crystalGlass, marginBottom: '12px', padding: '12px' }}>
+            <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <strong style={{ fontSize: '13.5px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <ThemeIcon name="compass" size={16} /> Биологическая Активность
               </strong>
               <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 7px', borderRadius: '99px', background: isLightTheme ? 'rgba(180,125,20,0.14)' : 'rgba(255,224,102,0.14)', color: isLightTheme ? '#8a5d0b' : '#fef08a' }}>
                 СЕГОДНЯ
               </span>
             </section>
 
-            {capsules.map((c) => {
-              const pct = Math.max(4, Math.min(100, Number(c.val) || 0));
-              return (
-                <section key={c.key} style={{ marginBottom: '12px' }}>
-                  <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 500, color: isLightTheme ? '#3b2a52' : '#e2e8f0' }}>
-                      <ThemeIcon name={c.icon} size={15} /> {c.label}
-                    </span>
-                    <strong style={{ fontSize: '13px', color: c.color }}>{c.val}%</strong>
-                  </section>
+            <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '10px' }}>
+              {rings.map((item) => {
+                const safeVal = Math.max(2, Math.min(100, Number(item.val) || 0));
+                const dashOffset = circumference * (1 - safeVal / 100);
 
-                  {/* Стеклянная алхимическая колба с насечками */}
+                return (
                   <section
+                    key={item.key}
                     style={{
-                      position: 'relative',
-                      height: '11px',
-                      borderRadius: '99px',
-                      background: isLightTheme ? 'rgba(88, 60, 125, 0.12)' : 'rgba(8, 6, 18, 0.72)',
-                      border: isLightTheme ? '1px solid rgba(180, 125, 20, 0.25)' : '1px solid rgba(255, 255, 255, 0.14)',
-                      boxShadow: 'inset 0 2px 5px rgba(0, 0, 0, 0.35)',
-                      overflow: 'visible',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      padding: '8px 4px',
+                      borderRadius: '14px',
+                      background: isLightTheme ? 'rgba(255,255,255,0.58)' : 'rgba(10, 8, 22, 0.45)',
+                      border: `1px solid ${item.color}38`,
                     }}
                   >
-                    {/* Светящийся поток энергии */}
-                    <section
-                      style={{
-                        position: 'relative',
-                        width: `${pct}%`,
-                        height: '100%',
-                        borderRadius: '99px',
-                        background: c.grad,
-                        boxShadow: isLightTheme ? `0 2px 8px ${c.color}66` : `0 0 12px ${c.color}`,
-                        transition: 'width 0.5s ease',
-                      }}
-                    >
-                      {/* Кристалл-маркер на кончике */}
-                      <span
-                        style={{
-                          position: 'absolute',
-                          right: '-4px',
-                          top: '50%',
-                          transform: 'translateY(-50%) rotate(45deg)',
-                          width: '9px',
-                          height: '9px',
-                          borderRadius: '2px',
-                          background: '#ffffff',
-                          border: `2px solid ${c.color}`,
-                          boxShadow: `0 0 10px ${c.color}, 0 0 4px #ffffff`,
-                        }}
-                      />
+                    <section style={{ position: 'relative', width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <svg viewBox="0 0 84 84" style={{ width: '80px', height: '80px', transform: 'rotate(-90deg)', overflow: 'visible' }}>
+                        <defs>
+                          <filter id={`ring-glow-${item.key}`} x="-25%" y="-25%" width="150%" height="150%">
+                            <feGaussianBlur stdDeviation="2.2" result="blur" />
+                            <feMerge>
+                              <feMergeNode in="blur" />
+                              <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                          </filter>
+                        </defs>
+                        {/* Фоновая дорожка кольца */}
+                        <circle
+                          cx="42"
+                          cy="42"
+                          r={r}
+                          fill="none"
+                          stroke={isLightTheme ? 'rgba(88, 60, 125, 0.14)' : 'rgba(255, 255, 255, 0.1)'}
+                          strokeWidth="5.5"
+                        />
+                        {/* Декоративный пунктирный ободок внутри */}
+                        <circle
+                          cx="42"
+                          cy="42"
+                          r={r - 6}
+                          fill="none"
+                          stroke={isLightTheme ? 'rgba(180, 125, 20, 0.25)' : 'rgba(255, 255, 255, 0.12)'}
+                          strokeWidth="1"
+                          strokeDasharray="2 3"
+                        />
+                        {/* Светящаяся дуга прогресса */}
+                        <circle
+                          cx="42"
+                          cy="42"
+                          r={r}
+                          fill="none"
+                          stroke={item.color}
+                          strokeWidth="5.5"
+                          strokeLinecap="round"
+                          strokeDasharray={circumference}
+                          strokeDashoffset={dashOffset}
+                          filter={isLightTheme ? undefined : `url(#ring-glow-${item.key})`}
+                        />
+                      </svg>
+
+                      {/* Центр кольца: 3D-иконка + цифра */}
+                      <section style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
+                        <ThemeIcon name={item.icon} size={20} />
+                        <strong style={{ fontSize: '13px', color: item.color, lineHeight: 1.1, marginTop: '2px' }}>{item.val}%</strong>
+                      </section>
                     </section>
 
-                    {/* Астрологические деления поверх колбы */}
-                    <section
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        borderRadius: '99px',
-                        backgroundImage: `repeating-linear-gradient(90deg, transparent 0%, transparent 9.5%, ${isLightTheme ? 'rgba(88,60,125,0.22)' : 'rgba(255,255,255,0.22)'} 10%)`,
-                        pointerEvents: 'none',
-                      }}
-                    />
+                    <span style={{ fontSize: '11.5px', fontWeight: 600, color: isLightTheme ? '#3b2a52' : '#e2e8f0', marginTop: '4px' }}>
+                      {item.label}
+                    </span>
                   </section>
-                </section>
-              );
-            })}
+                );
+              })}
+            </section>
 
             <button
               onClick={() => navigate('/my-day?tab=bio')}
-              style={{ width: '100%', marginTop: '4px', padding: '10px', borderRadius: '12px', borderTop: '1px solid rgba(255,235,150,0.6)', borderLeft: '1px solid rgba(255,235,150,0.4)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,224,102,0.12)', color: '#fef08a', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+              style={{ width: '100%', padding: '9px', borderRadius: '12px', borderTop: '1px solid rgba(255,235,150,0.6)', borderLeft: '1px solid rgba(255,235,150,0.4)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,224,102,0.12)', color: '#fef08a', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer' }}
             >
               Посмотреть подробнее →
             </button>
