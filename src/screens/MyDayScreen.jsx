@@ -170,6 +170,47 @@ export default function MyDayScreen({ isClassic = false }) {
   const [moonHtml, setMoonHtml] = useState('');
   const [moonIcon, setMoonIcon] = useState('moon');
   const [moonSymbolTitle, setMoonSymbolTitle] = useState('');
+  const [moonReport, setMoonReport] = useState(null);
+
+  const buildLunarModalPayload = (dateStr, rep, fallbackHtml) => {
+    const ic = rep?.lunar_icon || 'moon';
+    const titleNode = (
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+        <ThemeIcon name={ic} size={38} />
+        <span>Лунный день на {dateStr}</span>
+      </span>
+    );
+    if (!rep?.description) return { title: titleNode, html: fallbackHtml };
+    return {
+      title: titleNode,
+      footer: (
+        <section style={{ marginTop: '-10px' }}>
+          <strong style={{ display: 'block', marginBottom: '12px', fontSize: '15px' }}>
+            Лунный календарь на {dateStr}:
+          </strong>
+          <section style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '14px' }}>
+            <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ThemeIcon name="calendar" size={18} />
+              <span><strong>День:</strong> {rep.lunar_day}-й лунный день («{rep.lunar_symbol}»)</span>
+            </p>
+            <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ThemeIcon name={rep.moon_sign_slug || 'moon'} size={18} />
+              <span><strong>Положение:</strong> {rep.position_str}</span>
+            </p>
+            <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ThemeIcon name="moon" size={18} />
+              <span><strong>Освещённость:</strong> {rep.illumination}</span>
+            </p>
+          </section>
+          <p style={{ margin: 0, display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+            <span style={{ marginTop: '2px', flexShrink: 0 }}><ThemeIcon name="fire" size={18} /></span>
+            <span><strong>Энергетика дня:</strong> {rep.description}</span>
+          </p>
+        </section>
+      ),
+    };
+  };
+
 
   const [bioData, setBioData] = useState(null);
   const [hoursData, setHoursData] = useState(null);
@@ -266,16 +307,11 @@ export default function MyDayScreen({ isClassic = false }) {
       if (tabId === 'lunar') {
         const moon = await fetch(`${API_BASE}/api/v1/moon-calendar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: targetDate }) }).then((r) => r.json());
         const mHtml = moon?.data || 'Лунный календарь недоступен.';
-        const ic = moon?.lunar_icon || 'moon';
-        const sym = moon?.lunar_symbol || '';
         setMoonHtml(mHtml);
-        setMoonIcon(ic);
-        setMoonSymbolTitle(sym);
-        setModalScroll({
-       title: <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}><ThemeIcon name={ic} size={38} /> <span>Лунный день на {targetDate}</span></span>,
-       html: mHtml,
-     });
-
+        setMoonIcon(moon?.lunar_icon || 'moon');
+        setMoonSymbolTitle(moon?.lunar_symbol || '');
+        setMoonReport(moon);
+        setModalScroll(buildLunarModalPayload(targetDate, moon, mHtml));
       }
  else if (tabId === 'bio') {
         const res = await fetch(`${API_BASE}/api/v1/astrology/biorhythms`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ birthdate: person.date, gender: person.gender, target_date: targetDate, tz_offset: tzOffset }) }).then((r) => r.json());
@@ -574,13 +610,10 @@ export default function MyDayScreen({ isClassic = false }) {
               {activeTab === 'lunar' && (
                 <section>
                   <section
-                 onClick={() => setModalScroll({
-                   title: <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}><ThemeIcon name={moonIcon} size={38} /> <span>Лунный день на {targetDate}</span></span>,
-                   html: moonHtml,
-                 })}
-
+                    onClick={() => setModalScroll(buildLunarModalPayload(targetDate, moonReport, moonHtml))}
                     style={{ ...crystalGlass, marginBottom: '12px', cursor: 'pointer', borderColor: 'rgba(52,211,153,0.45)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                   >
+
                     <section style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <ThemeIcon name={moonIcon} size={38} />
                       <section>
@@ -819,7 +852,8 @@ export default function MyDayScreen({ isClassic = false }) {
         </section>
       )}
 
-      <ManuscriptModal isOpen={Boolean(modalScroll)} title={modalScroll?.title} html={modalScroll?.html} text={modalScroll?.text} cards={modalScroll?.cards} onClose={() => setModalScroll(null)} />
+      <ManuscriptModal isOpen={Boolean(modalScroll)} title={modalScroll?.title} html={modalScroll?.html} text={modalScroll?.text} cards={modalScroll?.cards} footer={modalScroll?.footer} onClose={() => setModalScroll(null)} />
+
 
     </section>
   );
