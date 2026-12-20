@@ -415,7 +415,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
       {tool === 'day' && (
         <section>
           <section style={{ ...crystalGlass, marginBottom: '12px' }}>
-            <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '8px' }}>🌅 Космический Компас Дня</strong>
+            <strong style={{ fontSize: '16px', color: titleColor, display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '8px' }}><ThemeIcon name="sun" size={20} /> Космический Компас Дня</strong>
             {dayInfo && (
              <>
               <p style={{ margin: 0, fontSize: '13px', color: subTextColor }}>
@@ -451,7 +451,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
                     {dayInfo.firstTransit.hint || dayInfo.firstTransit.summary || 'Ключевой аспект неба, задающий главный вектор твоих решений сегодня.'}
                   </p>
                   <button type="button" onClick={() => setModalScroll({ title: `⚡ ${dayInfo.firstTransit.title}`, html: dayInfo.firstTransit.html || dayInfo.transitHtml })} style={goldBtn}>
-                    📜 Читать трактовку транзита
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="scroll" size={16} /> Читать трактовку транзита</span>
                   </button>
                 </section>
               )}
@@ -477,11 +477,11 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
             <p style={{ textAlign: 'center', color: titleColor, padding: '20px' }}>✨ Вычисляю координаты...</p>
           ) : coreInfo && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '15.5px', color: titleColor, display: 'block', marginBottom: '6px' }}>⚜️ Главный Аркан Судьбы: {coreInfo.mainArc}</strong>
+              <strong style={{ fontSize: '15.5px', color: titleColor, display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '6px' }}><ThemeIcon name="crown" size={19} /> Главный Аркан Судьбы: {coreInfo.mainArc}</strong>
               <p style={{ fontSize: '13px', color: '#e9d5ff', margin: '0 0 12px', lineHeight: 1.5 }}>{ARCANA_SHORT[coreInfo.mainArc]}</p>
               {coreInfo.ch1 && (
                 <button type="button" onClick={() => setModalScroll({ title: '🧭 Глава I: Ядро Личности', html: coreInfo.ch1 })} style={goldBtn}>
-                  📜 Открыть Главу I Натального Манускрипта
+                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="scroll" size={16} /> Открыть Главу I Натального Манускрипта</span>
                 </button>
               )}
             </section>
@@ -492,19 +492,19 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
 
       {tool === 'love' && (
         <section style={crystalGlass}>
-          <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '6px' }}>💞 Компас Отношений</strong>
+          <strong style={{ fontSize: '16px', color: titleColor, display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '6px' }}><ThemeIcon name="heart" size={20} /> Компас Отношений</strong>
           <p style={{ fontSize: '12.5px', color: subTextColor, margin: '0 0 10px' }}>Укажи две даты рождения для расчёта Аркана Союза и Энергии отношений на сегодня:</p>
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
             <input type="date" value={dateA} onChange={(e) => setDateA(e.target.value)} style={field} />
             <input type="date" value={dateB} onChange={(e) => setDateB(e.target.value)} style={field} />
           </section>
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-            <button onClick={calcUnionCode} style={goldBtn}>⚜️ Аркан Союза</button>
-            <button onClick={loadKeeperLoveEnergy} disabled={loading} style={goldBtn}>{loading ? '⏳...' : '💞 Энергия сегодня'}</button>
+            <button onClick={calcUnionCode} style={goldBtn}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="crown" size={15} /> Аркан Союза</span></button>
+            <button onClick={loadKeeperLoveEnergy} disabled={loading} style={goldBtn}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="heart" size={15} /> {loading ? '...' : 'Энергия сегодня'}</span></button>
           </section>
           {unionResult && (
             <section style={{ marginTop: '12px', padding: '12px', borderRadius: '12px', background: 'rgba(255,224,102,0.1)', border: '1px solid rgba(255,224,102,0.4)' }}>
-              <strong style={{ color: titleColor, fontSize: '14px', display: 'block', marginBottom: '4px' }}>⚜️ Аркан пары: {unionResult.pairArc} ({unionResult.arcA} + {unionResult.arcB})</strong>
+              <strong style={{ color: titleColor, fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}><ThemeIcon name="crown" size={16} /> Аркан пары: {unionResult.pairArc} ({unionResult.arcA} + {unionResult.arcB})</strong>
               <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5 }}>{unionResult.desc}</p>
             </section>
           )}
@@ -512,7 +512,10 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
             <section style={{ marginTop: '12px', padding: '12px', borderRadius: '12px', background: 'rgba(244,114,182,0.1)', border: '1px solid rgba(244,114,182,0.4)' }}>
               <strong style={{ color: '#f9a8d4', fontSize: '14px', display: 'block', marginBottom: '8px' }}>{loveEnergy.title}</strong>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '10px', textAlign: 'center' }}>
-                {[['🌸 Романтика', loveEnergy.scores?.romance], ['🔥 Страсть', loveEnergy.scores?.passion], ['💬 Диалог', loveEnergy.scores?.dialogue]].map(([lbl, val]) => (
+                {[['lotus', 'Романтика', loveEnergy.scores?.romance], ['fire', 'Страсть', loveEnergy.scores?.passion], ['star', 'Диалог', loveEnergy.scores?.dialogue]].map(([ic, lbl, val]) => (
+  <section key={lbl} style={{ padding: '6px', borderRadius: '8px', background: isLight ? 'rgba(255,255,255,0.75)' : 'rgba(13,10,22,0.65)' }}>
+    <span style={{ fontSize: '10.5px', color: subTextColor, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}><ThemeIcon name={ic} size={12} /> {lbl}</span>
+
                   <section key={lbl} style={{ padding: '6px', borderRadius: '8px', background: 'rgba(13,10,22,0.65)' }}>
                     <span style={{ fontSize: '10.5px', color: subTextColor, display: 'block' }}>{lbl}</span>
                     <strong style={{ fontSize: '14px', color: titleColor }}>{val ?? 75}%</strong>
@@ -521,7 +524,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
               </section>
               {loveEnergy.tab1 && (
                 <button type="button" onClick={() => setModalScroll({ title: `💞 ${loveEnergy.title}`, html: `<p>${loveEnergy.tab1}</p>` })} style={goldBtn}>
-                  📜 Читать Атмосферу Суток
+                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="scroll" size={16} /> Читать Атмосферу Суток</span>
                 </button>
               )}
             </section>
@@ -535,7 +538,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
         const savedToday = taroResult || (() => { try { return JSON.parse(localStorage.getItem(todayKey) || 'null'); } catch { return null; } })();
         return (
           <section style={crystalGlass}>
-            <strong style={{ fontSize: '16px', color: titleColor, display: 'block', textAlign: 'center', marginBottom: '4px' }}>🔮 Мгновенный Знак Вселенной</strong>
+            <strong style={{ fontSize: '16px', color: titleColor, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px', marginBottom: '4px' }}><ThemeIcon name="ball" size={20} /> Мгновенный Знак Вселенной</strong>
             <span style={{ fontSize: '12px', color: subTextColor, display: 'block', textAlign: 'center', marginBottom: '14px' }}>
               {savedToday?.card ? `Знак Дня получен: ${savedToday.card.name}` : 'Коснись рубашки карты, чтобы открыть Знак Дня (1 раз в сутки)'}
             </span>
@@ -571,9 +574,10 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
                 <section style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', borderRadius: '14px', background: 'radial-gradient(circle at 50% 35%, #3b1d72 0%, #160d2c 68%, #090710 100%)', border: '2px solid #e2c275', boxShadow: '0 10px 26px rgba(0,0,0,0.75), 0 0 22px rgba(168,85,247,0.45), inset 0 0 14px rgba(255,224,102,0.28)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '8px' }}>
                   <section style={{ position: 'absolute', inset: '6px', border: '1px dashed rgba(226,194,117,0.55)', borderRadius: '10px', pointerEvents: 'none' }} />
                   <span style={{ fontSize: '11px', color: '#e2c275', letterSpacing: '3px', marginBottom: '6px' }}>✦ ☾ ✦</span>
-                  <span style={{ fontSize: '34px', filter: 'drop-shadow(0 0 10px rgba(255,224,102,0.85))' }}>🔮</span>
+                  <ThemeIcon name="ball" size={40} />
+
                   <span style={{ fontSize: '9.5px', color: titleColor, fontWeight: 700, letterSpacing: '1.2px', textTransform: 'uppercase', marginTop: '8px' }}>ТАРО СУДЬБЫ</span>
-                  <span style={{ fontSize: '11px', color: '#e2c275', letterSpacing: '3px', marginTop: '6px' }}>✦ ☀ ✦</span>
+                  <span style={{ fontSize: '11px', color: '#e2c275', letterSpacing: '3px', marginTop: '6px' }}>✦ ☼ ✦</span>
                 </section>
                 <section style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)', borderRadius: '14px', overflow: 'hidden', border: '2px solid #ffe066', background: '#120c24', boxShadow: '0 10px 28px rgba(255,224,102,0.4)' }}>
                   {savedToday?.card?.imgSrc && <img src={savedToday.card.imgSrc} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transform: savedToday.card.is_reversed ? 'rotate(180deg)' : 'none' }} />}
@@ -584,7 +588,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
             {savedToday?.html && (
               <section style={{ marginBottom: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <button type="button" onClick={() => setModalScroll({ title: '🃏 Карта Дня Таро', html: savedToday.html })} style={goldBtn}>
-                  📜 Читать послание Карты Дня
+                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="scroll" size={16} /> Читать послание Карты Дня</span>
                 </button>
                 <section style={{ padding: '10px 12px', borderRadius: '12px', background: 'rgba(167,139,250,0.1)', border: '1px solid rgba(167,139,250,0.3)', textAlign: 'center' }}>
                   <p style={{ margin: '0 0 8px', fontSize: '12px', color: '#e9d5ff', lineHeight: 1.4 }}>
@@ -613,7 +617,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
     })()}
       {tool === 'talisman' && (
         <section style={crystalGlass}>
-          <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}>🛡️ Экспресс-Талисман Дня</strong>
+          <strong style={{ fontSize: '16px', color: titleColor, display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '10px' }}><ThemeIcon name="shield" size={20} /> Экспресс-Талисман Дня</strong>
           <canvas ref={canvasRef} style={{ width: '175px', height: '310px', display: 'block', margin: '0 auto 12px', borderRadius: '14px', border: '1.5px solid #ffe066' }} />
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
             <input type="text" value={sigilName} onChange={(e) => setSigilName(e.target.value)} placeholder="Ваше имя" style={field} />
@@ -624,7 +628,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
               <option value="luck" style={{ color: '#000' }}>🍀 Удача</option>
             </select>
           </section>
-          <button onClick={sendTalismanToChat} style={goldBtn}>📲 Отправить обои себе в чат (1080×1920)</button>
+          <button onClick={sendTalismanToChat} style={goldBtn}><span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="phone" size={17} /> Отправить обои себе в чат (1080×1920)</span></button>
           {sendMsg && <p style={{ textAlign: 'center', fontSize: '12.5px', color: '#6ee7b7', margin: '8px 0 0' }}>{sendMsg}</p>}
           {renderBookBridge('Нужна чеканка, Код Судьбы, фоны и камни? Открыть полную Мастерскую')}
         </section>
