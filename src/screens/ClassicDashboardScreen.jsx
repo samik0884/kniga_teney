@@ -4,7 +4,6 @@ import { API_BASE } from '../config/api';
 import { useState, useEffect, useRef } from 'react';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import ThemeIcon from '../components/ThemeIcon';
-import ThemeIcon from '../components/ThemeIcon';
 import { initAdsgramScript } from '../utils/adsgram';
 
 
