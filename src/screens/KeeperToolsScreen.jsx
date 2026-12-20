@@ -6,6 +6,8 @@ import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import ManuscriptModal from '../components/ManuscriptModal';
 import { KeeperGlossaryButton } from '../components/TermHint';
 import { getAppTheme } from '../utils/theme';
+import ThemeIcon from '../components/ThemeIcon';
+
 
 
 function detectSign(dateStr) {
@@ -307,18 +309,42 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
     setSendMsg('📲 Обои сохранены на устройство!');
   };
   
-  const isGold = getAppTheme() === 'gold';
-  const titleColor = isGold ? '#8a5d0b' : '#7dd3fc';
-  const subTextColor = isGold ? '#4a3860' : '#cbd5e1';
+  const [theme, setTheme] = useState(() => getAppTheme());
+  useEffect(() => {
+    const onTheme = (e) => setTheme(e.detail?.theme || getAppTheme());
+    window.addEventListener('app_theme_changed', onTheme);
+    return () => window.removeEventListener('app_theme_changed', onTheme);
+  }, []);
 
-  const crystalGlass = isGold
+  const isLight = theme === 'gold';
+  const isDarkGold = theme === 'dark-gold';
+
+  const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
+  const subTextColor = isLight ? '#4a3860' : '#cbd5e1';
+
+  const crystalGlass = isLight
     ? {
-        background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 242, 255, 0.86) 100%)',
-        border: '1px solid rgba(180, 125, 20, 0.30)',
+        background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.22) 100%)',
+        borderTop: '1.5px solid rgba(255, 255, 255, 0.95)',
+        borderLeft: '1.5px solid rgba(255, 255, 255, 0.85)',
+        borderRight: '1px solid rgba(180, 125, 20, 0.25)',
+        borderBottom: '1px solid rgba(180, 125, 20, 0.28)',
         borderRadius: '18px',
         padding: '15px',
         color: '#241734',
-        boxShadow: '0 10px 26px -6px rgba(88, 60, 125, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
+        boxShadow: '0 16px 32px -8px rgba(72, 44, 110, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.95)',
+      }
+    : isDarkGold
+    ? {
+        background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 100%)',
+        borderTop: '1px solid rgba(255, 235, 150, 0.55)',
+        borderLeft: '1px solid rgba(255, 235, 150, 0.38)',
+        borderRight: '1px solid rgba(255, 255, 255, 0.12)',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
+        borderRadius: '18px',
+        padding: '15px',
+        color: '#f3e8ff',
+        boxShadow: '0 18px 36px -8px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45)',
       }
     : {
         background: 'linear-gradient(135deg, rgba(30, 25, 65, 0.72) 0%, rgba(16, 13, 38, 0.82) 100%)',
@@ -332,22 +358,35 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
         boxShadow: '0 16px 34px -8px rgba(0, 0, 0, 0.68), inset 0 1px 1px rgba(56, 189, 248, 0.22)',
       };
 
-  const field = isGold
+  const field = isLight
     ? {
         width: '100%', background: '#ffffff', border: '1px solid rgba(180, 125, 20, 0.42)',
         borderRadius: '10px', padding: '10px', color: '#241734', fontSize: '13.5px', boxSizing: 'border-box',
+      }
+    : isDarkGold
+    ? {
+        width: '100%', background: 'rgba(13, 10, 22, 0.78)', border: '1px solid rgba(226, 194, 117, 0.4)',
+        borderRadius: '10px', padding: '10px', color: '#fff', fontSize: '13.5px', boxSizing: 'border-box',
       }
     : {
         width: '100%', background: 'rgba(13, 10, 28, 0.78)', border: '1px solid rgba(56, 189, 248, 0.4)',
         borderRadius: '10px', padding: '10px', color: '#fff', fontSize: '13.5px', boxSizing: 'border-box',
       };
 
-  const goldBtn = isGold
+  const goldBtn = isLight
     ? {
         width: '100%', padding: '12px', borderRadius: '12px',
         border: '1px solid rgba(180, 125, 20, 0.52)',
         background: 'linear-gradient(135deg, rgba(245, 196, 81, 0.35), rgba(192, 132, 252, 0.25))',
         color: '#784f08', fontWeight: 700, fontSize: '14px', cursor: 'pointer',
+      }
+    : isDarkGold
+    ? {
+        width: '100%', padding: '12px', borderRadius: '12px',
+        borderTop: '1px solid rgba(255, 235, 150, 0.75)', borderLeft: '1px solid rgba(255, 235, 150, 0.5)',
+        borderRight: '1px solid rgba(255, 255, 255, 0.1)', borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+        background: 'linear-gradient(135deg, rgba(255, 224, 102, 0.24), rgba(168, 85, 247, 0.28))',
+        color: titleColor, fontWeight: 700, fontSize: '14px', cursor: 'pointer',
       }
     : {
         width: '100%', padding: '12px', borderRadius: '12px',
@@ -360,14 +399,14 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
   const renderBookBridge = (text) => (
     <button
       onClick={onOpenClassic}
-      style={{ ...crystalGlass, width: '100%', marginTop: '14px', textAlign: 'center', borderColor: isGold ? 'rgba(124, 58, 237, 0.35)' : 'rgba(167,139,250,0.45)', color: isGold ? '#6d28d9' : '#e9d5ff', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}
+      style={{ ...crystalGlass, width: '100%', marginTop: '14px', textAlign: 'center', borderColor: isLight ? 'rgba(124, 58, 237, 0.35)' : isDarkGold ? 'rgba(226, 194, 117, 0.4)' : 'rgba(56, 189, 248, 0.4)', color: isLight ? '#6d28d9' : isDarkGold ? '#fef08a' : '#7dd3fc', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}
     >
-      📖 {text} →
+      {text} →
     </button>
   );
 
   return (
-    <section style={{ padding: '14px 14px 40px', color: isGold ? '#241734' : '#fff' }}>
+    <section style={{ padding: '14px 14px 40px', color: isLight ? '#241734' : '#fff' }}>
       <button onClick={() => navigate('/')} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '14px', color: titleColor, fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>
         ← Вернуться к Хранителю
       </button>
@@ -376,14 +415,14 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
       {tool === 'day' && (
         <section>
           <section style={{ ...crystalGlass, marginBottom: '12px' }}>
-            <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>🌅 Космический Компас Дня</strong>
+            <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '8px' }}>🌅 Космический Компас Дня</strong>
             {dayInfo && (
              <>
-              <p style={{ margin: 0, fontSize: '13px', color: '#e2e8f0' }}>
+              <p style={{ margin: 0, fontSize: '13px', color: subTextColor }}>
                 ☿ Меркурий сегодня: <strong style={{ color: dayInfo.mercRetro ? '#f87171' : '#34d399' }}>{dayInfo.mercRetro ? 'Ретроградный (будьте внимательны)' : 'Директный (путь открыт)'}</strong>
               </p>
             {dayInfo.hairGood !== null && dayInfo.hairGood !== undefined && (
-              <p style={{ margin: '6px 0 0', fontSize: '13px', color: '#e2e8f0' }}>
+              <p style={{ margin: '6px 0 0', fontSize: '13px', color: subTextColor }}>
                   💇 Стрижка сегодня: <strong style={{ color: dayInfo.hairGood ? '#34d399' : '#f87171' }}>{dayInfo.hairGood ? 'Благоприятно (к росту и силе)' : 'Лучше перенести (убывающая Луна)'}</strong>
               </p>             
             )}
@@ -393,13 +432,13 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
 
           {!hasProfile ? (
             <section style={{ ...crystalGlass, borderColor: 'rgba(255,224,102,0.5)' }}>
-              <strong style={{ fontSize: '14.5px', color: '#fef08a', display: 'block', marginBottom: '6px' }}>✨ Настроить личный прогноз</strong>
-              <p style={{ fontSize: '12.5px', color: '#cbd5e1', margin: '0 0 10px' }}>Укажи только дату рождения — Хранитель сохранит её в Профиль и раскроет твой вектор дня:</p>
+              <strong style={{ fontSize: '14.5px', color: titleColor, display: 'block', marginBottom: '6px' }}>✨ Настроить личный прогноз</strong>
+              <p style={{ fontSize: '12.5px', color: subTextColor, margin: '0 0 10px' }}>Укажи только дату рождения — Хранитель сохранит её в Профиль и раскроет твой вектор дня:</p>
               <input type="date" value={quickDate} onChange={(e) => setQuickDate(e.target.value)} style={{ ...field, marginBottom: '10px' }} />
               <button onClick={() => saveQuickDateToServer(quickDate)} style={goldBtn}>🔮 Открыть мой прогноз</button>
             </section>
           ) : loading ? (
-            <p style={{ textAlign: 'center', color: '#ffe066', padding: '20px' }}>✨ Считываю ритмы дня...</p>
+            <p style={{ textAlign: 'center', color: titleColor, padding: '20px' }}>✨ Считываю ритмы дня...</p>
 
 
           ) : dayInfo && (
@@ -407,8 +446,8 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
               {dayInfo.firstTransit && (
                 <section style={{ ...crystalGlass, marginBottom: '12px', borderColor: 'rgba(255,224,102,0.5)' }}>
                   <span style={{ fontSize: '11px', color: '#c084fc', fontWeight: 700, letterSpacing: '0.4px' }}>⚡ ГЛАВНЫЙ ТРАНЗИТ СУТОК</span>
-                  <strong style={{ fontSize: '14.5px', color: '#ffe066', display: 'block', margin: '4px 0' }}>{dayInfo.firstTransit.title}</strong>
-                  <p style={{ fontSize: '12.5px', color: '#cbd5e1', margin: '0 0 10px', lineHeight: 1.45 }}>
+                  <strong style={{ fontSize: '14.5px', color: titleColor, display: 'block', margin: '4px 0' }}>{dayInfo.firstTransit.title}</strong>
+                  <p style={{ fontSize: '12.5px', color: subTextColor, margin: '0 0 10px', lineHeight: 1.45 }}>
                     {dayInfo.firstTransit.hint || dayInfo.firstTransit.summary || 'Ключевой аспект неба, задающий главный вектор твоих решений сегодня.'}
                   </p>
                   <button type="button" onClick={() => setModalScroll({ title: `⚡ ${dayInfo.firstTransit.title}`, html: dayInfo.firstTransit.html || dayInfo.transitHtml })} style={goldBtn}>
@@ -416,7 +455,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
                   </button>
                 </section>
               )}
-              <strong style={{ fontSize: '14px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>{dayInfo.zTitle} — фокус суток:</strong>
+              <strong style={{ fontSize: '14px', color: titleColor, display: 'block', marginBottom: '8px' }}>{dayInfo.zTitle} — фокус суток:</strong>
               <section style={{ fontSize: '13.5px', lineHeight: 1.55 }} dangerouslySetInnerHTML={{ __html: dayInfo.adviceHtml }} />
             </section>
           )}
@@ -429,16 +468,16 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
         <section>
           {!hasProfile ? (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '15px', color: '#ffe066', display: 'block', marginBottom: '6px' }}>🧭 Ядро твоей Судьбы</strong>
-              <p style={{ fontSize: '12.5px', color: '#cbd5e1', margin: '0 0 10px' }}>Введи дату рождения, чтобы узнать главный Аркан и положение светил:</p>
+              <strong style={{ fontSize: '15px', color: titleColor, display: 'block', marginBottom: '6px' }}>🧭 Ядро твоей Судьбы</strong>
+              <p style={{ fontSize: '12.5px', color: subTextColor, margin: '0 0 10px' }}>Введи дату рождения, чтобы узнать главный Аркан и положение светил:</p>
               <input type="date" value={quickDate} onChange={(e) => setQuickDate(e.target.value)} style={{ ...field, marginBottom: '10px' }} />
               <button onClick={() => saveQuickDateToServer(quickDate)} style={goldBtn}>✨ Раскрыть Ядро Личности</button>
             </section>
           ) : loading ? (
-            <p style={{ textAlign: 'center', color: '#ffe066', padding: '20px' }}>✨ Вычисляю координаты...</p>
+            <p style={{ textAlign: 'center', color: titleColor, padding: '20px' }}>✨ Вычисляю координаты...</p>
           ) : coreInfo && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '15.5px', color: '#ffe066', display: 'block', marginBottom: '6px' }}>⚜️ Главный Аркан Судьбы: {coreInfo.mainArc}</strong>
+              <strong style={{ fontSize: '15.5px', color: titleColor, display: 'block', marginBottom: '6px' }}>⚜️ Главный Аркан Судьбы: {coreInfo.mainArc}</strong>
               <p style={{ fontSize: '13px', color: '#e9d5ff', margin: '0 0 12px', lineHeight: 1.5 }}>{ARCANA_SHORT[coreInfo.mainArc]}</p>
               {coreInfo.ch1 && (
                 <button type="button" onClick={() => setModalScroll({ title: '🧭 Глава I: Ядро Личности', html: coreInfo.ch1 })} style={goldBtn}>
@@ -453,8 +492,8 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
 
       {tool === 'love' && (
         <section style={crystalGlass}>
-          <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '6px' }}>💞 Компас Отношений</strong>
-          <p style={{ fontSize: '12.5px', color: '#cbd5e1', margin: '0 0 10px' }}>Укажи две даты рождения для расчёта Аркана Союза и Энергии отношений на сегодня:</p>
+          <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '6px' }}>💞 Компас Отношений</strong>
+          <p style={{ fontSize: '12.5px', color: subTextColor, margin: '0 0 10px' }}>Укажи две даты рождения для расчёта Аркана Союза и Энергии отношений на сегодня:</p>
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
             <input type="date" value={dateA} onChange={(e) => setDateA(e.target.value)} style={field} />
             <input type="date" value={dateB} onChange={(e) => setDateB(e.target.value)} style={field} />
@@ -465,7 +504,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
           </section>
           {unionResult && (
             <section style={{ marginTop: '12px', padding: '12px', borderRadius: '12px', background: 'rgba(255,224,102,0.1)', border: '1px solid rgba(255,224,102,0.4)' }}>
-              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block', marginBottom: '4px' }}>⚜️ Аркан пары: {unionResult.pairArc} ({unionResult.arcA} + {unionResult.arcB})</strong>
+              <strong style={{ color: titleColor, fontSize: '14px', display: 'block', marginBottom: '4px' }}>⚜️ Аркан пары: {unionResult.pairArc} ({unionResult.arcA} + {unionResult.arcB})</strong>
               <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5 }}>{unionResult.desc}</p>
             </section>
           )}
@@ -475,8 +514,8 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '10px', textAlign: 'center' }}>
                 {[['🌸 Романтика', loveEnergy.scores?.romance], ['🔥 Страсть', loveEnergy.scores?.passion], ['💬 Диалог', loveEnergy.scores?.dialogue]].map(([lbl, val]) => (
                   <section key={lbl} style={{ padding: '6px', borderRadius: '8px', background: 'rgba(13,10,22,0.65)' }}>
-                    <span style={{ fontSize: '10.5px', color: '#cbd5e1', display: 'block' }}>{lbl}</span>
-                    <strong style={{ fontSize: '14px', color: '#ffe066' }}>{val ?? 75}%</strong>
+                    <span style={{ fontSize: '10.5px', color: subTextColor, display: 'block' }}>{lbl}</span>
+                    <strong style={{ fontSize: '14px', color: titleColor }}>{val ?? 75}%</strong>
                   </section>
                 ))}
               </section>
@@ -496,8 +535,8 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
         const savedToday = taroResult || (() => { try { return JSON.parse(localStorage.getItem(todayKey) || 'null'); } catch { return null; } })();
         return (
           <section style={crystalGlass}>
-            <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', textAlign: 'center', marginBottom: '4px' }}>🔮 Мгновенный Знак Вселенной</strong>
-            <span style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', textAlign: 'center', marginBottom: '14px' }}>
+            <strong style={{ fontSize: '16px', color: titleColor, display: 'block', textAlign: 'center', marginBottom: '4px' }}>🔮 Мгновенный Знак Вселенной</strong>
+            <span style={{ fontSize: '12px', color: subTextColor, display: 'block', textAlign: 'center', marginBottom: '14px' }}>
               {savedToday?.card ? `Знак Дня получен: ${savedToday.card.name}` : 'Коснись рубашки карты, чтобы открыть Знак Дня (1 раз в сутки)'}
             </span>
 
@@ -533,7 +572,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
                   <section style={{ position: 'absolute', inset: '6px', border: '1px dashed rgba(226,194,117,0.55)', borderRadius: '10px', pointerEvents: 'none' }} />
                   <span style={{ fontSize: '11px', color: '#e2c275', letterSpacing: '3px', marginBottom: '6px' }}>✦ ☾ ✦</span>
                   <span style={{ fontSize: '34px', filter: 'drop-shadow(0 0 10px rgba(255,224,102,0.85))' }}>🔮</span>
-                  <span style={{ fontSize: '9.5px', color: '#fef08a', fontWeight: 700, letterSpacing: '1.2px', textTransform: 'uppercase', marginTop: '8px' }}>ТАРО СУДЬБЫ</span>
+                  <span style={{ fontSize: '9.5px', color: titleColor, fontWeight: 700, letterSpacing: '1.2px', textTransform: 'uppercase', marginTop: '8px' }}>ТАРО СУДЬБЫ</span>
                   <span style={{ fontSize: '11px', color: '#e2c275', letterSpacing: '3px', marginTop: '6px' }}>✦ ☀ ✦</span>
                 </section>
                 <section style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)', borderRadius: '14px', overflow: 'hidden', border: '2px solid #ffe066', background: '#120c24', boxShadow: '0 10px 28px rgba(255,224,102,0.4)' }}>
@@ -551,20 +590,21 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
                   <p style={{ margin: '0 0 8px', fontSize: '12px', color: '#e9d5ff', lineHeight: 1.4 }}>
                     ✨ Карта Дня на сегодня уже открыта. Другие инструменты помогут ответить на глубинные вопросы:
                   </p>
-                  <button type="button" onClick={() => { if (onOpenClassic) onOpenClassic(); navigate('/sign'); }} style={{ ...crystalGlass, width: '100%', padding: '9px', color: '#ffe066', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer', borderColor: 'rgba(255,224,102,0.45)' }}>
+                  <button type="button" onClick={() => { if (onOpenClassic) onOpenClassic(); navigate('/sign'); }} style={{ ...crystalGlass, width: '100%', padding: '9px', color: titleColor, fontSize: '12.5px', fontWeight: 700, cursor: 'pointer', borderColor: 'rgba(255,224,102,0.45)' }}>
                     🔮 Открыть Оракул (Таро 3 карты, Руны, Ицзин) →
                   </button>
                 </section>
               </section>
             )}
           <section style={{ textAlign: 'center', paddingTop: '10px', borderTop: '1px dashed rgba(255,255,255,0.15)' }}>
-            <span style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '8px' }}>Задай вопрос про себя и коснись сферы:</span>
+            <span style={{ fontSize: '12px', color: subTextColor, display: 'block', marginBottom: '8px' }}>Задай вопрос про себя и коснись сферы:</span>
             <motion.section
               animate={ballShaking ? { rotate: [-6, 6, -6, 6, 0] } : {}}
               onClick={() => { setBallShaking(true); setTimeout(() => { setBallAnswer(BALL_ANSWERS[Math.floor(Math.random() * BALL_ANSWERS.length)]); setBallShaking(false); }, 550); }}
               style={{ width: '120px', height: '120px', margin: '0 auto', borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #7c3aed, #1e1b4b 65%, #090710)', border: '2px solid #ffe066', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: '10px' }}
             >
               <strong style={{ fontSize: '12px', color: '#fef08a' }}>{ballShaking ? '✨...' : ballAnswer || 'Коснись сферы'}</strong>
+
             </motion.section>
           </section>
           {renderBookBridge('Хочешь расклады на 3 карты, Руны, Ицзин и Сонник? Открыть Книгу')}
@@ -573,7 +613,7 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
     })()}
       {tool === 'talisman' && (
         <section style={crystalGlass}>
-          <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>🛡️ Экспресс-Талисман Дня</strong>
+          <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}>🛡️ Экспресс-Талисман Дня</strong>
           <canvas ref={canvasRef} style={{ width: '175px', height: '310px', display: 'block', margin: '0 auto 12px', borderRadius: '14px', border: '1.5px solid #ffe066' }} />
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
             <input type="text" value={sigilName} onChange={(e) => setSigilName(e.target.value)} placeholder="Ваше имя" style={field} />
