@@ -204,18 +204,7 @@ export default function ClassicDashboardScreen() {
     boxShadow: '0 20px 40px -8px rgba(226, 194, 117, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.55)',
   };
 
-  const renderBar = (label, val, color) => (
-    <section style={{ marginBottom: '10px' }}>
-      <p style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', margin: '0 0 4px' }}>
-        <span style={{ color: '#e2e8f0' }}>{label}</span>
-        <strong style={{ color }}>{val}%</strong>
-      </p>
-      <section style={{ height: '7px', borderRadius: '99px', background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
-        <section style={{ width: `${Math.max(5, Math.min(100, val))}%`, height: '100%', background: color, borderRadius: '99px', boxShadow: `0 0 10px ${color}` }} />
-      </section>
-    </section>
-  );
-
+  
   return (
     <section style={{ padding: '14px', color: '#fff', paddingBottom: '96px' }}>
       {!hasProfile ? (
@@ -273,20 +262,118 @@ export default function ClassicDashboardScreen() {
           <strong style={{ fontSize: '12px', color: '#ffe066' }}>Создать обои →</strong>
         </motion.section>
       </section>
-      <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} style={{ ...crystalGlass, marginBottom: '12px' }}>
-        <strong style={{ fontSize: '14px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>
-          📊 Кривые Биологической Активности
-        </strong>
-        {renderBar('🏃 Физическая энергия', bio.physical, '#f43f5e')}
-        {renderBar('💙 Эмоциональный баланс', bio.emotional, '#3b82f6')}
-        {renderBar('🧠 Интеллектуальный тонус', bio.intellectual, '#10b981')}
-        <button
-          onClick={() => navigate('/my-day?tab=bio')}
-          style={{ width: '100%', marginTop: '6px', padding: '10px', borderRadius: '12px', borderTop: '1px solid rgba(255,235,150,0.6)', borderLeft: '1px solid rgba(255,235,150,0.4)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,224,102,0.12)', color: '#fef08a', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
-        >
-          Посмотреть подробнее →
-        </button>
-      </motion.section>
+      {(() => {
+        const isLightTheme = typeof document !== 'undefined' && document.body.classList.contains('theme-gold');
+        const W = 320;
+        const H = 104;
+        const midY = H / 2;
+        const amp = 36;
+        const centerX = W / 2;
+
+        const buildWavePath = (val, periodDays, phaseShift) => {
+          const norm = Math.max(-1, Math.min(1, ((Number(val) || 50) - 50) / 50));
+          const baseAngle = Math.asin(norm);
+          const pts = [];
+          for (let x = 0; x <= W; x += 6) {
+            const dayOffset = (x - centerX) / 28;
+            const angle = baseAngle + (2 * Math.PI * dayOffset) / periodDays + phaseShift;
+            const y = midY - Math.sin(angle) * amp;
+            pts.push(`${x === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+          }
+          const todayY = midY - Math.sin(baseAngle + phaseShift) * amp;
+          return { d: pts.join(' '), todayY };
+        };
+
+        const waves = [
+          { key: 'phys', icon: 'fire', label: 'Физика', val: bio.physical, color: '#f43f5e', ...buildWavePath(bio.physical, 23, 0) },
+          { key: 'emot', icon: 'heart', label: 'Эмоции', val: bio.emotional, color: '#3b82f6', ...buildWavePath(bio.emotional, 28, 0.25) },
+          { key: 'intl', icon: 'crystal', label: 'Интеллект', val: bio.intellectual, color: '#10b981', ...buildWavePath(bio.intellectual, 33, -0.2) },
+        ];
+
+        return (
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} style={{ ...crystalGlass, marginBottom: '12px' }}>
+            <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+              <strong style={{ fontSize: '14px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <ThemeIcon name="compass" size={17} /> Кривые Биологической Активности
+              </strong>
+              <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 7px', borderRadius: '99px', background: isLightTheme ? 'rgba(180,125,20,0.14)' : 'rgba(255,224,102,0.14)', color: isLightTheme ? '#8a5d0b' : '#fef08a' }}>
+                СЕГОДНЯ
+              </span>
+            </section>
+
+            <section
+              style={{
+                borderRadius: '14px',
+                padding: '6px 4px',
+                marginBottom: '10px',
+                background: isLightTheme
+                  ? 'linear-gradient(180deg, rgba(255,253,255,0.75) 0%, rgba(242,233,252,0.65) 100%)'
+                  : 'linear-gradient(180deg, rgba(10, 8, 22, 0.65) 0%, rgba(18, 14, 36, 0.78) 100%)',
+                border: isLightTheme ? '1px solid rgba(180,125,20,0.28)' : '1px solid rgba(255,255,255,0.12)',
+              }}
+            >
+              <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: '98px', display: 'block', overflow: 'visible' }}>
+                <defs>
+                  {waves.map((w) => (
+                    <filter key={w.key} id={`glow-${w.key}`} x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="2.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  ))}
+                </defs>
+
+                {/* Астрологическая сетка */}
+                <line x1="8" y1={midY} x2={W - 8} y2={midY} stroke={isLightTheme ? 'rgba(88,60,125,0.22)' : 'rgba(255,255,255,0.16)'} strokeWidth="1" strokeDasharray="3 4" />
+                <line x1="8" y1="16" x2={W - 8} y2="16" stroke={isLightTheme ? 'rgba(88,60,125,0.10)' : 'rgba(255,255,255,0.06)'} strokeWidth="1" />
+                <line x1="8" y1={H - 16} x2={W - 8} y2={H - 16} stroke={isLightTheme ? 'rgba(88,60,125,0.10)' : 'rgba(255,255,255,0.06)'} strokeWidth="1" />
+
+                {/* Вертикальная ось текущего момента */}
+                <line x1={centerX} y1="8" x2={centerX} y2={H - 8} stroke={isLightTheme ? 'rgba(180,125,20,0.55)' : 'rgba(255,224,102,0.45)'} strokeWidth="1.2" strokeDasharray="2 3" />
+
+                {/* Три световые синусоиды */}
+                {waves.map((w) => (
+                  <g key={w.key}>
+                    <path d={w.d} fill="none" stroke={w.color} strokeWidth="2.4" strokeLinecap="round" filter={isLightTheme ? undefined : `url(#glow-${w.key})`} opacity="0.92" />
+                    <circle cx={centerX} cy={w.todayY} r="5.5" fill={isLightTheme ? '#fffdf9' : '#090616'} stroke={w.color} strokeWidth="2.2" />
+                    <circle cx={centerX} cy={w.todayY} r="2.2" fill={w.color} />
+                  </g>
+                ))}
+              </svg>
+            </section>
+
+            {/* Три компактные капсулы-легенды */}
+            <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '8px' }}>
+              {waves.map((w) => (
+                <section
+                  key={w.key}
+                  style={{
+                    padding: '6px 4px',
+                    borderRadius: '11px',
+                    textAlign: 'center',
+                    background: isLightTheme ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.04)',
+                    border: `1px solid ${w.color}44`,
+                  }}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px', fontSize: '11px', color: isLightTheme ? '#4a3860' : '#cbd5e1' }}>
+                    <ThemeIcon name={w.icon} size={13} /> {w.label}
+                  </span>
+                  <strong style={{ display: 'block', fontSize: '14px', color: w.color, marginTop: '1px' }}>{w.val}%</strong>
+                </section>
+              ))}
+            </section>
+
+            <button
+              onClick={() => navigate('/my-day?tab=bio')}
+              style={{ width: '100%', padding: '9px', borderRadius: '12px', borderTop: '1px solid rgba(255,235,150,0.6)', borderLeft: '1px solid rgba(255,235,150,0.4)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,224,102,0.12)', color: '#fef08a', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer' }}
+            >
+              Посмотреть подробнее →
+            </button>
+          </motion.section>
+        );
+      })()}
 
       <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px' }}>
         <motion.section whileTap={{ scale: 0.96 }} onClick={() => navigate('/my-day?tab=lunar')} style={{ ...crystalGlass, cursor: 'pointer', padding: '12px' }}>
