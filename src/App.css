@@ -640,3 +640,13 @@ body.theme-dark-gold #synastry-svg-container {
     0 16px 36px rgba(0, 0, 0, 0.78),
     inset 0 0 26px rgba(255, 224, 102, 0.08) !important;
 }
+/* =========================================================
+   ФИКС ПУНКТОВ СПИСКА (UL / LI) В ПРОГНОЗЕ ДНЯ ДЛЯ СВЕТЛОЙ ТЕМЫ
+   ========================================================= */
+body.theme-gold .app-content ul,
+body.theme-gold .app-content ul li,
+body.theme-gold .app-content li,
+body.theme-gold .app-content li * {
+  color: #241734 !important;
+  text-shadow: none !important;
+}
