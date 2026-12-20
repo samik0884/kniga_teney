@@ -513,12 +513,9 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
               <strong style={{ color: '#f9a8d4', fontSize: '14px', display: 'block', marginBottom: '8px' }}>{loveEnergy.title}</strong>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '10px', textAlign: 'center' }}>
                 {[['lotus', 'Романтика', loveEnergy.scores?.romance], ['fire', 'Страсть', loveEnergy.scores?.passion], ['star', 'Диалог', loveEnergy.scores?.dialogue]].map(([ic, lbl, val]) => (
-  <section key={lbl} style={{ padding: '6px', borderRadius: '8px', background: isLight ? 'rgba(255,255,255,0.75)' : 'rgba(13,10,22,0.65)' }}>
-    <span style={{ fontSize: '10.5px', color: subTextColor, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}><ThemeIcon name={ic} size={12} /> {lbl}</span>
-
-                  <section key={lbl} style={{ padding: '6px', borderRadius: '8px', background: 'rgba(13,10,22,0.65)' }}>
-                    <span style={{ fontSize: '10.5px', color: subTextColor, display: 'block' }}>{lbl}</span>
-                    <strong style={{ fontSize: '14px', color: titleColor }}>{val ?? 75}%</strong>
+                  <section key={lbl} style={{ padding: '6px', borderRadius: '8px', background: isLight ? 'rgba(255,255,255,0.75)' : 'rgba(13,10,22,0.65)' }}>
+                    <span style={{ fontSize: '10.5px', color: subTextColor, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}><ThemeIcon name={ic} size={12} /> {lbl}</span>
+                    <strong style={{ fontSize: '14px', color: titleColor, display: 'block' }}>{val ?? 75}%</strong>
                   </section>
                 ))}
               </section>
