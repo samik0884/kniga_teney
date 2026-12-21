@@ -5,6 +5,8 @@ import PersonPresetSelector from '../components/shared/PersonPresetSelector';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import ThemeIcon from '../components/ThemeIcon';
+import { getAppTheme } from '../utils/theme';
+
 
 
 
@@ -72,6 +74,16 @@ export default function ArtifactWorkshopScreen({ onBack }) {
   const [loading, setLoading] = useState(false);
   const [sendStatus, setSendStatus] = useState('');
   const [result, setResult] = useState(null);
+  const [theme, setTheme] = useState(() => getAppTheme());
+useEffect(() => {
+  const onTheme = (e) => setTheme(e.detail?.theme || getAppTheme());
+  window.addEventListener('app_theme_changed', onTheme);
+  return () => window.removeEventListener('app_theme_changed', onTheme);
+}, []);
+const isLight = theme === 'gold';
+const isDarkGold = theme === 'dark-gold';
+const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
+
 
   const saved = JSON.parse(localStorage.getItem('user_birth_data') || '{}');
   const [sigilMode, setSigilMode] = useState('express');
@@ -168,20 +180,12 @@ export default function ArtifactWorkshopScreen({ onBack }) {
     boxSizing: 'border-box',
   };
 
-  const goldBtn = {
-    width: '100%',
-    padding: '12px',
-    borderRadius: '12px',
-    borderTop: '1px solid rgba(255, 235, 150, 0.75)',
-    borderLeft: '1px solid rgba(255, 235, 150, 0.5)',
-    borderRight: '1px solid rgba(255, 255, 255, 0.1)',
-    borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-    background: 'linear-gradient(135deg, rgba(255,224,102,0.24), rgba(168,85,247,0.3))',
-    color: '#fef08a',
-    fontWeight: 700,
-    fontSize: '14px',
-    cursor: 'pointer',
-  };
+  const goldBtn = isLight
+    ? { width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid rgba(180,125,20,0.52)', background: 'linear-gradient(135deg, rgba(245,196,81,0.35), rgba(192,132,252,0.25))', color: '#784f08', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }
+    : isDarkGold
+    ? { width: '100%', padding: '12px', borderRadius: '12px', borderTop: '1px solid rgba(255,235,150,0.75)', borderLeft: '1px solid rgba(255,235,150,0.5)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'linear-gradient(135deg, rgba(255,224,102,0.24), rgba(168,85,247,0.3))', color: titleColor, fontWeight: 700, fontSize: '14px', cursor: 'pointer' }
+    : { width: '100%', padding: '12px', borderRadius: '12px', borderTop: '1px solid rgba(56,189,248,0.75)', borderLeft: '1px solid rgba(232,121,249,0.5)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'linear-gradient(135deg, rgba(56,189,248,0.24), rgba(168,85,247,0.32))', color: '#e0f2fe', fontWeight: 700, fontSize: '14px', cursor: 'pointer' };
+  
 
   const callApi = async (endpoint, body) => {
     setLoading(true);
@@ -214,18 +218,18 @@ export default function ArtifactWorkshopScreen({ onBack }) {
         <section>
           <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
             {onBack && (
-              <button onClick={onBack} style={{ ...crystalGlass, padding: '8px 14px', borderRadius: '99px', color: '#ffe066', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
+              <button onClick={onBack} style={{ ...crystalGlass, padding: '8px 14px', borderRadius: '99px', color: titleColor, fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
                 ← Назад
               </button>
             )}
-            <strong style={{ fontSize: '18px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="shield" size={20} /> Мастерская Талисманов</strong>
+            <strong style={{ fontSize: '18px', color: titleColor, display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="shield" size={20} /> Мастерская Талисманов</strong>
             <span style={{ width: '50px' }} />
           </section>
 
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {WORKSHOP_TILES.map((t, idx) => (
               <motion.button key={t.id} whileTap={{ scale: 0.96 }} onClick={() => { setActiveTab(t.id); setResult(null); setSendStatus(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ ...crystalGlass, gridColumn: idx === 0 ? '1 / -1' : 'auto', textAlign: 'left', cursor: 'pointer' }}>
-                <strong style={{ fontSize: '15px', color: '#fef08a', display: 'flex', alignItems: 'center', gap: '7px' }}>
+                <strong style={{ fontSize: '15px', color: titleColor, display: 'flex', alignItems: 'center', gap: '7px' }}>
                   <ThemeIcon name={t.iconName} size={20} />
                   <span>{t.title}</span>
                 </strong>
@@ -241,7 +245,7 @@ export default function ArtifactWorkshopScreen({ onBack }) {
               if (initialTab) navigate('/sign');
               else { setActiveTab(null); setSearchParams({}); }
             }}
-            style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>
+            style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: titleColor, fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>
             ← Все инструменты раздела
           </button>
 
@@ -249,8 +253,8 @@ export default function ArtifactWorkshopScreen({ onBack }) {
             {activeTab === 'sigil' && (
               <section>
                 <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '12px' }}>
-                  <button onClick={() => setSigilMode('express')} style={{ ...field, background: sigilMode === 'express' ? 'rgba(255,224,102,0.22)' : 'rgba(255,255,255,0.06)', color: '#fef08a', fontWeight: 700, cursor: 'pointer' }}>⚡ Талисман Дня</button>
-                  <button onClick={() => { setSigilMode('destiny'); fetchDestinyKey(); }} style={{ ...field, background: sigilMode === 'destiny' ? 'rgba(255,224,102,0.22)' : 'rgba(255,255,255,0.06)', color: '#fef08a', fontWeight: 700, cursor: 'pointer' }}>👑 Код Судьбы</button>
+                  <button onClick={() => setSigilMode('express')} style={{ ...field, background: sigilMode === 'express' ? 'rgba(255,224,102,0.22)' : 'rgba(255,255,255,0.06)', color: titleColor, fontWeight: 700, cursor: 'pointer' }}><span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><ThemeIcon name="fire" size={15} /> Талисман Дня</span></button>
+                  <button onClick={() => { setSigilMode('destiny'); fetchDestinyKey(); }} style={{ ...field, background: sigilMode === 'destiny' ? 'rgba(255,224,102,0.22)' : 'rgba(255,255,255,0.06)', color: titleColor, fontWeight: 700, cursor: 'pointer' }}><span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><ThemeIcon name="crown" size={15} /> Код Судьбы</span></button>
                 </section>
 
                 <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginBottom: '12px' }}>
@@ -293,7 +297,7 @@ export default function ArtifactWorkshopScreen({ onBack }) {
                             background: active ? 'rgba(255,224,102,0.25)' : '#0d0a14',
                             boxShadow: active ? '0 0 10px rgba(255,224,102,0.5)' : 'none',
                             transform: active ? 'scale(1.08)' : 'scale(1)',
-                            color: '#ffe066', fontSize: '15px',
+                            color: titleColor, fontSize: '15px',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                           }}
                         >
@@ -397,9 +401,9 @@ export default function ArtifactWorkshopScreen({ onBack }) {
                 )}
 
                 <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
-                  <button onClick={() => document.getElementById('sigil-bg-upload')?.click()} style={{ ...field, cursor: 'pointer', textAlign: 'center' }}>🖼️ Свой фон</button>
+                  <button onClick={() => document.getElementById('sigil-bg-upload')?.click()} style={{ ...field, cursor: 'pointer', textAlign: 'center' }}><span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><ThemeIcon name="star" size={15} /> Свой фон</span></button>
                   <input id="sigil-bg-upload" type="file" accept="image/*" onChange={handleUploadBg} style={{ display: 'none' }} />
-                  <button onClick={sendToBotChat} style={goldBtn}>📲 Себе в чат (1080×1920)</button>
+                  <button onClick={sendToBotChat} style={goldBtn}><span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><ThemeIcon name="phone" size={16} /> Себе в чат (1080×1920)</span></button>
                 </section>
                 {sendStatus && <p style={{ textAlign: 'center', fontSize: '12.5px', color: '#6ee7b7', margin: 0 }}>{sendStatus}</p>}
               </section>

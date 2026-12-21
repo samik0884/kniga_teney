@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ThemeIcon from '../components/ThemeIcon';
-import { resolveOracleImageUrl, getTarotBackUrl } from '../utils/theme';
+import { getAppTheme, resolveOracleImageUrl, getTarotBackUrl } from '../utils/theme';
 
 
 function OracleVisual({ type, active, color = '#ffe066', step = 0 }) {
@@ -21,7 +21,7 @@ function OracleVisual({ type, active, color = '#ffe066', step = 0 }) {
         {[0, 60, 120].map((deg) => (
           <motion.section key={deg} animate={{ scale: sc, rotate: active ? deg + 45 : deg }} transition={{ duration: 3.6, ease: 'easeInOut' }} style={{ position: 'absolute', width: '92px', height: '92px', borderRadius: '50%', border: '1.5px solid rgba(255,224,102,0.55)', background: 'radial-gradient(circle, rgba(168,85,247,0.16), transparent 70%)', boxShadow: '0 0 18px rgba(255,224,102,0.22)' }} />
         ))}
-        <motion.span animate={{ scale: active ? (step <= 1 ? 1.35 : 0.9) : [1, 1.12, 1] }} transition={{ duration: active ? 3.6 : 3, repeat: active ? 0 : Infinity }} style={{ fontSize: '26px', color: '#ffe066', textShadow: '0 0 18px #ffe066', zIndex: 2 }}>ॐ</motion.span>
+        <motion.span animate={{ scale: active ? (step <= 1 ? 1.35 : 0.9) : [1, 1.12, 1] }} transition={{ duration: active ? 3.6 : 3, repeat: active ? 0 : Infinity }} style={{ fontSize: '26px', color: color, textShadow: '0 0 18px #ffe066', zIndex: 2 }}>ॐ</motion.span>
       </section>
     );
   }
@@ -124,6 +124,16 @@ export default function SignScreen({ onBack, isClassic = false }) {
   const todayIso = new Date().toISOString().split('T')[0];
 
   const [activeTab, setActiveTab] = useState(null);
+  const [theme, setTheme] = useState(() => getAppTheme());
+useEffect(() => {
+  const onTheme = (e) => setTheme(e.detail?.theme || getAppTheme());
+  window.addEventListener('app_theme_changed', onTheme);
+  return () => window.removeEventListener('app_theme_changed', onTheme);
+}, []);
+const isLight = theme === 'gold';
+const isDarkGold = theme === 'dark-gold';
+const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
@@ -391,15 +401,17 @@ export default function SignScreen({ onBack, isClassic = false }) {
   };
 
   const field = { background: 'rgba(13, 10, 22, 0.85)', border: '1px solid rgba(226, 194, 117, 0.32)', borderRadius: '12px', padding: '10px 12px', color: '#fff', fontSize: '13.5px', width: '100%', boxSizing: 'border-box' };
-  const goldBtn = { width: '100%', padding: '12px', borderRadius: '12px', borderTop: '1px solid rgba(255, 235, 150, 0.75)', borderLeft: '1px solid rgba(255, 235, 150, 0.5)', borderRight: '1px solid rgba(255, 255, 255, 0.1)', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', background: 'linear-gradient(135deg, rgba(255,224,102,0.28), rgba(168,85,247,0.34))', color: '#fef08a', fontWeight: 700, fontSize: '14px', cursor: 'pointer' };
-  const lottieBoxStyle = { width: '175px', height: '175px', margin: '0 auto 6px', pointerEvents: 'none' };
+  const goldBtn = isLight
+    ? { width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid rgba(180,125,20,0.52)', background: 'linear-gradient(135deg, rgba(245,196,81,0.35), rgba(192,132,252,0.25))', color: '#784f08', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }
+    : isDarkGold
+    ? { width: '100%', padding: '12px', borderRadius: '12px', borderTop: '1px solid rgba(255,235,150,0.75)', borderLeft: '1px solid rgba(255,235,150,0.5)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'linear-gradient(135deg, rgba(255,224,102,0.26), rgba(168,85,247,0.32))', color: '#fef08a', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }
+    : { width: '100%', padding: '12px', borderRadius: '12px', borderTop: '1px solid rgba(56,189,248,0.75)', borderLeft: '1px solid rgba(232,121,249,0.5)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'linear-gradient(135deg, rgba(56,189,248,0.24), rgba(168,85,247,0.32))', color: '#e0f2fe', fontWeight: 700, fontSize: '14px', cursor: 'pointer' };
 
-
-  const modePill = (isActive) => ({
+const modePill = (isActive) => ({
     padding: '8px 4px', borderRadius: '10px', cursor: 'pointer', fontSize: '11.5px', fontWeight: 700,
-    border: isActive ? '1px solid #ffe066' : '1px solid rgba(255,255,255,0.14)',
-    background: isActive ? 'rgba(255,224,102,0.2)' : 'rgba(255,255,255,0.04)',
-    color: isActive ? '#ffe066' : '#cbd5e1',
+    border: isActive ? `1.5px solid ${isLight ? '#b47d14' : isDarkGold ? '#ffe066' : '#38bdf8'}` : '1px solid rgba(255,255,255,0.14)',
+    background: isActive ? (isLight ? 'rgba(245,196,81,0.28)' : isDarkGold ? 'rgba(255,224,102,0.2)' : 'rgba(56,189,248,0.2)') : 'rgba(255,255,255,0.04)',
+    color: isActive ? titleColor : (isLight ? '#4a3860' : '#cbd5e1'),
   });
 
 
@@ -409,13 +421,13 @@ export default function SignScreen({ onBack, isClassic = false }) {
 
   return (
     <section style={{ minHeight: '100vh', padding: '14px 14px 96px', color: '#f3e8ff' }}>
-      {adSec > 0 && <section style={{ ...crystalGlass, position: 'fixed', top: '54px', left: '14px', right: '14px', zIndex: 99, textAlign: 'center', borderColor: '#ffe066', color: '#fef08a', fontWeight: 700 }}>📺 Настройка Потока Знамения: {adSec} сек...</section>}
+      {adSec > 0 && <section style={{ ...crystalGlass, position: 'fixed', top: '54px', left: '14px', right: '14px', zIndex: 99, textAlign: 'center', borderColor: titleColor, color: '#fef08a', fontWeight: 700 }}>📺 Настройка Потока Знамения: {adSec} сек...</section>}
 
       {!activeTab ? (
         <section>
           <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-            {!isClassic ? <button onClick={() => (onBack ? onBack() : navigate('/'))} style={{ ...crystalGlass, padding: '8px 14px', borderRadius: '99px', color: '#ffe066', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>← Назад</button> : <span style={{ width: '50px' }} />}
-            <strong style={{ fontSize: '18px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="ball" size={20} /> Оракул Звёзд</strong>
+            {!isClassic ? <button onClick={() => (onBack ? onBack() : navigate('/'))} style={{ ...crystalGlass, padding: '8px 14px', borderRadius: '99px', color: titleColor, fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>← Назад</button> : <span style={{ width: '50px' }} />}
+            <strong style={{ fontSize: '18px', color: titleColor, display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="ball" size={20} /> Оракул Звёзд</strong>
             <span style={{ width: '50px' }} />
           </section>
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -432,7 +444,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
         </section>      
       ) : (
         <section>
-          <button onClick={() => { setActiveTab(null); setResult(null); setError(''); setSealInfo(null); }} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>← Все инструменты раздела</button>
+          <button onClick={() => { setActiveTab(null); setResult(null); setError(''); setSealInfo(null); }} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: titleColor, fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>← Все инструменты раздела</button>
 
           {sealInfo && (
             <section onClick={() => setSealModal(true)} style={{ ...crystalGlass, marginBottom: '12px', borderColor: '#f59e0b', textAlign: 'center', cursor: 'pointer' }}>
@@ -445,7 +457,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
 
           {activeTab === 'dream' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '4px' }}>🌙 Юнгианский Сонник</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '4px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="dream" size={20} /> Юнгианский Сонник</span></strong>
               <span style={{ fontSize: '11.5px', color: '#a78bfa', display: 'block', marginBottom: '10px' }}>
                 ✨ Бесплатных толкований сегодня: {Math.max(0, dreamQuota.limit - dreamQuota.used)} из {dreamQuota.limit}
               </span>
@@ -465,7 +477,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
 
           {activeTab === 'taro' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>🃏 Карты Таро</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}>• <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="tarot" size={20} /> Карты Таро</span></strong>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '10px' }}>
                 {[['single', '🔮 Карта дня', true], ['pair', '💞 На пару', false], ['triplet', '⏳ Триплет', false]].map(([m, lbl, isFree]) => {
                   const open = isFree || Boolean(unlocked[`taro_${m}`]);
@@ -493,7 +505,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
 
           {activeTab === 'runes' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>ᚱ Скандинавские Руны</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="runes" size={20} /> Скандинавские Руны</span></strong>
               <select value={gender} onChange={(e) => setGender(e.target.value)} style={{ ...field, marginBottom: '10px' }}>
                 <option value="woman">Женщина ♀️</option>
                 <option value="man">Мужчина ♂️</option>
@@ -519,7 +531,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
 
           {activeTab === 'iching' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>☯️ Книга Перемен (Ицзин)</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="yinyang" size={20} /> Книга Перемен (Ицзин)</span></strong>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '10px' }}>
                 {[['daily', 'Совет дня', true], ['business', 'Бизнес', false], ['love', 'Любовь', false]].map(([sp, lbl, isFree]) => {
                   const open = isFree || Boolean(unlocked[`iching_${sp}`]);
@@ -553,7 +565,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
                         <span style={{ position: 'absolute', top: '2px' }}>天</span><span style={{ position: 'absolute', bottom: '2px' }}>地</span>
                         <span style={{ position: 'absolute', left: '4px' }}>元</span><span style={{ position: 'absolute', right: '4px' }}>亨</span>
                       </section>
-                      <section style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)', borderRadius: '50%', background: 'linear-gradient(135deg, #a78bfa, #4c1d95)', border: '1.5px solid #e2c275', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'serif', color: '#ffe066', fontWeight: 900, fontSize: '9px' }}>
+                      <section style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)', borderRadius: '50%', background: 'linear-gradient(135deg, #a78bfa, #4c1d95)', border: '1.5px solid #e2c275', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'serif', color: titleColor, fontWeight: 900, fontSize: '9px' }}>
                         <section style={{ width: '11px', height: '11px', background: '#090710', border: '1px solid #e2c275' }} />
                         <span style={{ position: 'absolute', left: '5px' }}>陰</span><span style={{ position: 'absolute', right: '5px' }}>柔</span>
                       </section>
@@ -587,7 +599,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
 
           {activeTab === 'ramli' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>⏳ Песочная Книга (Рамли)</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '8px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="hourglass" size={20} /> Песочная Книга (Рамли)</span></strong>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '10px' }}>
                 {[['daily', 'Совет дня', true], ['business', 'Бизнес', false], ['love', 'Любовь', false]].map(([sp, lbl, isFree]) => {
                   const open = isFree || Boolean(unlocked[`ramli_${sp}`]);
@@ -618,7 +630,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
                     <section key={lbl} style={{ padding: '8px', borderRadius: '12px', background: 'rgba(13,10,22,0.75)', border: slice.length ? '1px solid rgba(255,224,102,0.4)' : '1px solid rgba(167,139,250,0.18)', textAlign: 'center' }}>
                       <span style={{ fontSize: '10.5px', color: '#94a3b8', display: 'block', marginBottom: '4px' }}>{lbl}</span>
                       <section style={{ display: 'flex', justifyContent: 'center', gap: '5px', minHeight: '18px' }}>
-                        {slice.map((n, j) => <span key={j} style={{ color: '#ffe066', fontSize: '13px', fontWeight: 700 }}>{n % 2 === 1 ? '•' : '••'}</span>)}
+                        {slice.map((n, j) => <span key={j} style={{ color: titleColor, fontSize: '13px', fontWeight: 700 }}>{n % 2 === 1 ? '•' : '••'}</span>)}
                       </section>
                     </section>
                   );
@@ -630,7 +642,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
 
           {activeTab === 'stones' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>💎 Камни и Талисманы</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="crystal" size={20} /> Камни и Талисманы</span></strong>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '10px' }}>
                 {[[1, '🌟 По знаку', true], [2, '🪐 По целям', true], [3, '🔮 Алхимия', false]].map(([lvl, lbl, isFree]) => {
                   const open = isFree || Boolean(unlocked.stones_3);
@@ -674,7 +686,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
 
           {activeTab === 'candles' && (
             <section style={{ ...crystalGlass, boxShadow: candleSec > 0 ? `0 0 28px ${candleData.hex}66` : crystalGlass.boxShadow, borderColor: candleSec > 0 ? candleData.hex : undefined }}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>🕯️ Магия Свечей и Ароматов</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '8px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="candle" size={20} /> Магия Свечей и Ароматов</span></strong>
               <select value={candleKey} onChange={(e) => { setCandleKey(e.target.value); setCandleSec(0); }} style={{ ...field, marginBottom: '10px' }}>
                 <option value="money">💰 Привлечение достатка и успеха</option>
                 <option value="love">💞 Любовь, нежность и гармония</option>
@@ -691,7 +703,7 @@ export default function SignScreen({ onBack, isClassic = false }) {
               <p style={{ margin: '0 0 5px', fontSize: '12.5px' }}>💧 <strong>Масла:</strong> {candleData.aroma}</p>
               <p style={{ margin: '0 0 5px', fontSize: '12.5px' }}>🌿 <strong>Травы:</strong> {candleData.herb}</p>
               <p style={{ margin: '0 0 8px', fontSize: '12.5px' }}>⏳ <strong>Время:</strong> {candleData.time}</p>
-              <p style={{ margin: '0 0 10px', padding: '8px 10px', borderRadius: '10px', background: 'rgba(13,10,22,0.7)', borderLeft: `3px solid ${candleData.hex}`, fontStyle: 'italic', fontSize: '12.5px', color: '#ffe066' }}>{candleData.mantra}</p>
+              <p style={{ margin: '0 0 10px', padding: '8px 10px', borderRadius: '10px', background: 'rgba(13,10,22,0.7)', borderLeft: `3px solid ${candleData.hex}`, fontStyle: 'italic', fontSize: '12.5px', color: titleColor }}>{candleData.mantra}</p>
               <button type="button" onClick={() => setCandleSec((s) => (s > 0 ? 0 : 60))} style={goldBtn}>
                 {candleSec > 0 ? `🔥 Свеча горит... (${candleSec} сек.)` : '🔥 Зажечь свечу намерения (60 сек.)'}
               </button>
@@ -708,23 +720,23 @@ export default function SignScreen({ onBack, isClassic = false }) {
                 <button type="button" onClick={() => { setMantraIdx((i) => i + 1); setMantraOk(false); }} style={{ ...field, flex: 1, cursor: 'pointer', fontWeight: 700 }}>🔄 Ещё</button>
               </section>
               <button type="button" onClick={() => setBreathOn((v) => !v)} style={{ ...goldBtn, marginBottom: '10px' }}>{breathOn ? `🧘 ${BREATH_PHASES[breathStep]} • Остановить` : '🧘 Запустить ритм дыхания 4-4-4-4'}</button>
-              <p style={{ margin: 0, padding: '8px', borderRadius: '10px', background: 'rgba(255,224,102,0.12)', fontSize: '12.5px', color: '#ffe066' }}>💎 Камень и цвет: <strong>{mantraPick[2]}</strong></p>
+              <p style={{ margin: 0, padding: '8px', borderRadius: '10px', background: 'rgba(255,224,102,0.12)', fontSize: '12.5px', color: titleColor }}>💎 Камень и цвет: <strong>{mantraPick[2]}</strong></p>
             </section>
           )}
 
           {activeTab === 'ball' && (
             <section style={{ ...crystalGlass, textAlign: 'center' }}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>🔮 Магический Шар Судьбы</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '8px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="ball" size={20} /> Магический Шар Судьбы</span></strong>
               <input type="text" value={ballQ} onChange={(e) => setBallQ(e.target.value)} placeholder="Задай вопрос «Да» или «Нет»..." style={{ ...field, marginBottom: '10px' }} />
               <section onClick={() => { setBallSpin(true); setTimeout(() => { setBallAns(BALL_ANSWERS[Math.floor(Math.random() * BALL_ANSWERS.length)]); setBallSpin(false); }, 550); }} style={{ cursor: 'pointer' }}><OracleVisual type="ball" active={ballSpin} /></section>
-              {ballAns && <p style={{ padding: '10px', borderRadius: '12px', background: 'rgba(13,10,22,0.78)', border: '1px solid rgba(255,224,102,0.4)', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', margin: '0 0 10px' }}>{ballAns}</p>}
+              {ballAns && <p style={{ padding: '10px', borderRadius: '12px', background: 'rgba(13,10,22,0.78)', border: '1px solid rgba(255,224,102,0.4)', color: titleColor, fontWeight: 700, fontSize: '13.5px', margin: '0 0 10px' }}>{ballAns}</p>}
               <button type="button" onClick={() => { setBallSpin(true); setTimeout(() => { setBallAns(BALL_ANSWERS[Math.floor(Math.random() * BALL_ANSWERS.length)]); setBallSpin(false); }, 500); }} style={goldBtn}>🔮 Спросить Сферу</button>
             </section>
           )}
 
           {activeTab === 'tea' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>🍵 Чайный Алхимик</strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '8px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="tea" size={20} /> Чайный Алхимик</span></strong>
               <select value={teaMood} onChange={(e) => { setTeaMood(e.target.value); loadTeaRecipe(e.target.value, false); }} style={{ ...field, marginBottom: '10px' }}>
                 {TEA_MOODS.map(([v, lbl]) => <option key={v} value={v}>{lbl}</option>)}
               </select>
@@ -803,11 +815,11 @@ export default function SignScreen({ onBack, isClassic = false }) {
       {sealModal && sealInfo && (
         <section onClick={() => setSealModal(false)} style={{ position: 'fixed', inset: 0, zIndex: 120, background: 'rgba(6, 5, 14, 0.78)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '18px' }}>
           <motion.section initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} onClick={(e) => e.stopPropagation()} style={{ ...crystalGlass, width: '100%', maxWidth: '340px', background: 'rgba(22, 18, 38, 0.96)', border: '1.5px solid rgba(255, 224, 102, 0.65)', textAlign: 'center', padding: '22px 18px' }}>
-            <strong style={{ fontSize: '15.5px', color: '#ffe066', letterSpacing: '0.8px', display: 'block', marginBottom: '10px' }}>✦ ЗНАМЕНИЕ ХРАНИТЕЛЯ ✦</strong>
+            <strong style={{ fontSize: '15.5px', color: titleColor, letterSpacing: '0.8px', display: 'block', marginBottom: '10px' }}>✦ ЗНАМЕНИЕ ХРАНИТЕЛЯ ✦</strong>
             <p style={{ fontSize: '14px', color: '#fff', fontWeight: 700, margin: '0 0 12px' }}>🔒 {activeTab === 'runes' ? 'Руны' : activeTab === 'iching' ? 'Монеты' : activeTab === 'ramli' ? 'Пески' : 'Карты'} не любят суеты.</p>
             <p style={{ fontSize: '13px', color: '#e2e8f0', lineHeight: 1.5, margin: '0 0 16px' }}>
-              Печать Хранителя держится ещё <strong style={{ color: '#ffe066' }}>{fmtSec(sealInfo.left_sec)}</strong>.<br />
-              {sealInfo.can_unlock ? 'Вы можете снять её досрочно за 2 💎.' : <>Досрочное снятие за 2 💎 откроется через <strong style={{ color: '#ffe066' }}>{fmtSec(sealInfo.unlock_in_sec)}</strong>.</>}
+              Печать Хранителя держится ещё <strong style={{ color: titleColor }}>{fmtSec(sealInfo.left_sec)}</strong>.<br />
+              {sealInfo.can_unlock ? 'Вы можете снять её досрочно за 2 💎.' : <>Досрочное снятие за 2 💎 откроется через <strong style={{ color: titleColor }}>{fmtSec(sealInfo.unlock_in_sec)}</strong>.</>}
             </p>
             <section style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {sealInfo.can_unlock && (
