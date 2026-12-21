@@ -5,7 +5,7 @@ import { API_BASE } from '../config/api';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import ManuscriptModal from '../components/ManuscriptModal';
 import { KeeperGlossaryButton } from '../components/TermHint';
-import { getAppTheme } from '../utils/theme';
+import { getAppTheme, resolveOracleImageUrl, getTarotBackUrl } from '../utils/theme';
 import ThemeIcon from '../components/ThemeIcon';
 
 
@@ -555,7 +555,8 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
                     const res = await fetch(`${API_BASE}/api/v1/taro/draw`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'single', gender: saved?.gender || 'woman' }) });
                     const data = await res.json();
                     const c = data.cards?.[0] || data.card || {};
-                    const imgSrc = c.image_url ? (c.image_url.startsWith('http') ? c.image_url : API_BASE + c.image_url) : '';
+                    const imgSrc = resolveOracleImageUrl(c.image_url, API_BASE);
+
                     const imgTag = imgSrc ? `<img src="${imgSrc}" style="width:130px;border-radius:12px;display:block;margin:0 auto 12px;border:1.5px solid #ffe066;" />` : '';
                     const title = c.name ? `<h3 style="text-align:center;color:#ffe066;margin:0 0 8px;">${c.name}${c.is_reversed ? ' (Перевёрнутая)' : ''}</h3>` : '';
                     const body = data.html || data.interpretation || c.meaning || c.description || '';

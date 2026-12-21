@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ThemeIcon from '../components/ThemeIcon';
+import { resolveOracleImageUrl, getTarotBackUrl } from '../utils/theme';
+
 
 function OracleVisual({ type, active, color = '#ffe066', step = 0 }) {
   if (type === 'ball') {
@@ -750,7 +752,8 @@ export default function SignScreen({ onBack, isClassic = false }) {
               <section style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '12px', perspective: '1000px' }}>
                 {result.cards.map((c, idx) => {
                   const isOpen = Boolean(flippedCards[idx]);
-                  const frontSrc = c.image_url ? `${API_BASE}${c.image_url}` : `${API_BASE}/static/images/default_card.webp`;
+                  const frontSrc = c.image_url ? resolveOracleImageUrl(c.image_url, API_BASE) : `${API_BASE}/static/images/default_card.webp`;
+
                   return (
                     <motion.section
                       key={idx}
@@ -767,7 +770,8 @@ export default function SignScreen({ onBack, isClassic = false }) {
                         style={{ width: '104px', height: '166px', position: 'relative', transformStyle: 'preserve-3d' }}
                       >
                         <section style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', borderRadius: '12px', overflow: 'hidden', border: '2px solid #a78bfa', boxShadow: '0 0 14px rgba(167,139,250,0.4)' }}>
-                          <img src={`${API_BASE}/static/images/taro_back.webp`} alt="Рубашка" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img src={getTarotBackUrl(API_BASE, activeTab === 'runes')} alt="Рубашка" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+
                         </section>
                         <section style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)', borderRadius: '12px', overflow: 'hidden', border: '2px solid #ffe066', boxShadow: '0 0 20px rgba(255,224,102,0.55)' }}>
                           <img
