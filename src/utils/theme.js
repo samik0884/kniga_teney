@@ -52,3 +52,20 @@ export function getThemeIcon(iconName, themeOverride) {
   const folder = current === 'neon' ? 'neon' : current === 'dark-gold' ? 'pure-gold' : 'gold';
   return `/icons/${folder}/${iconName}.png`;
 }
+export function resolveOracleImageUrl(rawUrl, apiBase = '', themeOverride) {
+  const current = themeOverride || getAppTheme();
+  const full = !rawUrl ? '' : rawUrl.startsWith('http') ? rawUrl : `${apiBase}${rawUrl}`;
+  if (current === 'neon' || !full) return full;
+  const suffix = current === 'dark-gold' ? '_pure_gold' : '_gold';
+  return full
+    .replace('/images/taro/', `/images/taro${suffix}/`)
+    .replace('/images/runes/', `/images/runes${suffix}/`);
+}
+
+export function getTarotBackUrl(apiBase = '', isRune = false, themeOverride) {
+  const current = themeOverride || getAppTheme();
+  if (current === 'neon') return `${apiBase}/static/images/taro_back.webp`;
+  const suffix = current === 'dark-gold' ? '_pure_gold' : '_gold';
+  const baseFolder = isRune ? 'runes' : 'taro';
+  return `${apiBase}/static/images/${baseFolder}${suffix}/back.webp`;
+}
