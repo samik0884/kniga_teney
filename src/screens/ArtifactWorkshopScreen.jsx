@@ -6,6 +6,8 @@ import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import ThemeIcon from '../components/ThemeIcon';
 import { getAppTheme } from '../utils/theme';
+import MagicSelect from '../components/MagicSelect';
+
 
 
 
@@ -31,23 +33,33 @@ const PRESET_BGS = [
 
 
 const GOALS = [
-  ['protect', '🛡️ Защита'], ['wealth', '💰 Достаток'], ['love', '💞 Любовь'],
-  ['clarity', '🧠 Ясность'], ['luck', '🍀 Удача'], ['calm', '🧘 Спокойствие'],
-  ['energy', '🔥 Энергия'], ['intuition', '🌙 Интуиция'],
+  { value: 'protect', label: 'Защита', icon: 'shield' },
+  { value: 'wealth', label: 'Достаток', icon: 'money_bag' },
+  { value: 'love', label: 'Любовь', icon: 'love' },
+  { value: 'clarity', label: 'Ясность', icon: 'star' },
+  { value: 'luck', label: 'Удача', icon: 'sun' },
+  { value: 'calm', label: 'Спокойствие', icon: 'lotus' },
+  { value: 'energy', label: 'Энергия', icon: 'fire' },
+  { value: 'intuition', label: 'Интуиция', icon: 'moon' },
 ];
 
 const STYLES = [
-  ['sigil', '🧿 Сигила'], ['runes', 'ᚠ Руны'], ['compass', '🧭 Вегвизир'],
-  ['crystal', '💎 Кристалл'], ['mandala', '🌸 Мандала'], ['lunar', '🌙 Луна'],
-  ['solar', '🌞 Соляр'], ['glyph', '🪐 Глиф'],
+  { value: 'sigil', label: 'Сигила', icon: 'amulet' },
+  { value: 'runes', label: 'Руны', icon: 'runes' },
+  { value: 'compass', label: 'Вегвизир', icon: 'compass' },
+  { value: 'crystal', label: 'Кристалл', icon: 'crystal' },
+  { value: 'mandala', label: 'Мандала', icon: 'lotus' },
+  { value: 'lunar', label: 'Луна', icon: 'moon' },
+  { value: 'solar', label: 'Соляр', icon: 'sun' },
+  { value: 'glyph', label: 'Глиф', icon: 'star' },
 ];
 
 const METHODS = [
-  ['rosecross', '🌹 Роза и Крест (22 лепестка)'],
-  ['kamea', '🔢 Магический Квадрат Агриппы'],
-  ['natalstar', '🌌 Натальная Звезда Аспектов (swisseph)'],
-  ['arcana', '🃏 Октаграмма Арканов (Матрица Судьбы)'],
-  ['sephirot', '🌳 Древо Сефирот (10 сфер и 22 пути)'],
+  { value: 'rosecross', label: 'Роза и Крест (22 лепестка)', icon: 'lotus' },
+  { value: 'kamea', label: 'Магический Квадрат Агриппы', icon: 'crystal' },
+  { value: 'natalstar', label: 'Натальная Звезда Аспектов (swisseph)', icon: 'star' },
+  { value: 'arcana', label: 'Октаграмма Арканов (Матрица Судьбы)', icon: 'crown' },
+  { value: 'sephirot', label: 'Древо Сефирот (10 сфер и 22 пути)', icon: 'tree' },
 ];
 
 const WORKSHOP_TILES = [
@@ -91,6 +103,7 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
   const [finish, setFinish] = useState('neon');
   const [sigilName, setSigilName] = useState(saved.name || 'Хранитель');
   const [isPairMode, setIsPairMode] = useState(false);
+  const [sigilTarget, setSigilTarget] = useState(saved.name || 'Хранитель');
   const [partnerName, setPartnerName] = useState('');
 
   const [sigilDate, setSigilDate] = useState(saved.date || '1993-04-23');
@@ -350,27 +363,26 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                 <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                   <input type="text" value={sigilName} onChange={(e) => setSigilName(e.target.value)} placeholder={isPairMode ? 'Ваше имя' : 'Имя или слово силы'} style={field} />
                   {isPairMode && sigilMode === 'express' ? (
-                    <input type="text" value={partnerName} onChange={(e) => setPartnerName(e.target.value)} placeholder="💞 Имя партнёра" style={{ ...field, borderColor: '#f472b6' }} />
+                    <input type="text" value={partnerName} onChange={(e) => setPartnerName(e.target.value)} placeholder="Имя партнёра" style={{ ...field, borderColor: '#f472b6' }} />
                   ) : sigilMode === 'express' ? (
-                    <select value={goal} onChange={(e) => setGoal(e.target.value)} style={field}>
-                      {GOALS.map(([v, l]) => <option key={v} value={v} style={{ color: '#000' }}>{l}</option>)}
-                    </select>
+                    <MagicSelect value={goal} onChange={setGoal} options={GOALS} />
                   ) : (
                     <input type="date" value={sigilDate} onChange={(e) => { setSigilDate(e.target.value); fetchDestinyKey(e.target.value); }} style={field} />
                   )}
                 </section>
 
                 {isPairMode && sigilMode === 'express' && (
-                  <select value={goal} onChange={(e) => setGoal(e.target.value)} style={{ ...field, marginBottom: '8px' }}>
-                    {GOALS.map(([v, l]) => <option key={v} value={v} style={{ color: '#000' }}>{l}</option>)}
-                  </select>
+                  <div style={{ marginBottom: '8px' }}>
+                    <MagicSelect value={goal} onChange={setGoal} options={GOALS} />
+                  </div>
                 )}
 
                 {sigilMode === 'express' ? (
                   <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
-                    <select
-                      onChange={(e) => {
-                        const val = e.target.value;
+                    <MagicSelect
+                      value={sigilTarget}
+                      onChange={(val) => {
+                        setSigilTarget(val);
                         if (val === '__PAIR__') {
                           setIsPairMode(true);
                           setSigilName(sigilName.replace(/\s*&.*$/, '').trim() || saved.name || 'Хранитель');
@@ -380,24 +392,22 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                           setSigilName(val);
                         }
                       }}
-                      style={field}
-                    >
-                      <option value={saved.name || 'Хранитель'} style={{ color: '#000' }}>👤 Моё имя</option>
-                      <option value="__PAIR__" style={{ color: '#000' }}>💞 Для пары</option>
-                      <option value="Мой дом" style={{ color: '#000' }}>🏠 Мой дом</option>
-                      <option value="Авто и путь" style={{ color: '#000' }}>🚗 Авто / Путь</option>
-                      <option value="Моё дело" style={{ color: '#000' }}>💼 Моё дело</option>
-                      <option value="Цифровой щит" style={{ color: '#000' }}>📱 Цифровой щит</option>
-                      <option value="Мой питомец" style={{ color: '#000' }}>🐾 Мой питомец</option>
-                    </select>
-                    <select value={style} onChange={(e) => setStyle(e.target.value)} style={field}>
-                      {STYLES.map(([v, l]) => <option key={v} value={v} style={{ color: '#000' }}>{l}</option>)}
-                    </select>
+                      options={[
+                        { value: saved.name || 'Хранитель', label: 'Моё имя', icon: 'crown' },
+                        { value: '__PAIR__', label: 'Для пары', icon: 'love' },
+                        { value: 'Мой дом', label: 'Мой дом', icon: 'shield' },
+                        { value: 'Авто и путь', label: 'Авто / Путь', icon: 'compass' },
+                        { value: 'Моё дело', label: 'Моё дело', icon: 'money_bag' },
+                        { value: 'Цифровой щит', label: 'Цифровой щит', icon: 'phone' },
+                        { value: 'Мой питомец', label: 'Мой питомец', icon: 'eagle' },
+                      ]}
+                    />
+                    <MagicSelect value={style} onChange={setStyle} options={STYLES} />
                   </section>
                 ) : (
-                  <select value={method} onChange={(e) => setMethod(e.target.value)} style={{ ...field, marginBottom: '10px' }}>
-                    {METHODS.map(([v, l]) => <option key={v} value={v} style={{ color: '#000' }}>{l}</option>)}
-                  </select>
+                  <div style={{ marginBottom: '10px' }}>
+                    <MagicSelect value={method} onChange={setMethod} options={METHODS} />
+                  </div>
                 )}
 
                 <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
@@ -416,7 +426,7 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                   <input type="text" value={element} onChange={(e) => setElement(e.target.value)} placeholder="Стихия" style={field} />
                 </section>
                 <button onClick={() => callApi('/api/v1/oracle/tea', { mood, element })} disabled={loading} style={goldBtn}>
-                  {loading ? '✨ Завариваю травы...' : '🍵 Получить рецепт'}
+                  {loading ? '✨ Завариваю травы...' : '<span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="tea" size={16} /> Получить рецепт</span>'}
                 </button>
               </section>
             )}
@@ -426,7 +436,7 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                 <PersonPresetSelector label="✨ Подставить данные:" onSelect={(p) => setSigilDate(p.date || '1993-04-23')} />
                 <input type="text" value={stoneGoal} onChange={(e) => setStoneGoal(e.target.value)} placeholder="Цель талисмана" style={{ ...field, marginBottom: '10px' }} />
                 <button onClick={() => callApi('/api/v1/astrology/stones', { level: 1, sign: saved.sign || 'taurus', gender: saved.gender || 'woman', goal: stoneGoal, date: sigilDate, time: saved.time || '12:00' })} disabled={loading} style={goldBtn}>
-                  {loading ? '✨ Ищу минерал...' : '💎 Подобрать камень'}
+                  {loading ? '✨ Ищу минерал...' : '<span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="crystal" size={16} /> Подобрать камень</span>'}
                 </button>
               </section>
             )}
@@ -435,7 +445,7 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
               <section>
                 <input type="text" value={candleColor} onChange={(e) => setCandleColor(e.target.value)} style={{ ...field, marginBottom: '10px' }} />
                 <button onClick={() => setResult({ text: `Ритуал свечи (${candleColor}):\n\nЗажгите свечу на растущей Луне. Сформулируйте намерение в настоящем времени, глядя на пламя 3 минуты.` })} style={goldBtn}>
-                  🕯️ Зажечь свечу
+                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="candle" size={16} /> Зажечь свечу</span>
                 </button>
               </section>
             )}
@@ -447,13 +457,13 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                 const c1 = s(d.slice(6, 8)), c2 = s(d.slice(4, 6)), c3 = s(d.slice(0, 4)), c4 = s([c1, c2, c3]);
                 setResult({ text: `Ваш персональный Денежный Код: ${c1}${c2}${c3}${c4}` });
               }} style={goldBtn}>
-                💰 Рассчитать Денежный код
+                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="money_bag" size={16} /> Рассчитать Денежный код</span>
               </button>
             )}
 
             {activeTab === 'ward' && (
               <button onClick={() => setResult({ text: 'Рунический став «Щит Хранителя»: АЛЬГИЗ (ᛉ) + ОТАЛА (ᛟ) + СОУЛУ (ᛊ)' })} style={goldBtn}>
-                ᚱ Сплести рунический оберег
+                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="runes" size={16} /> Сплести рунический оберег</span>
               </button>
             )}
 
