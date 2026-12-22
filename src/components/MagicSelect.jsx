@@ -5,6 +5,7 @@ import { getAppTheme } from '../utils/theme';
 
 export default function MagicSelect({ value, onChange, options = [], placeholder = 'Выбрать...', style = {} }) {
   const [open, setOpen] = useState(false);
+  const [openUp, setOpenUp] = useState(false);
   const [theme, setTheme] = useState(() => getAppTheme());
   const boxRef = useRef(null);
 
@@ -26,6 +27,15 @@ export default function MagicSelect({ value, onChange, options = [], placeholder
       document.removeEventListener('touchstart', handleOutside);
     };
   }, [open]);
+
+  const toggleOpen = () => {
+    if (!open && boxRef.current) {
+      const rect = boxRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      setOpenUp(spaceBelow < 270);
+    }
+    setOpen((v) => !v);
+  };
 
   const isLight = theme === 'gold';
   const isDarkGold = theme === 'dark-gold';
@@ -56,32 +66,32 @@ export default function MagicSelect({ value, onChange, options = [], placeholder
 
   const menuStyle = {
     position: 'absolute',
-    top: 'calc(100% + 5px)',
+    ...(openUp ? { bottom: 'calc(100% + 5px)' } : { top: 'calc(100% + 5px)' }),
     left: 0,
     right: 0,
-    zIndex: 120,
-    maxHeight: '230px',
+    zIndex: 999,
+    maxHeight: '220px',
     overflowY: 'auto',
     borderRadius: '12px',
     padding: '5px',
-    backdropFilter: 'blur(14px)',
-    WebkitBackdropFilter: 'blur(14px)',
+    backdropFilter: 'blur(16px)',
+    WebkitBackdropFilter: 'blur(16px)',
     background: isLight
-      ? 'rgba(253, 248, 240, 0.97)'
+      ? 'rgba(253, 248, 240, 0.98)'
       : isDarkGold
-      ? 'rgba(18, 12, 26, 0.96)'
-      : 'rgba(12, 10, 28, 0.96)',
+      ? 'rgba(18, 12, 26, 0.98)'
+      : 'rgba(12, 10, 28, 0.98)',
     border: isLight
-      ? '1px solid rgba(138, 93, 11, 0.5)'
+      ? '1px solid rgba(138, 93, 11, 0.55)'
       : isDarkGold
-      ? '1px solid rgba(255, 224, 102, 0.5)'
-      : '1px solid rgba(56, 189, 248, 0.5)',
-    boxShadow: '0 14px 32px rgba(0, 0, 0, 0.55)',
+      ? '1px solid rgba(255, 224, 102, 0.55)'
+      : '1px solid rgba(56, 189, 248, 0.55)',
+    boxShadow: '0 14px 34px rgba(0, 0, 0, 0.75)',
   };
 
   return (
     <div ref={boxRef} style={{ position: 'relative', width: '100%' }}>
-      <button type="button" onClick={() => setOpen((v) => !v)} style={triggerStyle}>
+      <button type="button" onClick={toggleOpen} style={triggerStyle}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {selected?.icon && <ThemeIcon name={selected.icon} size={17} />}
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{selected ? selected.label : placeholder}</span>
@@ -92,9 +102,9 @@ export default function MagicSelect({ value, onChange, options = [], placeholder
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -4, scale: 0.98 }}
+            initial={{ opacity: 0, y: openUp ? 6 : -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98 }}
+            exit={{ opacity: 0, y: openUp ? 6 : -6, scale: 0.98 }}
             transition={{ duration: 0.15 }}
             style={menuStyle}
           >
