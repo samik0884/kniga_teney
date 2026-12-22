@@ -281,7 +281,8 @@ export default function MyDayScreen({ isClassic = false }) {
       if (mode === 'west') {
         const res = await fetch(`${API_BASE}/api/v1/horoscope`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sign, period: 'daily', gender: person.gender, date: targetDate, client_time: targetTime, tz_offset: tzOffset, lat, lon }),
+          body: JSON.stringify({ sign, period: 'daily', gender: person.gender, date: targetDate, client_time: targetTime, tz_offset: tzOffset, lat, lon, style: localStorage.getItem('oracle_style') || 'practical' }),
+
         }).then((r) => r.json());
         const zObj = ZODIACS.find((z) => z[0] === sign);
         setSetupModal(null);

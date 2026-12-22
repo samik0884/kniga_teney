@@ -32,6 +32,7 @@ export default function ProfileScreen({ onBack }) {
   const [saving, setSaving] = useState(false);
   const [fxOn, setFxOn] = useState(isMagicFxEnabled);
   const [appTheme, setAppThemeState] = useState(() => getAppTheme());
+  const [oracleStyle, setOracleStyle] = useState(() => localStorage.getItem('oracle_style') || 'practical');
 
 
 
@@ -571,6 +572,46 @@ export default function ProfileScreen({ onBack }) {
                 </button>
               </div>
             </div>
+            <div style={{ ...glass, padding: '12px', borderRadius: '14px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: appTheme === 'gold' ? '#8a5d0b' : '#e9d5ff', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <ThemeIcon name="scroll" size={16} /> Слог Оракула (стиль прогнозов)
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+                {[
+                  ['practical', 'compass', 'По делу', 'Ясный и практичный'],
+                  ['poetic', 'ball', 'Мистический', 'Художественный гримуар'],
+                ].map(([val, ic, lbl, sub]) => {
+                  const active = oracleStyle === val;
+                  return (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => {
+                        setOracleStyle(val);
+                        localStorage.setItem('oracle_style', val);
+                        notify(val === 'practical' ? '🧭 Выбран ясный слог «По делу»' : '🔮 Выбран художественный слог «Мистический»');
+                      }}
+                      style={{
+                        display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px',
+                        padding: '9px 10px', borderRadius: '12px', cursor: 'pointer', textAlign: 'left',
+                        background: active
+                          ? appTheme === 'gold' ? 'rgba(245, 196, 81, 0.35)' : 'rgba(251, 191, 36, 0.22)'
+                          : appTheme === 'gold' ? 'rgba(255, 255, 255, 0.65)' : 'rgba(15, 11, 28, 0.6)',
+                        border: active
+                          ? appTheme === 'gold' ? '1.5px solid #b47d14' : '1.5px solid #fbbf24'
+                          : appTheme === 'gold' ? '1px solid rgba(180, 125, 20, 0.28)' : '1px solid rgba(255,255,255,0.12)',
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12.5px', fontWeight: 700, color: active ? (appTheme === 'gold' ? '#784f08' : '#fef08a') : (appTheme === 'gold' ? '#4a3860' : '#cbd5e1') }}>
+                        <ThemeIcon name={ic} size={15} /> {lbl}
+                      </span>
+                      <span style={{ fontSize: '10px', color: appTheme === 'gold' ? '#6b5344' : '#94a3b8' }}>{sub}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
           </section>
         );
       })()}
