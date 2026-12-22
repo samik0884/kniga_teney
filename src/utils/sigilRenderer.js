@@ -186,7 +186,8 @@ export function render3DTalismanCanvas(canvas, opts) {
   const nextRand = () => { hash = (Math.imul(hash, 1664525) + 1013904223) >>> 0; return hash / 4294967296; };
 
   const METALS = {
-    gold: { core: '#fffbeb', gold: '#f5d061', mid: '#c59633', bronze: '#6b440c', disc1: '#523c16', disc2: '#1f1507', gem1: '#e879f9', gem2: '#7e22ce', gem3: '#3b0764', glow: '#a855f7' },
+    gold: { core: '#fffbeb', gold: '#f5d061', mid: '#c59633', bronze: '#6b440c', disc1: '#523c16', disc2: '#1f1507', gem1: '#fde047', gem2: '#d97706', gem3: '#451a03', glow: '#f59e0b' },
+
     silver: { core: '#ffffff', gold: '#f1f5f9', mid: '#94a3b8', bronze: '#334155', disc1: '#334155', disc2: '#0f172a', gem1: '#7dd3fc', gem2: '#0284c7', gem3: '#082f49', glow: '#38bdf8' },
     emerald: { core: '#ecfdf5', gold: '#6ee7b7', mid: '#10b981', bronze: '#064e3b', disc1: '#184536', disc2: '#061a14', gem1: '#fde047', gem2: '#d97706', gem3: '#451a03', glow: '#10b981' },
     ruby: { core: '#fff1f2', gold: '#fda4af', mid: '#e11d48', bronze: '#881337', disc1: '#4a1625', disc2: '#17060b', gem1: '#fef08a', gem2: '#ea580c', gem3: '#431407', glow: '#e11d48' },
