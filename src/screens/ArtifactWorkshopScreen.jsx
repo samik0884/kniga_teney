@@ -426,17 +426,17 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                   <input type="text" value={element} onChange={(e) => setElement(e.target.value)} placeholder="Стихия" style={field} />
                 </section>
                 <button onClick={() => callApi('/api/v1/oracle/tea', { mood, element })} disabled={loading} style={goldBtn}>
-                  {loading ? '✨ Завариваю травы...' : '<span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="tea" size={16} /> Получить рецепт</span>'}
+                  {loading ? '✨ Завариваю травы...' : <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="tea" size={16} /> Получить рецепт</span>}
                 </button>
               </section>
             )}
 
             {activeTab === 'stones' && (
               <section>
-                <PersonPresetSelector label="✨ Подставить данные:" onSelect={(p) => setSigilDate(p.date || '1993-04-23')} />
+                <PersonPresetSelector label="Подставить данные:" onSelect={(p) => setSigilDate(p.date || '1993-04-23')} />
                 <input type="text" value={stoneGoal} onChange={(e) => setStoneGoal(e.target.value)} placeholder="Цель талисмана" style={{ ...field, marginBottom: '10px' }} />
                 <button onClick={() => callApi('/api/v1/astrology/stones', { level: 1, sign: saved.sign || 'taurus', gender: saved.gender || 'woman', goal: stoneGoal, date: sigilDate, time: saved.time || '12:00' })} disabled={loading} style={goldBtn}>
-                  {loading ? '✨ Ищу минерал...' : '<span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="crystal" size={16} /> Подобрать камень</span>'}
+                  {loading ? '✨ Ищу минерал...' : <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="crystal" size={16} /> Подобрать камень</span>}
                 </button>
               </section>
             )}
