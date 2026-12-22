@@ -118,6 +118,57 @@ function App() {
     return () => window.removeEventListener('user_balance_updated', onBalanceSync);
   }, []);
 
+  useEffect(() => {
+    let lastSig = '';
+    let lastTs = 0;
+
+    const handleGlobalClick = (e) => {
+      const target = e.target?.closest?.('button, a, .bento-card, [role="button"], [data-track]');
+      if (!target) return;
+
+      const rawLabel =
+        target.getAttribute('data-track') ||
+        target.querySelector?.('strong, h3')?.textContent ||
+        target.textContent ||
+        '';
+
+      const cleanAction = rawLabel
+        .replace(/[^\p{L}\p{N}\s:→—–-]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 64);
+
+      if (!cleanAction || cleanAction.length < 2) return;
+
+      const now = Date.now();
+      const sig = `${window.location.pathname}|${cleanAction}`;
+      if (sig === lastSig && now - lastTs < 800) return;
+      lastSig = sig;
+      lastTs = now;
+
+      const uid =
+        window.Telegram?.WebApp?.initDataUnsafe?.user?.id ||
+        Number(localStorage.getItem('grimoire_guest_id') || 0);
+
+      const payload = JSON.stringify({
+        user_id: uid,
+        screen: window.location.pathname || '/',
+        action: cleanAction,
+        theme: getAppTheme(),
+      });
+
+      const url = `${API_BASE}/api/v1/analytics/track`;
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+      }
+    };
+
+    document.addEventListener('click', handleGlobalClick, true);
+    return () => document.removeEventListener('click', handleGlobalClick, true);
+  }, []);
+
 
   const isKeeperRoute = location.pathname === '/' || location.pathname.startsWith('/help-keeper') || location.pathname.startsWith('/keeper-');
   const activeClassic = !isKeeperRoute && (classicMode || CLASSIC_PATHS.includes(location.pathname));
