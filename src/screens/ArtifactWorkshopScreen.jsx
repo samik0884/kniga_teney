@@ -35,7 +35,7 @@ const PRESET_BGS = [
 const GOALS = [
   { value: 'protect', label: 'Защита', icon: 'shield' },
   { value: 'wealth', label: 'Достаток', icon: 'money_bag' },
-  { value: 'love', label: 'Любовь', icon: 'love' },
+  { value: 'love', label: 'Любовь', icon: 'swan' },
   { value: 'clarity', label: 'Ясность', icon: 'star' },
   { value: 'luck', label: 'Удача', icon: 'sun' },
   { value: 'calm', label: 'Спокойствие', icon: 'lotus' },
@@ -394,7 +394,7 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                       }}
                       options={[
                         { value: saved.name || 'Хранитель', label: 'Моё имя', icon: 'crown' },
-                        { value: '__PAIR__', label: 'Для пары', icon: 'love' },
+                        { value: '__PAIR__', label: 'Для пары', icon: 'swan' },
                         { value: 'Мой дом', label: 'Мой дом', icon: 'shield' },
                         { value: 'Авто и путь', label: 'Авто / Путь', icon: 'compass' },
                         { value: 'Моё дело', label: 'Моё дело', icon: 'money_bag' },
