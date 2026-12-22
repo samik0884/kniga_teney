@@ -60,7 +60,7 @@ export default function PersonPresetSelector({ label = 'Подставить д�
     ...circle.map((p, idx) => ({
       value: `circle_${idx}`,
       label: `${p.name} (${p.date})`,
-      icon: 'love',
+      icon: 'swan',
     })),
   ];
 
