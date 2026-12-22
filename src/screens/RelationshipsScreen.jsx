@@ -9,6 +9,10 @@ import ManuscriptModal from '../components/ManuscriptModal';
 import { KidsStarSvg } from '../components/SacredSealsSvg';
 import ThemeIcon from '../components/ThemeIcon';
 import { getAppTheme } from '../utils/theme';
+import MagicSelect from '../components/MagicSelect';
+
+
+
 
 
 
@@ -423,10 +427,15 @@ export default function RelationshipsScreen({ onBack }) {
                 <PersonPresetSelector label="✨ Выбрать из Круга Близких:" onSelect={(p) => setKid({ ...kid, name: p.name, date: p.date, time: p.time, city: p.city || '', lat: p.lat, lon: p.lon })} />
                 <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                   <input type="text" placeholder="Имя ребёнка" value={kid.name} onChange={(e) => setKid({ ...kid, name: e.target.value })} style={field} />
-                  <select value={kid.gender} onChange={(e) => setKid({ ...kid, gender: e.target.value })} style={field}>
-                    <option value="female" style={{ color: '#000' }}>Девочка</option>
-                    <option value="male" style={{ color: '#000' }}>Мальчик</option>
-                  </select>
+                  <MagicSelect
+                    value={kid.gender}
+                    onChange={(val) => setKid({ ...kid, gender: val })}
+                    options={[
+                      { value: 'female', label: 'Девочка', icon: 'moon' },
+                      { value: 'male', label: 'Мальчик', icon: 'sun' },
+                    ]}
+                  />
+
                   <input type="date" value={kid.date} onChange={(e) => setKid({ ...kid, date: e.target.value })} style={field} />
                   <input type="time" value={kid.time} onChange={(e) => setKid({ ...kid, time: e.target.value })} style={field} />
                 </section>

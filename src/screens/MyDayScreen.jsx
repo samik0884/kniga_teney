@@ -9,6 +9,7 @@ import RetroTrafficSection from '../components/RetroTrafficSection';
 import ManuscriptModal from '../components/ManuscriptModal';
 import { calculateNumerology } from '../utils/numerology';
 import ThemeIcon from '../components/ThemeIcon';
+import MagicSelect from '../components/MagicSelect';
 
 
 
@@ -483,10 +484,20 @@ export default function MyDayScreen({ isClassic = false }) {
                 <section style={{ ...crystalGlass, marginBottom: '12px', position: 'relative', zIndex: 30 }}>
                   <strong style={{ fontSize: '15px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>☉ Партнёр А</strong>
                   <span style={{ display: 'block', fontSize: '12px', color: '#a78bfa', marginBottom: '4px' }}>✨ Подставить для Партнёра А:</span>
-                  <select value="" onChange={(e) => { const pr = getAllProfiles()[Number(e.target.value)]; if (pr) setPerson((p) => ({ ...p, date: pr.date, time: pr.time || '12:00', city: pr.city || '', lat: pr.lat || 55.7558, lon: pr.lon || 37.6173 })); }} style={{ ...field, marginBottom: '10px' }}>
-                    <option value="">✍️ Ввести данные вручную</option>
-                    {getAllProfiles().map((pr, i) => <option key={i} value={i}>{pr.label} ({pr.date})</option>)}
-                  </select>
+                  {/* Партнёр А */}
+                  <div style={{ marginBottom: '10px' }}>
+                    <MagicSelect
+                      value=""
+                      onChange={(val) => {
+                        const pr = getAllProfiles()[Number(val)];
+                        if (pr) setPerson((p) => ({ ...p, date: pr.date, time: pr.time || '12:00', city: pr.city || '', lat: pr.lat || 55.7558, lon: pr.lon || 37.6173 }));
+                      }}
+                      options={[
+                        { value: '', label: 'Ввести данные вручную', icon: 'scroll' },
+                        ...getAllProfiles().map((pr, i) => ({ value: String(i), label: `${pr.label} (${pr.date})`, icon: 'crown' })),
+                      ]}
+                    />
+                  </div>
                   <section style={{ display: 'grid', gridTemplateColumns: '1fr 110px', gap: '8px', marginBottom: '8px' }}>
                     <section><span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '3px' }}>Дата рождения:</span><input type="date" value={person.date} onChange={(e) => setPerson({ ...person, date: e.target.value })} style={field} /></section>
                     <section><span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '3px' }}>Время:</span><input type="time" value={person.time} onChange={(e) => setPerson({ ...person, time: e.target.value })} style={field} /></section>
@@ -498,19 +509,25 @@ export default function MyDayScreen({ isClassic = false }) {
                 <section style={{ ...crystalGlass, marginBottom: '12px', position: 'relative', zIndex: 20 }}>
                   <strong style={{ fontSize: '15px', color: '#f472b6', display: 'block', marginBottom: '10px' }}>🔮 Партнёр Б</strong>
                   <span style={{ display: 'block', fontSize: '12px', color: '#a78bfa', marginBottom: '4px' }}>✨ Подставить для Партнёра Б:</span>
-                  <select value={loveModeB} onChange={(e) => {
-                    const val = e.target.value;
-                    setLoveModeB(val);
-                    if (val !== 'manual' && val !== 'solo') {
-                      const pr = getAllProfiles()[Number(val)];
-                      if (pr) setPartnerB({ date: pr.date, time: pr.time || '12:00', city: pr.city || '', lat: pr.lat || 55.7558, lon: pr.lon || 37.6173 });
-                    }
-                  }} style={{ ...field, marginBottom: '10px' }}>
-                    <option value="manual">✍️ Ввести данные вручную</option>
-                    <option value="solo">💫 Без второго партнёра (личный фон суток)</option>
-                    {getAllProfiles().map((pr, i) => <option key={i} value={String(i)}>{pr.label} ({pr.date})</option>)}
-                  </select>
-                  {loveModeB !== 'solo' && (
+                  {/* Партнёр Б */}
+                  <div style={{ marginBottom: '10px' }}>
+                    <MagicSelect
+                      value={loveModeB}
+                      onChange={(val) => {
+                        setLoveModeB(val);
+                        if (val !== 'manual' && val !== 'solo') {
+                          const pr = getAllProfiles()[Number(val)];
+                          if (pr) setPartnerB({ date: pr.date, time: pr.time || '12:00', city: pr.city || '', lat: pr.lat || 55.7558, lon: pr.lon || 37.6173 });
+                        }
+                      }}
+                      options={[
+                        { value: 'manual', label: 'Ввести данные вручную', icon: 'scroll' },
+                        { value: 'solo', label: 'Без второго партнёра (личный фон)', icon: 'moon' },
+                        ...getAllProfiles().map((pr, i) => ({ value: String(i), label: `${pr.label} (${pr.date})`, icon: 'swan' })),
+                      ]}
+                    />
+                  </div>
+                        {loveModeB !== 'solo' && (
                     <section>
                       <section style={{ display: 'grid', gridTemplateColumns: '1fr 110px', gap: '8px', marginBottom: '8px' }}>
                         <section><span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '3px' }}>Дата рождения:</span><input type="date" value={partnerB.date} onChange={(e) => setPartnerB({ ...partnerB, date: e.target.value })} style={field} /></section>
@@ -580,10 +597,14 @@ export default function MyDayScreen({ isClassic = false }) {
               {['bio', 'advice'].includes(activeTab) && (
                 <section style={{ marginBottom: '8px' }}>
                   <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Укажите ваш пол:</span>
-                  <select value={person.gender} onChange={(e) => setPerson({ ...person, gender: e.target.value })} style={field}>
-                    <option value="woman">Женщина</option>
-                    <option value="man">Мужчина</option>
-                  </select>
+                  <MagicSelect
+                    value={person.gender}
+                    onChange={(val) => setPerson({ ...person, gender: val })}
+                    options={[
+                      { value: 'woman', label: 'Женщина', icon: 'moon' },
+                      { value: 'man', label: 'Мужчина', icon: 'sun' },
+                    ]}
+                  />
                 </section>
               )}
 
@@ -787,19 +808,23 @@ export default function MyDayScreen({ isClassic = false }) {
             {setupModal === 'east' && (
               <section style={{ marginBottom: '12px' }}>
                 <span style={{ display: 'block', fontSize: '12px', color: '#a78bfa', marginBottom: '4px' }}>✨ Выбрать из сохранённых:</span>
-                <select value={selectedPresetIdx} onChange={(e) => {
-                  const val = e.target.value;
-                  setSelectedPresetIdx(val);
-                  if (val !== 'manual' && matchingTotemProfiles[Number(val)]) {
-                    const pr = matchingTotemProfiles[Number(val)];
-                    setBirthYear(Number(pr.date.split('-')[0]) || birthYear);
-                    setPerson((prev) => ({ ...prev, gender: pr.gender || prev.gender }));
-                  }
-                }} style={field}>
-                  {matchingTotemProfiles.map((pr, idx) => <option key={idx} value={String(idx)}>{pr.label} ({pr.date})</option>)}
-                  <option value="manual">✍️ Ввести данные вручную</option>
-                </select>
-                {matchingTotemProfiles.length === 0 && (
+                {/* Выбор профиля */}
+                <MagicSelect
+                  value={selectedPresetIdx}
+                  onChange={(val) => {
+                    setSelectedPresetIdx(val);
+                    if (val !== 'manual' && matchingTotemProfiles[Number(val)]) {
+                      const pr = matchingTotemProfiles[Number(val)];
+                      setBirthYear(Number(pr.date.split('-')[0]) || birthYear);
+                      setPerson((prev) => ({ ...prev, gender: pr.gender || prev.gender }));
+                    }
+                  }}
+                  options={[
+                    ...matchingTotemProfiles.map((pr, idx) => ({ value: String(idx), label: `${pr.label} (${pr.date})`, icon: 'crown' })),
+                    { value: 'manual', label: 'Ввести данные вручную', icon: 'scroll' },
+                  ]}
+                />                
+                  {matchingTotemProfiles.length === 0 && (
                   <span style={{ display: 'block', textAlign: 'center', fontSize: '11.5px', color: '#64748b', marginTop: '4px' }}>
                     Нет профилей для тотема «{TOTEMS.find((t) => t[0] === totem)?.[3] || ''}»
                   </span>
@@ -809,10 +834,17 @@ export default function MyDayScreen({ isClassic = false }) {
             {setupModal === 'east' && (
               <section style={{ marginBottom: '12px' }}>
                 <span style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Год твоего рождения:</span>
-                <select value={birthYear} onChange={(e) => setBirthYear(Number(e.target.value))} style={field}>
-                  {getYearsForTotem(totem).map((y) => <option key={y} value={y}>{y} — стихия {getYearElement(y)}</option>)}
-                </select>
-              </section>
+                {/* Выбор года рождения */}
+                <MagicSelect
+                  value={birthYear}
+                  onChange={(val) => setBirthYear(Number(val))}
+                  options={getYearsForTotem(totem).map((y) => ({
+                    value: y,
+                    label: `${y} — стихия ${getYearElement(y)}`,
+                    icon: TOTEMS.find((t) => t[0] === totem)?.[1] || 'dragon',
+                  }))}
+                />              
+                </section>
             )}
 
             {setupModal === 'west' && (
@@ -827,10 +859,15 @@ export default function MyDayScreen({ isClassic = false }) {
 
             <section style={{ marginBottom: '12px' }}>
               <span style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Укажите ваш пол:</span>
-              <select value={person.gender} onChange={(e) => setPerson({ ...person, gender: e.target.value })} style={field}>
-                <option value="woman">Женщина ♀️</option>
-                <option value="man">Мужчина ♂️</option>
-              </select>
+              <MagicSelect
+                value={person.gender}
+                onChange={(val) => setPerson({ ...person, gender: val })}
+                options={[
+                  { value: 'woman', label: 'Женщина', icon: 'moon' },
+                  { value: 'man', label: 'Мужчина', icon: 'sun' },
+                ]}
+              />
+
             </section>
 
             {setupModal === 'east' ? (

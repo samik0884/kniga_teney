@@ -6,6 +6,8 @@ import { initAdsgramScript, showRewardedAd } from '../utils/adsgram';
 import { isMagicFxEnabled, setMagicFxEnabled } from '../components/MagicEffectsLayer';
 import { getAppTheme, setAppTheme, getThemeIcon } from '../utils/theme';
 import ThemeIcon from '../components/ThemeIcon';
+import MagicSelect from '../components/MagicSelect';
+
 
 
 
@@ -584,7 +586,15 @@ export default function ProfileScreen({ onBack }) {
             onChange={(val) => setProfile({ ...profile, city: val })}
             onSelectCity={({ city, lat, lon }) => setProfile({ ...profile, city, lat, lon })}
           />
-          <select value={profile.gender} onChange={(e) => setProfile({ ...profile, gender: e.target.value })} style={field}><option value="woman" style={{ color: '#000' }}>Женщина ♀️</option><option value="man" style={{ color: '#000' }}>Мужчина ♂️</option></select>
+          {/* Личный профиль */}
+          <MagicSelect
+            value={profile.gender}
+            onChange={(val) => setProfile({ ...profile, gender: val })}
+            options={[
+              { value: 'woman', label: 'Женщина', icon: 'moon' },
+              { value: 'man', label: 'Мужчина', icon: 'sun' },
+            ]}
+          />
           <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '12px', background: 'rgba(167,139,250,0.08)', border: '1px solid rgba(167,139,250,0.25)' }}>
             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
               <input
@@ -645,10 +655,16 @@ export default function ProfileScreen({ onBack }) {
               onChange={(val) => setNewFam({ ...newFam, city: val })}
               onSelectCity={({ city, lat, lon }) => setNewFam({ ...newFam, city, lat, lon })}
             />
-            <select value={newFam.gender} onChange={(e) => setNewFam({ ...newFam, gender: e.target.value })} style={field}>
-              <option value="woman" style={{ color: '#000' }}>Женщина ♀️</option>
-              <option value="man" style={{ color: '#000' }}>Мужчина ♂️</option>
-            </select>
+            {/* Новый близкий */}
+            <MagicSelect
+              value={newFam.gender}
+              onChange={(val) => setNewFam({ ...newFam, gender: val })}
+              options={[
+                { value: 'woman', label: 'Женщина', icon: 'moon' },
+                { value: 'man', label: 'Мужчина', icon: 'sun' },
+              ]}
+            />
+
           </section>
           <button onClick={async () => {
             if (!newFam.name || !newFam.date) return notify('⚠️ Укажите имя и дату');

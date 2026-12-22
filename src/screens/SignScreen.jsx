@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ThemeIcon from '../components/ThemeIcon';
 import { getAppTheme, resolveOracleImageUrl, getTarotBackUrl } from '../utils/theme';
+import MagicSelect from '../components/MagicSelect';
+
 
 
 function OracleVisual({ type, active, color = '#ffe066', step = 0 }) {
@@ -493,10 +495,18 @@ const modePill = (isActive) => ({
                   );
                 })}
               </section>
-              <select value={gender} onChange={(e) => setGender(e.target.value)} style={{ ...field, marginBottom: '12px' }}>
-                <option value="woman">Женщина ♀️</option>
-                <option value="man">Мужчина ♂️</option>
-              </select>
+              <div style={{ marginBottom: '12px' }}>
+                <MagicSelect
+                  value={gender}
+                  onChange={setGender}
+                  options={[
+                    { value: 'woman', label: 'Женщина', icon: 'moon' },
+                    { value: 'man', label: 'Мужчина', icon: 'sun' },
+                  ]}
+                />
+              </div>
+
+
               <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/taro/draw', { mode: taroMode, gender }, '📜 Пророчество Арканов Таро', `taro_${taroMode}`)} style={goldBtn}>
                 {loading ? '✨ Тасую колоду...' : '✧ Перемешать Колоду Арканов ✧'}
               </button>
@@ -506,10 +516,17 @@ const modePill = (isActive) => ({
           {activeTab === 'runes' && (
             <section style={crystalGlass}>
               <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="runes" size={20} /> Скандинавские Руны</span></strong>
-              <select value={gender} onChange={(e) => setGender(e.target.value)} style={{ ...field, marginBottom: '10px' }}>
-                <option value="woman">Женщина ♀️</option>
-                <option value="man">Мужчина ♂️</option>
-              </select>
+              <div style={{ marginBottom: '10px' }}>
+                <MagicSelect
+                  value={gender}
+                  onChange={setGender}
+                  options={[
+                    { value: 'woman', label: 'Женщина', icon: 'moon' },
+                    { value: 'man', label: 'Мужчина', icon: 'sun' },
+                  ]}
+                />
+              </div>
+
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '12px' }}>
                 {[['express', 'Экспресс', true], ['single', '1 руна', true], ['double', 'На 2 руны', true], ['triplet', 'Триплет', false], ['cross', 'Крест', false], ['love', 'Любовь', false]].map(([m, lbl, isFree]) => {
                   const open = isFree || Boolean(unlocked[`rune_${m}`]);
@@ -654,14 +671,29 @@ const modePill = (isActive) => ({
                   );
                 })}
               </section>
-              <select value={gender} onChange={(e) => setGender(e.target.value)} style={{ ...field, marginBottom: '8px' }}>
-                <option value="woman">Женщина ♀️</option>
-                <option value="man">Мужчина ♂️</option>
-              </select>
+              <div style={{ marginBottom: '8px' }}>
+                <MagicSelect
+                  value={gender}
+                  onChange={setGender}
+                  options={[
+                    { value: 'woman', label: 'Женщина', icon: 'moon' },
+                    { value: 'man', label: 'Мужчина', icon: 'sun' },
+                  ]}
+                />
+              </div>
+
               {stoneLevel !== 3 ? (
-                <select value={stoneSign} onChange={(e) => setStoneSign(e.target.value)} style={{ ...field, marginBottom: '8px' }}>
-                  {[['aries', 'Овен'], ['taurus', 'Телец'], ['gemini', 'Близнецы'], ['cancer', 'Рак'], ['leo', 'Лев'], ['virgo', 'Дева'], ['libra', 'Весы'], ['scorpio', 'Скорпион'], ['sagittarius', 'Стрелец'], ['capricorn', 'Козерог'], ['aquarius', 'Водолей'], ['pisces', 'Рыбы']].map(([v, n]) => <option key={v} value={v}>{n}</option>)}
-                </select>
+              <div style={{ marginBottom: '10px' }}>
+                <MagicSelect
+                  value={stoneSign}
+                  onChange={setStoneSign}
+                  options={[
+                    ['aries', 'Овен'], ['taurus', 'Телец'], ['gemini', 'Близнецы'], ['cancer', 'Рак'],
+                    ['leo', 'Лев'], ['virgo', 'Дева'], ['libra', 'Весы'], ['scorpio', 'Скорпион'],
+                    ['sagittarius', 'Стрелец'], ['capricorn', 'Козерог'], ['aquarius', 'Водолей'], ['pisces', 'Рыбы'],
+                  ].map(([v, n]) => ({ value: v, label: n, icon: v }))}
+                />
+              </div>
               ) : (
                 <section style={{ marginBottom: '8px' }}>
                   <section style={{ display: 'grid', gridTemplateColumns: '1fr 110px', gap: '8px', marginBottom: '8px' }}>
@@ -672,11 +704,17 @@ const modePill = (isActive) => ({
                 </section>
               )}
               {stoneLevel === 2 && (
-                <select value={stoneGoal} onChange={(e) => setStoneGoal(e.target.value)} style={{ ...field, marginBottom: '10px' }}>
-                  <option value="love">💖 Любовь и Отношения</option>
-                  <option value="money">💰 Деньги и Изобилие</option>
-                  <option value="work">💼 Работа и Карьера</option>
-                </select>
+              <div style={{ marginBottom: '10px' }}>
+                <MagicSelect
+                  value={stoneGoal}
+                  onChange={setStoneGoal}
+                  options={[
+                    { value: 'love', label: 'Любовь и Отношения', icon: 'swan' },
+                    { value: 'money', label: 'Деньги и Изобилие', icon: 'money_bag' },
+                    { value: 'work', label: 'Работа и Карьера', icon: 'crown' },
+                  ]}
+                />
+              </div>
               )}
               <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/astrology/stones', { level: stoneLevel, sign: stoneSign, gender, goal: stoneGoal, date: stoneBirth.date, time: stoneBirth.time, lat: Number(stoneBirth.lat) || 55.7558, lon: Number(stoneBirth.lon) || 37.6173 }, '💎 Манускрипт Литотерапии')} style={goldBtn}>
                 {loading ? '✨ Настраиваю кристаллы...' : '✧ Пробудить Талисман ✧'}
@@ -687,17 +725,23 @@ const modePill = (isActive) => ({
           {activeTab === 'candles' && (
             <section style={{ ...crystalGlass, boxShadow: candleSec > 0 ? `0 0 28px ${candleData.hex}66` : crystalGlass.boxShadow, borderColor: candleSec > 0 ? candleData.hex : undefined }}>
               <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '8px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="candle" size={20} /> Магия Свечей и Ароматов</span></strong>
-              <select value={candleKey} onChange={(e) => { setCandleKey(e.target.value); setCandleSec(0); }} style={{ ...field, marginBottom: '10px' }}>
-                <option value="money">💰 Привлечение достатка и успеха</option>
-                <option value="love">💞 Любовь, нежность и гармония</option>
-                <option value="protect">🛡️ Очищение дома и защита</option>
-                <option value="calm">🌙 Спокойствие и крепкий сон</option>
-                <option value="energy">🔥 Прилив сил и смелость</option>
-                <option value="study">🧠 Ясность ума и переговоры</option>
-                <option value="intuition">🔮 Интуиция и вещие сны</option>
-                <option value="health">🌿 Восстановление и обновление</option>
-                <option value="career">⚖️ Карьера и статус</option>
-              </select>
+              <div style={{ marginBottom: '10px' }}>
+                <MagicSelect
+                  value={candleKey}
+                  onChange={(val) => { setCandleKey(val); setCandleSec(0); }}
+                  options={[
+                    { value: 'money', label: 'Привлечение достатка и успеха', icon: 'money_bag' },
+                    { value: 'love', label: 'Любовь, нежность и гармония', icon: 'swan' },
+                    { value: 'protect', label: 'Очищение дома и защита', icon: 'shield' },
+                    { value: 'calm', label: 'Спокойствие и крепкий сон', icon: 'moon' },
+                    { value: 'energy', label: 'Прилив сил и смелость', icon: 'fire' },
+                    { value: 'study', label: 'Ясность ума и переговоры', icon: 'star' },
+                    { value: 'intuition', label: 'Интуиция и вещие сны', icon: 'ball' },
+                    { value: 'health', label: 'Восстановление и обновление', icon: 'lotus' },
+                    { value: 'career', label: 'Карьера и статус', icon: 'crown' },
+                  ]}
+                />
+              </div>
               <OracleVisual type="candle" active={candleSec > 0} color={candleData.hex} />
               <p style={{ color: candleData.hex, fontWeight: 700, margin: '0 0 6px', fontSize: '14px' }}>🕯️ {candleData.color}</p>
               <p style={{ margin: '0 0 5px', fontSize: '12.5px' }}>💧 <strong>Масла:</strong> {candleData.aroma}</p>
@@ -737,9 +781,27 @@ const modePill = (isActive) => ({
           {activeTab === 'tea' && (
             <section style={crystalGlass}>
               <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '8px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="tea" size={20} /> Чайный Алхимик</span></strong>
-              <select value={teaMood} onChange={(e) => { setTeaMood(e.target.value); loadTeaRecipe(e.target.value, false); }} style={{ ...field, marginBottom: '10px' }}>
-                {TEA_MOODS.map(([v, lbl]) => <option key={v} value={v}>{lbl}</option>)}
-              </select>
+              <div style={{ marginBottom: '10px' }}>
+                <MagicSelect
+                  value={teaMood}
+                  onChange={(val) => { setTeaMood(val); loadTeaRecipe(val, false); }}
+                  options={[
+                    { value: 'luck', label: 'Удача, достаток и успех в делах', icon: 'sun' },
+                    { value: 'focus', label: 'Ясность ума, фокус и концентрация', icon: 'star' },
+                    { value: 'calm', label: 'Спокойствие, антистресс и уют', icon: 'moon' },
+                    { value: 'love', label: 'Нежность, романтика и гармония', icon: 'swan' },
+                    { value: 'intuition', label: 'Глубокая интуиция и вещие сны', icon: 'ball' },
+                    { value: 'vitality', label: 'Тонус, драйв и прилив сил', icon: 'fire' },
+                    { value: 'shield', label: 'Защита границ и очищение', icon: 'shield' },
+                    { value: 'inspire', label: 'Творческое вдохновение и радость', icon: 'sun' },
+                    { value: 'insight', label: 'Свежая идея и выход из тупика', icon: 'crystal' },
+                    { value: 'ground', label: 'Заземление, опора и уверенность', icon: 'tree' },
+                    { value: 'magnet', label: 'Личный магнетизм и харизма', icon: 'crown' },
+                    { value: 'detox', label: 'Утреннее обновление и лёгкость', icon: 'tea' },
+                  ]}
+                />
+              </div>
+
               <OracleVisual type="tea" active={teaSec > 0} />
               {teaRecipe && (
                 <section>

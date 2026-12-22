@@ -12,6 +12,8 @@ import BaziPillarsCard from '../components/BaziPillarsCard';
 import ThemeIcon from '../components/ThemeIcon';
 import { FinanceSealSvg, KarmaAxisSvg } from '../components/SacredSealsSvg';
 import { getAppTheme } from '../utils/theme';
+import MagicSelect from '../components/MagicSelect';
+
 
 
 
@@ -415,10 +417,15 @@ export default function DestinyScreen({ isClassic = false }) {
               <section style={{ display: 'grid', gridTemplateColumns: needsTime ? '1fr 1fr 1fr' : '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                 <input type="date" value={formData.date} onChange={(e) => setFormData({ ...formData, date: e.target.value })} style={inputStyle} />
                 {needsTime && <input type="time" value={formData.time} onChange={(e) => setFormData({ ...formData, time: e.target.value })} style={inputStyle} />}
-                <select value={formData.gender} onChange={(e) => setFormData({ ...formData, gender: e.target.value })} style={inputStyle}>
-                  <option value="woman" style={{ background: '#120d1d' }}>Женщина ♀️</option>
-                  <option value="man" style={{ background: '#120d1d' }}>Мужчина ♂️</option>
-                </select>
+                <MagicSelect
+                  value={formData.gender}
+                  onChange={(val) => setFormData({ ...formData, gender: val })}
+                  options={[
+                    { value: 'woman', label: 'Женщина', icon: 'venus' },
+                    { value: 'man', label: 'Мужчина', icon: 'mars' },
+                  ]}
+                />
+
               </section>
               {needsCity && (
                 <>
@@ -645,18 +652,17 @@ export default function DestinyScreen({ isClassic = false }) {
 
                       <section style={{ ...glassCard, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 12px', marginTop: '4px', marginBottom: '10px' }}>
                         <span style={{ fontSize: '12.5px', color: '#cbd5e1' }}>📅 Год для PDF-Планера:</span>
-                        <select
-                          value={transitPdfYear}
-                          onChange={(e) => setTransitPdfYear(Number(e.target.value))}
-                          style={{ ...inputStyle, width: 'auto', minWidth: '140px' }}
-                        >
-                          <option value={new Date().getFullYear()} style={{ background: '#120d1d' }}>
-                            {new Date().getFullYear()} год (текущий)
-                          </option>
-                          <option value={new Date().getFullYear() + 1} style={{ background: '#120d1d' }}>
-                            {new Date().getFullYear() + 1} год (следующий)
-                          </option>
-                        </select>
+                        <div style={{ minWidth: '175px' }}>
+                          <MagicSelect
+                            value={transitPdfYear}
+                            onChange={(val) => setTransitPdfYear(Number(val))}
+                            options={[
+                              { value: new Date().getFullYear(), label: `${new Date().getFullYear()} год (текущий)`, icon: 'calendar' },
+                              { value: new Date().getFullYear() + 1, label: `${new Date().getFullYear() + 1} год (следующий)`, icon: 'star' },
+                            ]}
+                          />
+                        </div>
+
                       </section>
 
                       <button
