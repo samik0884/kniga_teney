@@ -122,6 +122,7 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
       };
 
   return (
+    <div className="help-keeper-container">
       <div className="help-keeper-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <h1 className="help-keeper-title">Помощь Хранителя Книги Теней</h1>
 
