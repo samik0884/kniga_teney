@@ -290,7 +290,7 @@ export default function MyDayScreen({ isClassic = false }) {
       } else {
         const res = await fetch(`${API_BASE}/api/v1/horoscope/eastern_daily`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ user_birth_year: Number(birthYear), gender: person.gender, target_date: targetDate }),
+          body: JSON.stringify({ user_birth_year: Number(birthYear), gender: person.gender, target_date: targetDate, style: localStorage.getItem('oracle_style') || 'practical' }),
         }).then((r) => r.json());
         const tObj = TOTEMS.find((t) => t[0] === totem);
         setSetupModal(null);
@@ -316,14 +316,14 @@ export default function MyDayScreen({ isClassic = false }) {
         setModalScroll(buildLunarModalPayload(targetDate, moon, mHtml));
       }
  else if (tabId === 'bio') {
-        const res = await fetch(`${API_BASE}/api/v1/astrology/biorhythms`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ birthdate: person.date, gender: person.gender, target_date: targetDate, tz_offset: tzOffset }) }).then((r) => r.json());
+        const res = await fetch(`${API_BASE}/api/v1/astrology/biorhythms`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ birthdate: person.date, gender: person.gender, target_date: targetDate, tz_offset: tzOffset, style: localStorage.getItem('oracle_style') || 'practical' }) }).then((r) => r.json());
         setBioData(res);
       } else if (tabId === 'hours') {
         const res = await fetch(`${API_BASE}/api/v1/astrology/hours`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: targetDate, time: targetTime, lat, lon }) }).then((r) => r.json());
         setHoursData(res);
         if (res?.current_hour_planet) setModalScroll({ title: `${res.planet_symbol || '⏳'} Планетарный час: ${res.current_hour_planet}`, html: `<p>${res.influence || ''}</p><p><strong>Следующий час:</strong> ${res.next_planet_symbol || ''} ${res.next_hour || ''}</p>` });
       } else if (tabId === 'advice') {
-        const res = await fetch(`${API_BASE}/api/v1/astrology/daily-advice`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: adviceMode, gender: person.gender, zodiac: sign, birthdate: person.date, birthtime: person.time, lat, lon }) }).then((r) => r.json());
+        const res = await fetch(`${API_BASE}/api/v1/astrology/daily-advice`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: adviceMode, gender: person.gender, zodiac: sign, birthdate: person.date, birthtime: person.time, lat, lon, style: localStorage.getItem('oracle_style') || 'practical' }) }).then((r) => r.json());
         setAdviceData(res);
         setModalScroll({ title: `✨ ${res?.title_addon || 'Совет Дня'}`, html: res?.data || 'Послание оракула формируется...' });
       } else if (tabId === 'numerology') {
