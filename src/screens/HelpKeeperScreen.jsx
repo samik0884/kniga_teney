@@ -122,143 +122,145 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
       };
 
   return (
-    <div className="help-keeper-container">
       <div className="help-keeper-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <h1 className="help-keeper-title">Помощь Хранителя Книги Теней</h1>
 
-        <div
-          style={{
-            display: 'inline-flex',
-            gap: '4px',
-            padding: '4px',
-            borderRadius: '999px',
-            background: isLight ? 'rgba(255, 255, 255, 0.88)' : 'rgba(15, 11, 28, 0.78)',
-            border: isLight ? '1px solid rgba(180, 125, 20, 0.32)' : '1px solid rgba(255, 255, 255, 0.16)',
-            boxShadow: isLight ? '0 4px 12px rgba(88, 60, 125, 0.08)' : 'none',
-            marginTop: '8px',
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => toggleTheme('neon')}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', marginTop: '8px', width: '100%' }}>
+          <div
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              padding: '5px 10px',
+              display: 'inline-flex',
+              gap: '4px',
+              padding: '4px',
               borderRadius: '999px',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: 600,
-              background: appTheme === 'neon' ? 'rgba(56, 189, 248, 0.26)' : 'transparent',
-              color: appTheme === 'neon' ? '#e0f2fe' : isLight ? '#6e5b85' : '#94a3b8',
+              background: isLight ? 'rgba(255, 255, 255, 0.88)' : 'rgba(15, 11, 28, 0.78)',
+              border: isLight ? '1px solid rgba(180, 125, 20, 0.32)' : '1px solid rgba(255, 255, 255, 0.16)',
+              boxShadow: isLight ? '0 4px 12px rgba(88, 60, 125, 0.08)' : 'none',
             }}
           >
-            <img src="/icons/neon/crystal.png" alt="" style={{ width: 15, height: 15 }} />
-            Неон
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleTheme('dark-gold')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              padding: '5px 10px',
-              borderRadius: '999px',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: 600,
-              background: isDarkGold ? 'rgba(251, 191, 36, 0.28)' : 'transparent',
-              color: isDarkGold ? '#fef08a' : isLight ? '#6e5b85' : '#94a3b8',
-            }}
-          >
-            <img src="/icons/pure-gold/crown.png" alt="" style={{ width: 15, height: 15 }} />
-            Золото
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleTheme('gold')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              padding: '5px 10px',
-              borderRadius: '999px',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: 600,
-              background: isLight ? 'rgba(245, 196, 81, 0.35)' : 'transparent',
-              color: isLight ? '#784f08' : '#94a3b8',
-            }}
-          >
-            <img src="/icons/gold/sun.png" alt="" style={{ width: 15, height: 15 }} />
-            Светлая
-          </button>
-         
-        <div
-          style={{
-            display: 'inline-flex',
-            gap: '4px',
-            padding: '4px',
-            borderRadius: '999px',
-            background: isLight ? 'rgba(255, 255, 255, 0.88)' : 'rgba(15, 11, 28, 0.78)',
-            border: isLight ? '1px solid rgba(180, 125, 20, 0.32)' : '1px solid rgba(255, 255, 255, 0.16)',
-            boxShadow: isLight ? '0 4px 12px rgba(88, 60, 125, 0.08)' : 'none',
-            marginTop: '6px',
-          }}
-        >
-          {[
-            ['practical', 'compass', 'По делу'],
-            ['poetic', 'ball', 'Мистический'],
-          ].map(([val, ic, lbl]) => {
-            const active = oracleStyle === val;
-            return (
-              <button
-                key={val}
-                type="button"
-                onClick={() => {
-                  setOracleStyle(val);
-                  localStorage.setItem('oracle_style', val);
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '5px 11px',
-                  borderRadius: '999px',
-                  border: 'none',
-                  cursor: 'pointer',
-                  fontSize: '11.5px',
-                  fontWeight: 600,
-                  background: active
-                    ? isLight
-                      ? 'rgba(245, 196, 81, 0.35)'
-                      : isDarkGold
-                      ? 'rgba(251, 191, 36, 0.28)'
-                      : 'rgba(56, 189, 248, 0.26)'
-                    : 'transparent',
-                  color: active
-                    ? isLight
-                      ? '#784f08'
-                      : isDarkGold
-                      ? '#fef08a'
-                      : '#e0f2fe'
-                    : isLight
-                    ? '#6e5b85'
-                    : '#94a3b8',
-                }}
-              >
-                <ThemeIcon name={ic} size={14} />
-                {lbl}
-              </button>
-            );
-          })}
-        </div>
+            <button
+              type="button"
+              onClick={() => toggleTheme('neon')}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 10px',
+                borderRadius: '999px',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '12px',
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                background: appTheme === 'neon' ? 'rgba(56, 189, 248, 0.26)' : 'transparent',
+                color: appTheme === 'neon' ? '#e0f2fe' : isLight ? '#6e5b85' : '#94a3b8',
+              }}
+            >
+              <img src="/icons/neon/crystal.png" alt="" style={{ width: 15, height: 15 }} />
+              Неон
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleTheme('dark-gold')}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 10px',
+                borderRadius: '999px',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '12px',
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                background: isDarkGold ? 'rgba(251, 191, 36, 0.28)' : 'transparent',
+                color: isDarkGold ? '#fef08a' : isLight ? '#6e5b85' : '#94a3b8',
+              }}
+            >
+              <img src="/icons/pure-gold/crown.png" alt="" style={{ width: 15, height: 15 }} />
+              Золото
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleTheme('gold')}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 10px',
+                borderRadius: '999px',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '12px',
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                background: isLight ? 'rgba(245, 196, 81, 0.35)' : 'transparent',
+                color: isLight ? '#784f08' : '#94a3b8',
+              }}
+            >
+              <img src="/icons/gold/sun.png" alt="" style={{ width: 15, height: 15 }} />
+              Светлая
+            </button>
+          </div>
 
+          <div
+            style={{
+              display: 'inline-flex',
+              gap: '4px',
+              padding: '4px',
+              borderRadius: '999px',
+              background: isLight ? 'rgba(255, 255, 255, 0.88)' : 'rgba(15, 11, 28, 0.78)',
+              border: isLight ? '1px solid rgba(180, 125, 20, 0.32)' : '1px solid rgba(255, 255, 255, 0.16)',
+              boxShadow: isLight ? '0 4px 12px rgba(88, 60, 125, 0.08)' : 'none',
+            }}
+          >
+            {[
+              ['practical', 'compass', 'По делу'],
+              ['poetic', 'ball', 'Мистический'],
+            ].map(([val, ic, lbl]) => {
+              const active = oracleStyle === val;
+              return (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => {
+                    setOracleStyle(val);
+                    localStorage.setItem('oracle_style', val);
+                  }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    padding: '5px 12px',
+                    borderRadius: '999px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    whiteSpace: 'nowrap',
+                    background: active
+                      ? isLight
+                        ? 'rgba(245, 196, 81, 0.35)'
+                        : isDarkGold
+                        ? 'rgba(251, 191, 36, 0.28)'
+                        : 'rgba(56, 189, 248, 0.26)'
+                      : 'transparent',
+                    color: active
+                      ? isLight
+                        ? '#784f08'
+                        : isDarkGold
+                        ? '#fef08a'
+                      : '#e0f2fe'
+                      : isLight
+                      ? '#6e5b85'
+                      : '#94a3b8',
+                  }}
+                >
+                  <ThemeIcon name={ic} size={14} />
+                  {lbl}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
