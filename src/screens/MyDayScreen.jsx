@@ -319,7 +319,8 @@ export default function MyDayScreen({ isClassic = false }) {
         const res = await fetch(`${API_BASE}/api/v1/astrology/biorhythms`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ birthdate: person.date, gender: person.gender, target_date: targetDate, tz_offset: tzOffset, style: localStorage.getItem('oracle_style') || 'practical' }) }).then((r) => r.json());
         setBioData(res);
       } else if (tabId === 'hours') {
-        const res = await fetch(`${API_BASE}/api/v1/astrology/hours`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: targetDate, time: targetTime, lat, lon }) }).then((r) => r.json());
+        const res = await fetch(`${API_BASE}/api/v1/astrology/hours`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: targetDate, time: targetTime, lat, lon, style: localStorage.getItem('oracle_style') || 'practical' }) }).then((r) => r.json());
+
         setHoursData(res);
         if (res?.current_hour_planet) setModalScroll({ title: `${res.planet_symbol || '⏳'} Планетарный час: ${res.current_hour_planet}`, html: `<p>${res.influence || ''}</p><p><strong>Следующий час:</strong> ${res.next_planet_symbol || ''} ${res.next_hour || ''}</p>` });
       } else if (tabId === 'advice') {
@@ -354,7 +355,7 @@ export default function MyDayScreen({ isClassic = false }) {
           target_date: dateOverride,
           lat: Number(person.lat) || 55.7558,
           lon: Number(person.lon) || 37.6173,
-        }),
+          style: localStorage.getItem('oracle_style') || 'practical',        }),
       }).then((r) => r.json());
       if (res?.status === 'ok') setLoveData(res);
     } catch (e) {
