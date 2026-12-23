@@ -208,16 +208,16 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
               display: 'inline-flex',
               gap: '4px',
               padding: '4px',
-              borderRadius: '999px',
+              borderRadius: '20px',
               background: isLight ? 'rgba(255, 255, 255, 0.88)' : 'rgba(15, 11, 28, 0.78)',
               border: isLight ? '1px solid rgba(180, 125, 20, 0.32)' : '1px solid rgba(255, 255, 255, 0.16)',
               boxShadow: isLight ? '0 4px 12px rgba(88, 60, 125, 0.08)' : 'none',
             }}
           >
             {[
-              ['practical', 'compass', 'По делу'],
-              ['poetic', 'ball', 'Мистический'],
-            ].map(([val, ic, lbl]) => {
+              ['practical', 'compass', 'По делу', 'Ясный и практичный'],
+              ['poetic', 'ball', 'Мистический', 'Художественный гримуар'],
+            ].map(([val, ic, lbl, sub]) => {
               const active = oracleStyle === val;
               return (
                 <button
@@ -229,14 +229,13 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
                   }}
                   style={{
                     display: 'flex',
+                    flexDirection: 'column',
                     alignItems: 'center',
-                    gap: '5px',
+                    gap: '1px',
                     padding: '5px 12px',
-                    borderRadius: '999px',
+                    borderRadius: '16px',
                     border: 'none',
                     cursor: 'pointer',
-                    fontSize: '11.5px',
-                    fontWeight: 600,
                     whiteSpace: 'nowrap',
                     background: active
                       ? isLight
@@ -250,14 +249,19 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
                         ? '#784f08'
                         : isDarkGold
                         ? '#fef08a'
-                      : '#e0f2fe'
+                        : '#e0f2fe'
                       : isLight
                       ? '#6e5b85'
                       : '#94a3b8',
                   }}
                 >
-                  <ThemeIcon name={ic} size={14} />
-                  {lbl}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', fontWeight: 700 }}>
+                    <ThemeIcon name={ic} size={13} />
+                    {lbl}
+                  </span>
+                  <span style={{ fontSize: '9.5px', fontWeight: 500, opacity: active ? 0.9 : 0.72 }}>
+                    {sub}
+                  </span>
                 </button>
               );
             })}
