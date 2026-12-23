@@ -851,10 +851,17 @@ const modePill = (isActive) => ({
                           <img
                             src={frontSrc}
                             alt={c.name}
-                              onError={(e) => {
-                                e.currentTarget.onerror = null;
-                                e.currentTarget.src = `${API_BASE}/static/images/default_card.webp`;
-                              }}
+                            onError={(e) => {
+                              const cur = e.currentTarget.src || '';
+                              if (activeTab === 'runes' && !e.currentTarget.dataset.retried) {
+                                e.currentTarget.dataset.retried = '1';
+                                const clean = cur.replace(/(_rev|_reversed|-rev|-reversed)(?=\.\w+$)/i, '');
+                                e.currentTarget.src = clean !== cur ? clean : '/руны/kano.webp';
+                                return;
+                              }
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = `${API_BASE}/static/images/default_card.webp`;
+                            }}
                             style={{ width: '100%', height: '100%', objectFit: 'cover', transform: c.is_reversed ? 'rotate(180deg)' : 'none' }}
                           />
 
