@@ -855,9 +855,15 @@ const modePill = (isActive) => ({
                               const cur = e.currentTarget.src || '';
                               if (activeTab === 'runes' && !e.currentTarget.dataset.retried) {
                                 e.currentTarget.dataset.retried = '1';
-                                const clean = cur.replace(/(_rev|_reversed|-rev|-reversed)(?=\.\w+$)/i, '');
-                                e.currentTarget.src = clean !== cur ? clean : '/руны/kano.webp';
-                                return;
+                                const fixed = cur
+                                  .replace(/(_rev|_reversed|-rev|-reversed)(?=\.\w+$)/i, '')
+                                  .replace(/\/(kano|kaunan)\.webp/i, '/kenaz.webp')
+                                  .replace(/\/(teiwaz|tyr)\.webp/i, '/tiwaz.webp')
+                                  .replace(/\/perth\.webp/i, '/perthro.webp');
+                                if (fixed !== cur) {
+                                  e.currentTarget.src = fixed;
+                                  return;
+                                }
                               }
                               e.currentTarget.onerror = null;
                               e.currentTarget.src = `${API_BASE}/static/images/default_card.webp`;
