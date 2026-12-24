@@ -669,6 +669,14 @@ export default function MyDayScreen({ isClassic = false }) {
                 </section>
               </section>
 
+              <section style={{ marginBottom: '8px' }}>
+                <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Выбери целевую дату:</span>
+                <section style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '8px' }}>
+                  <input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} style={field} />
+                  <button type="button" onClick={() => setTargetDate(todayIso)} style={{ ...field, width: 'auto', padding: '0 14px', borderColor: '#ffe066', color: '#ffe066', fontWeight: 600, cursor: 'pointer' }}>Сегодня</button>
+                </section>
+              </section>
+
               {activeTab === 'hours' && (
                 <section style={{ marginBottom: '8px' }}>
                   <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Время расчёта:</span>
@@ -678,7 +686,7 @@ export default function MyDayScreen({ isClassic = false }) {
 
               {['bio', 'advice'].includes(activeTab) && (
                 <section style={{ marginBottom: '8px' }}>
-                  <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Укажите ваш пол:</span>
+                  <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Укажи свой пол:</span>
                   <MagicSelect
                     value={person.gender}
                     onChange={(val) => setPerson({ ...person, gender: val })}
@@ -693,12 +701,12 @@ export default function MyDayScreen({ isClassic = false }) {
               {['hours', 'advice'].includes(activeTab) && (
                 <section style={{ marginBottom: '12px' }}>
                   <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Город (необязательно):</span>
-                  <CityAutocompleteInput value={person.city} placeholder="Начните вводить город..." onChange={(val) => setPerson({ ...person, city: val })} onSelectCity={({ city, lat, lon }) => setPerson({ ...person, city, lat, lon })} />
+                  <CityAutocompleteInput value={person.city} placeholder="Начни вводить город..." onChange={(val) => setPerson({ ...person, city: val })} onSelectCity={({ city, lat, lon }) => setPerson({ ...person, city, lat, lon })} />
                 </section>
               )}
 
-              <button onClick={() => runToolCalculation(activeTab)} disabled={loading} style={goldBtn}>
-                {loading ? '✨ Считываю звёздные потоки...' : '🔮 Активировать Расчет'}
+              <button onClick={() => runToolCalculation(activeTab)} disabled={loading} style={{ ...goldBtn, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                {loading ? '✨ Считываю звёздные потоки...' : <><ThemeIcon name="ball" size={17} /> Активировать Расчёт</>}
               </button>
             </section>
           )) : (
@@ -975,7 +983,7 @@ export default function MyDayScreen({ isClassic = false }) {
 
             {setupModal === 'west' && (
               <section style={{ marginBottom: '12px' }}>
-                <span style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Выберите целевую дату:</span>
+                <span style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Выбери целевую дату:</span>
                 <section style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '8px' }}>
                   <input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} style={field} />
                   <button type="button" onClick={() => setTargetDate(todayIso)} style={{ ...field, width: 'auto', padding: '0 12px', borderColor: 'rgba(167,139,250,0.35)', color: '#cbd5e1', cursor: 'pointer' }}>На сегодня</button>
@@ -984,7 +992,7 @@ export default function MyDayScreen({ isClassic = false }) {
             )}
 
             <section style={{ marginBottom: '12px' }}>
-              <span style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Укажите ваш пол:</span>
+              <span style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Укажи свой пол:</span>
               <MagicSelect
                 value={person.gender}
                 onChange={(val) => setPerson({ ...person, gender: val })}
@@ -1004,12 +1012,12 @@ export default function MyDayScreen({ isClassic = false }) {
             ) : (
               <section style={{ marginBottom: '16px' }}>
                 <span style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Город (необязательно):</span>
-                <CityAutocompleteInput value={person.city} placeholder="Начните вводить город..." onChange={(val) => setPerson({ ...person, city: val })} onSelectCity={({ city, lat, lon }) => setPerson({ ...person, city, lat, lon })} />
+                <CityAutocompleteInput value={person.city} placeholder="Начни вводить город..." onChange={(val) => setPerson({ ...person, city: val })} onSelectCity={({ city, lat, lon }) => setPerson({ ...person, city, lat, lon })} />
               </section>
             )}
 
-            <button type="button" disabled={loading} onClick={() => runHoroscopeModal(setupModal)} style={goldBtn}>
-              {loading ? '✨ Считываю звёздные потоки...' : setupModal === 'west' ? '🔮 Активировать Расчет' : '✦ Активировать Восточный Оракул ✦'}
+            <button type="button" disabled={loading} onClick={() => runHoroscopeModal(setupModal)} style={{ ...goldBtn, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+              {loading ? '✨ Считываю звёздные потоки...' : setupModal === 'west' ? <><ThemeIcon name="ball" size={17} /> Активировать Расчёт</> : <><ThemeIcon name="dragon" size={17} /> Активировать Восточный Оракул</>}
             </button>
           </section>
         </section>
