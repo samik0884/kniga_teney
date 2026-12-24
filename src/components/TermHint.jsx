@@ -1,13 +1,52 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import ManuscriptModal from './ManuscriptModal';
 import ThemeIcon from './ThemeIcon';
 import { getAppTheme } from '../utils/theme';
+
+const TOOL_ROUTES = {
+  natal: '/destiny',
+  matrix: '/destiny',
+  solyar: '/destiny',
+  transit: '/destiny',
+  bazi: '/destiny',
+  finance_code: '/destiny',
+  karma: '/destiny',
+  synastry: '/relationships',
+  lunar_beauty: '/my-day?tab=lunar',
+  biorhythms: '/my-day?tab=bio',
+  astrohours: '/my-day?tab=hours',
+  daily_advice: '/my-day?tab=advice',
+  retro: '/my-day?tab=retro',
+  love_daily: '/my-day?tab=love',
+  numerology: '/my-day?tab=numerology',
+  tarot: '/sign',
+  runes: '/sign',
+  iching: '/sign',
+  ramli: '/sign',
+  jung: '/sign',
+  mantra: '/sign',
+  magic_ball: '/sign',
+  sigil_workshop: '/workshop',
+  alchemy_craft: '/sign',
+  asc_mc_houses: '/destiny',
+  saros: '/profile',
+  astral_compass: '/profile',
+  shadow_mirror: '/profile',
+  fortuna_window: '/profile',
+  shadow_twin: '/profile',
+  power_window: '/profile',
+  star_of_magi: '/profile',
+  eclipse_gates: '/profile',
+  astro_archetype: '/profile',
+};
 
 export const GLOSSARY = {
   natal: {
     cat: 'astro',
     icon: 'star',
     title: 'Натальная карта (Радикс)',
+
     short: 'Личный звёздный паспорт: снимок неба в минуту и в месте твоего рождения.',
     details: [
       'Показывает расположение Солнца (твоё эго и ядро личности), Луны (эмоции и внутренний комфорт), Асцендента (как тебя видят люди) и остальных планет в домах гороскопа.',
@@ -171,14 +210,53 @@ export const GLOSSARY = {
       'Руны работают как прямой советчик в делах, защите и выборе пути. Поддерживают расклад одной руны, рунический крест и расклад на отношения.',
     ],
   },
-  iching_ramli: {
+  iching: {
     cat: 'oracle',
     icon: 'yinyang',
-    title: 'Ицзин и Песочная Книга (Рамли)',
-    short: 'Два классических оракула перемен: китайская Книга Перемен (64 гексаграммы) и арабская геомантия точек.',
+    title: 'Ицзин (Книга Перемен)',
+    short: 'Древнекитайский оракул из 64 гексаграмм, раскрывающий скрытую динамику изменений в твоей ситуации.',
     details: [
-      'Ицзин через бросок монет строит гексаграмму из линий Ян и Инь, описывая динамику изменений в твоём вопросе.',
-      'Рамли формирует 16 сакральных фигур из ритма прикосновений к песку, давая точный структурный ответ на практический запрос.',
+      'Шесть бросков трёх монет формируют снизу вверх гексаграмму из сплошных (Ян — действие) и прерывистых (Инь — принятие) черт.',
+      'Ицзин не даёт фатального приговора, а показывает, в какой фазе находится процесс сейчас и как действовать мудро, чтобы повернуть поток в свою пользу.',
+    ],
+  },
+  ramli: {
+    cat: 'oracle',
+    icon: 'hourglass',
+    title: 'Песочная Книга (Рамли / Геомантия)',
+    short: 'Арабский и средневековый оракул 16 сакральных фигур, рождающихся из ритма прикосновений к песку.',
+    details: [
+      'Четыре серии прикосновений считывают твой бессознательный импульс и складываются в одну из 16 геомантических фигур (Путь, Фортуна, Союз, Радость и др.).',
+      'Рамли славится чёткостью и практичностью: он отлично отвечает на конкретные земные вопросы про дела, дорогу, выбор и результат.',
+    ],
+  },
+  mantra: {
+    cat: 'oracle',
+    icon: 'lotus',
+    title: 'Мантра и Дыхание (ритм 4-4-4-4)',
+    short: 'Практика квадратного дыхания и звуковой вибрации для быстрого снятия тревоги и фокусировки.',
+    details: [
+      'Ритм «4 секунды вдох — 4 задержка — 4 выдох — 4 пауза» выравнивает сердечный ритм и переключает нервную систему из стресса в спокойную ясность.',
+      'Звуковая мантра помогает остановить внутренний диалог перед важным решением или медитацией.',
+    ],
+  },
+  magic_ball: {
+    cat: 'oracle',
+    icon: 'ball',
+    title: 'Магический Шар Судьбы',
+    short: 'Интуитивный оракул быстрого отклика для моментов, когда нужен лаконичный знак «да / нет / выжди».',
+    details: [
+      'Работает по принципу синхронистичности Юнга: сформулируй чёткий закрытый вопрос про себя и коснись сферы, чтобы поймать подсказку момента.',
+    ],
+  },
+  asc_mc_houses: {
+    cat: 'astro',
+    icon: 'compass',
+    title: 'Асцендент (Asc), MC и 12 Домов',
+    short: 'Сетка твоей натальной карты: точка восхода (маска и стиль), зенит (карьера) и 12 сфер жизни.',
+    details: [
+      'Асцендент (Asc) — знак, восходивший на востоке в минуту твоего рождения: он определяет твоё первое впечатление, внешнюю подачу и то, как ты начинаешь новые дела.',
+      'Середина Неба (MC) — высшая точка карты: твоё призвание, статус и главные вершины. Остальные 12 домов делят жизнь на сферы (1 — личность, 2 — деньги, 4 — семья, 7 — партнёрство, 10 — карьера и т.д.).',
     ],
   },
   jung: {
@@ -209,13 +287,86 @@ export const GLOSSARY = {
       'Камни-талисманы подбираются с учётом знаков твоей карты, свечная магия помогает сфокусировать намерение, а Чайный алхимик составляет рецепт напитка под настроение и стихию.',
     ],
   },
-  sanctum: {
+  saros: {
     cat: 'craft',
-    icon: 'ball',
-    title: 'Святилище: Сарос и Парс Фортуны',
-    short: 'Тайная комната с редкими астрологическими техниками: циклом затмений Сароса и точкой везения.',
+    icon: 'north_node_v2',
+    title: 'Колесо Сароса (цикл 18.6 лет)',
+    short: 'Кармическая спираль возвращения и противофазы Лунных Узлов каждые 9 и 18.6 лет.',
     details: [
-      'Колесо Сароса отслеживает 18.6-летние циклы затмений и поворотные точки судьбы, а Парс Фортуны показывает градус и дом гороскопа, где тебе легче всего сопутствует удача.',
+      'В возрасте ~18.6, ~37.2 и ~55.8 лет Лунные Узлы возвращаются в твоё натальное положение — это годы главных судьбоносных поворотов и проверки вектора жизни.',
+      'В промежуточные точки (~9.3, ~27.9, ~46.5 лет) происходит противофаза Узлов, когда жизнь мягко корректирует курс и просит отпустить устаревшие привычки.',
+    ],
+  },
+  astral_compass: {
+    cat: 'craft',
+    icon: 'compass',
+    title: 'Астральный Компас Суток',
+    short: 'Персональный расчёт удачных и напряжённых часов дня по прохождению Луны и Солнца через твои дома.',
+    details: [
+      'Помогает выбирать лучшее окно внутри дня для переговоров, запуска задач или спокойного отдыха, опираясь на твою личную сетку домов.',
+    ],
+  },
+  shadow_mirror: {
+    cat: 'craft',
+    icon: 'mirror',
+    title: 'Зеркало Тени на Сегодня',
+    short: 'Радар скрытых уязвимостей суток по напряжённым аспектам Лилит, Хирона и Сатурна.',
+    details: [
+      'Подсвечивает, где сегодня возможны эмоциональные триггеры, самокритика или иллюзии, чтобы ты мог вовремя заметить ловушку и не слить энергию в конфликт.',
+    ],
+  },
+  fortuna_window: {
+    cat: 'craft',
+    icon: 'clover',
+    title: 'Золотое Окно Фортуны',
+    short: 'Расчёт точного 2-часового портала везения в месяце по градусу твоего натального Парса Фортуны.',
+    details: [
+      'Парс Фортуны (Колесо Счастья) — арабская точка в карте, соединяющая Солнце, Луну и Асцендент. Когда транзитные светила активируют её градус, открывается короткое окно максимальной удачи и синхронистичности.',
+    ],
+  },
+  shadow_twin: {
+    cat: 'craft',
+    icon: 'moon',
+    title: 'Теневой Двойник (Лилит и Плутон)',
+    short: 'Глубинный юнгианский психоанализ твоей Тени, скрытой силы Плутона и сценариев Чёрной Луны.',
+    details: [
+      'Помогает увидеть подавленные желания, страхи и тайный ресурс, который просыпается в кризисные моменты и превращает уязвимость в личную мощь.',
+    ],
+  },
+  power_window: {
+    cat: 'craft',
+    icon: 'calendar',
+    title: 'Окно Силы на 30 дней',
+    short: 'Персональный сканер лучших и напряжённых дат ближайшего месяца по транзитам к твоей карте.',
+    details: [
+      'Выделяет дни максимального резонанса для важных шагов, а также даты, когда лучше сбавить обороты и заняться рутиной.',
+    ],
+  },
+  star_of_magi: {
+    cat: 'craft',
+    icon: 'star',
+    title: 'Звезда Магов (Неподвижные звёзды)',
+    short: 'Проверка соединений твоих натальных планет с великими звёздами неба: Сириусом, Регулом, Спикой и Антаресом.',
+    details: [
+      'В отличие от планет, неподвижные звёзды дают редкие, яркие дары масштаба, славы, таланта или защиты, если стоят в точном соединении с твоим Солнцем, Луной или Асцендентом.',
+    ],
+  },
+  eclipse_gates: {
+    cat: 'craft',
+    icon: 'fire',
+    title: 'Врата Затмений и Порталов',
+    short: 'Определение точного дома твоей натальной карты, в котором разворачивается текущий коридор затмений.',
+    details: [
+      'Показывает, в какой именно сфере жизни (отношения, карьера, финансы, переезд или внутренний мир) затмение закрывает старую главу и открывает новую на ближайшие полгода.',
+    ],
+  },
+  astro_archetype: {
+    cat: 'craft',
+    icon: 'temple',
+    title: 'Астро-Архетип: Древний Бог',
+    short: 'Определение твоего мифологического покровителя (Аполлон, Афина, Гермес, Афродита, Арес, Кронос и др.) по силе планет.',
+    details: [
+      'Вычисляет самую сильную планету в твоей натальной карте и раскрывает её античный архетип: твой стиль побед, природную харизму и главный жизненный миф.',
     ],
   },
 };
@@ -228,6 +379,7 @@ const CATEGORIES = [
 ];
 
 export function KeeperGlossaryButton({ style }) {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [cat, setCat] = useState('all');
@@ -237,11 +389,13 @@ export function KeeperGlossaryButton({ style }) {
   const entries = Object.entries(GLOSSARY).filter(([, item]) => {
     const matchCat = cat === 'all' || item.cat === cat;
     const q = query.trim().toLowerCase();
-    const matchQ = !q || item.title.toLowerCase().includes(q) || item.short.toLowerCase().includes(q);
+    const fullText = `${item.title} ${item.short} ${(item.details || []).join(' ')}`.toLowerCase();
+    const matchQ = !q || fullText.includes(q);
     return matchCat && matchQ;
   });
 
   const activeItem = selectedKey ? GLOSSARY[selectedKey] : null;
+  const activeRoute = selectedKey ? TOOL_ROUTES[selectedKey] : null;
 
   const modalContent = (
     <section style={{ marginTop: '-6px' }}>
@@ -287,31 +441,83 @@ export function KeeperGlossaryButton({ style }) {
             {activeItem.short}
           </p>
 
-          <section style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px', lineHeight: 1.6 }}>
+          <section style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px', lineHeight: 1.6, marginBottom: activeRoute ? '14px' : 0 }}>
             {activeItem.details.map((paragraph, idx) => (
               <p key={idx} style={{ margin: 0 }}>{paragraph}</p>
             ))}
           </section>
+
+          {activeRoute && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                navigate(activeRoute);
+              }}
+              style={{
+                width: '100%',
+                padding: '11px 14px',
+                borderRadius: '12px',
+                border: isLight ? '1px solid rgba(180,125,20,0.55)' : '1px solid rgba(255,224,102,0.65)',
+                background: isLight
+                  ? 'linear-gradient(135deg, rgba(245,196,81,0.38), rgba(192,132,252,0.28))'
+                  : 'linear-gradient(135deg, rgba(255,224,102,0.26), rgba(168,85,247,0.34))',
+                color: isLight ? '#784f08' : '#ffe066',
+                fontSize: '13.5px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '7px',
+              }}
+            >
+              <ThemeIcon name={activeItem.icon} size={17} />
+              <span>Открыть инструмент →</span>
+            </button>
+          )}
         </section>
       ) : (
         <section>
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Поиск по инструментам и терминам..."
-            style={{
-              width: '100%',
-              boxSizing: 'border-box',
-              padding: '9px 12px',
-              marginBottom: '10px',
-              borderRadius: '11px',
-              border: isLight ? '1px solid rgba(180,125,20,0.42)' : '1px solid rgba(255,224,102,0.35)',
-              background: isLight ? '#ffffff' : 'rgba(13,10,22,0.75)',
-              color: isLight ? '#241734' : '#ffffff',
-              fontSize: '13px',
-            }}
-          />
+          <section style={{ position: 'relative', marginBottom: '10px' }}>
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Поиск по инструментам и терминам..."
+              style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                padding: '9px 34px 9px 12px',
+                borderRadius: '11px',
+                border: isLight ? '1px solid rgba(180,125,20,0.42)' : '1px solid rgba(255,224,102,0.35)',
+                background: isLight ? '#ffffff' : 'rgba(13,10,22,0.75)',
+                color: isLight ? '#241734' : '#ffffff',
+                fontSize: '13px',
+              }}
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                style={{
+                  position: 'absolute',
+                  right: '8px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  color: isLight ? '#6b587c' : '#94a3b8',
+                  fontSize: '15px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  padding: '2px 6px',
+                }}
+              >
+                ✕
+              </button>
+            )}
+          </section>
 
           <section style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginBottom: '12px' }}>
             {CATEGORIES.map((c) => {
@@ -422,12 +628,14 @@ export function KeeperGlossaryButton({ style }) {
 }
 
 export default function TermHint({ id }) {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const item = GLOSSARY[id];
   if (!item) return null;
 
   const isLight = getAppTheme() === 'gold';
+  const targetRoute = TOOL_ROUTES[id];
 
   return (
     <>
@@ -490,6 +698,29 @@ export default function TermHint({ id }) {
                 {item.details.map((p, idx) => (
                   <p key={idx} style={{ margin: 0 }}>{p}</p>
                 ))}
+                {targetRoute && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      navigate(targetRoute);
+                    }}
+                    style={{
+                      width: '100%',
+                      marginTop: '4px',
+                      padding: '10px',
+                      borderRadius: '11px',
+                      border: isLight ? '1px solid rgba(180,125,20,0.45)' : '1px solid rgba(255,224,102,0.45)',
+                      background: isLight ? 'rgba(245,196,81,0.22)' : 'rgba(255,224,102,0.14)',
+                      color: isLight ? '#8a5d0b' : '#ffe066',
+                      fontSize: '13px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Открыть инструмент →
+                  </button>
+                )}
               </section>
             )}
           </section>
