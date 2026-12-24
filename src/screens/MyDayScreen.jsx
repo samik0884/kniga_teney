@@ -662,14 +662,6 @@ export default function MyDayScreen({ isClassic = false }) {
               )}
 
               <section style={{ marginBottom: '8px' }}>
-                <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Выберите целевую дату:</span>
-                <section style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '8px' }}>
-                  <input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} style={field} />
-                  <button type="button" onClick={() => setTargetDate(todayIso)} style={{ ...field, width: 'auto', padding: '0 14px', borderColor: '#ffe066', color: '#ffe066', fontWeight: 600, cursor: 'pointer' }}>Сегодня</button>
-                </section>
-              </section>
-
-              <section style={{ marginBottom: '8px' }}>
                 <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Выбери целевую дату:</span>
                 <section style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '8px' }}>
                   <input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} style={field} />
