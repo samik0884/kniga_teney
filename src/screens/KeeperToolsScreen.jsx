@@ -7,6 +7,7 @@ import ManuscriptModal from '../components/ManuscriptModal';
 import { KeeperGlossaryButton } from '../components/TermHint';
 import { getAppTheme, resolveOracleImageUrl, getTarotBackUrl } from '../utils/theme';
 import ThemeIcon from '../components/ThemeIcon';
+import MagicSelect from '../components/MagicSelect';
 
 
 
@@ -418,12 +419,12 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
             <strong style={{ fontSize: '16px', color: titleColor, display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '8px' }}><ThemeIcon name="sun" size={20} /> Космический Компас Дня</strong>
             {dayInfo && (
              <>
-              <p style={{ margin: 0, fontSize: '13px', color: subTextColor }}>
-                ☿ Меркурий сегодня: <strong style={{ color: dayInfo.mercRetro ? '#f87171' : '#34d399' }}>{dayInfo.mercRetro ? 'Ретроградный (будьте внимательны)' : 'Директный (путь открыт)'}</strong>
+              <p style={{ margin: 0, fontSize: '13px', color: subTextColor, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <ThemeIcon name="mercury" size={16} /> Меркурий сегодня: <strong style={{ color: dayInfo.mercRetro ? '#f87171' : '#34d399' }}>{dayInfo.mercRetro ? 'Ретроградный (будь внимателен)' : 'Директный (путь открыт)'}</strong>
               </p>
             {dayInfo.hairGood !== null && dayInfo.hairGood !== undefined && (
-              <p style={{ margin: '6px 0 0', fontSize: '13px', color: subTextColor }}>
-                  💇 Стрижка сегодня: <strong style={{ color: dayInfo.hairGood ? '#34d399' : '#f87171' }}>{dayInfo.hairGood ? 'Благоприятно (к росту и силе)' : 'Лучше перенести (убывающая Луна)'}</strong>
+              <p style={{ margin: '6px 0 0', fontSize: '13px', color: subTextColor, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                  <ThemeIcon name="scissors" size={16} /> Стрижка сегодня: <strong style={{ color: dayInfo.hairGood ? '#34d399' : '#f87171' }}>{dayInfo.hairGood ? 'Благоприятно (к росту и силе)' : 'Лучше перенести (убывающая Луна)'}</strong>
               </p>             
             )}
           </>
@@ -592,8 +593,8 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
                   <p style={{ margin: '0 0 8px', fontSize: '12px', color: '#e9d5ff', lineHeight: 1.4 }}>
                     ✨ Карта Дня на сегодня уже открыта. Другие инструменты помогут ответить на глубинные вопросы:
                   </p>
-                  <button type="button" onClick={() => { if (onOpenClassic) onOpenClassic(); navigate('/sign'); }} style={{ ...crystalGlass, width: '100%', padding: '9px', color: titleColor, fontSize: '12.5px', fontWeight: 700, cursor: 'pointer', borderColor: 'rgba(255,224,102,0.45)' }}>
-                    🔮 Открыть Оракул (Таро 3 карты, Руны, Ицзин) →
+                  <button type="button" onClick={() => { if (onOpenClassic) onOpenClassic(); navigate('/sign'); }} style={{ ...crystalGlass, width: '100%', padding: '9px', color: titleColor, fontSize: '12.5px', fontWeight: 700, cursor: 'pointer', borderColor: 'rgba(255,224,102,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <ThemeIcon name="ball" size={16} /> Открыть Оракул (Таро 3 карты, Руны, Ицзин) →
                   </button>
                 </section>
               </section>
@@ -618,13 +619,17 @@ export default function KeeperToolsScreen({ tool, onOpenClassic }) {
           <strong style={{ fontSize: '16px', color: titleColor, display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '10px' }}><ThemeIcon name="shield" size={20} /> Экспресс-Талисман Дня</strong>
           <canvas ref={canvasRef} style={{ width: '175px', height: '310px', display: 'block', margin: '0 auto 12px', borderRadius: '14px', border: '1.5px solid #ffe066' }} />
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
-            <input type="text" value={sigilName} onChange={(e) => setSigilName(e.target.value)} placeholder="Ваше имя" style={field} />
-            <select value={sigilGoal} onChange={(e) => setSigilGoal(e.target.value)} style={field}>
-              <option value="protect" style={{ color: '#000' }}>🛡️ Защита</option>
-              <option value="wealth" style={{ color: '#000' }}>💰 Достаток</option>
-              <option value="love" style={{ color: '#000' }}>💞 Любовь</option>
-              <option value="luck" style={{ color: '#000' }}>🍀 Удача</option>
-            </select>
+            <input type="text" value={sigilName} onChange={(e) => setSigilName(e.target.value)} placeholder="Твоё имя" style={field} />
+            <MagicSelect
+              value={sigilGoal}
+              onChange={setSigilGoal}
+              options={[
+                { value: 'protect', label: 'Защита', icon: 'shield' },
+                { value: 'wealth', label: 'Достаток', icon: 'money_bag' },
+                { value: 'love', label: 'Любовь', icon: 'swan' },
+                { value: 'luck', label: 'Удача', icon: 'clover' },
+              ]}
+            />
           </section>
           <button onClick={sendTalismanToChat} style={goldBtn}><span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="phone" size={17} /> Отправить обои себе в чат (1080×1920)</span></button>
           {sendMsg && <p style={{ textAlign: 'center', fontSize: '12.5px', color: '#6ee7b7', margin: '8px 0 0' }}>{sendMsg}</p>}
