@@ -325,8 +325,10 @@ export default function MyDayScreen({ isClassic = false }) {
           .replaceAll('✨', imgTag('star', 24))
           .replaceAll('🔮', imgTag('ball', 19))
           .replaceAll('🧧', imgTag('fire', 19))
+          .replaceAll('👑', imgTag('crown', 18))
           .replaceAll('❤️', imgTag('heart', 16))
-          .replaceAll('♥', imgTag('heart', 16));
+          .replaceAll('♥', imgTag('heart', 16))
+          .replaceAll(')):', '):');
         setSetupModal(null);
         setModalScroll({
           title: (
@@ -363,12 +365,45 @@ export default function MyDayScreen({ isClassic = false }) {
  else if (tabId === 'bio') {
         const res = await fetch(`${API_BASE}/api/v1/astrology/biorhythms`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ birthdate: person.date, gender: person.gender, target_date: targetDate, tz_offset: tzOffset, style: localStorage.getItem('oracle_style') || 'practical' }) }).then((r) => r.json());
         setBioData(res);
+        
       } else if (tabId === 'hours') {
         const res = await fetch(`${API_BASE}/api/v1/astrology/hours`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: targetDate, time: targetTime, lat, lon, style: localStorage.getItem('oracle_style') || 'practical' }) }).then((r) => r.json());
 
-        setHoursData(res);
-        if (res?.current_hour_planet) setModalScroll({ title: `${res.planet_symbol || '⏳'} Планетарный час: ${res.current_hour_planet}`, html: `<p>${res.influence || ''}</p><p><strong>Следующий час:</strong> ${res.next_planet_symbol || ''} ${res.next_hour || ''}</p>` });
+        const planetToIcon = (pName = '') => {
+          const low = String(pName).toLowerCase();
+          if (low.includes('солн')) return 'sun';
+          if (low.includes('лун')) return 'moon';
+          if (low.includes('меркур')) return 'mercury';
+          if (low.includes('венер')) return 'venus';
+          if (low.includes('марс')) return 'mars';
+          if (low.includes('юпитер')) return 'jupiter';
+          if (low.includes('сатурн')) return 'saturn';
+          return 'compass';
+        };
+        const curIc = planetToIcon(res?.current_hour_planet);
+        const nextIc = planetToIcon(res?.next_hour);
+        const curTheme = localStorage.getItem('app_theme') || 'neon';
+        const iconDir = curTheme === 'dark-gold' ? 'pure-gold' : curTheme;
+        const imgTag = (ic, sz = 18) =>
+          `<img src="/icons/${iconDir}/${ic}.png" alt="" style="width:${sz}px;height:${sz}px;vertical-align:middle;display:inline-block;" />`;
+        const cleanInfluence = String(res?.influence || '')
+          .replaceAll('✨', imgTag('star', 18))
+          .replaceAll('⚠️', imgTag('fire', 17));
+        const enrichedHours = { ...res, curIc, nextIc, cleanInfluence };
+        setHoursData(enrichedHours);
+        if (res?.current_hour_planet) {
+          setModalScroll({
+            title: (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <ThemeIcon name={curIc} size={22} />
+                <span>Планетарный час: {res.current_hour_planet}</span>
+              </span>
+            ),
+            html: `<p>${cleanInfluence}</p><p><strong>Следующий час:</strong> ${imgTag(nextIc, 18)} ${res.next_hour || ''}</p>`,
+          });
+        }
       } else if (tabId === 'advice') {
+      
         const res = await fetch(`${API_BASE}/api/v1/astrology/daily-advice`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: adviceMode, gender: person.gender, zodiac: sign, birthdate: person.date, birthtime: person.time, lat, lon, style: localStorage.getItem('oracle_style') || 'practical' }) }).then((r) => r.json());
         setAdviceData(res);
         setModalScroll({ title: `✨ ${res?.title_addon || 'Совет Дня'}`, html: res?.data || 'Послание оракула формируется...' });
@@ -670,7 +705,10 @@ export default function MyDayScreen({ isClassic = false }) {
             <section>
               {!['retro'].includes(activeTab) && (
                 <section style={{ ...crystalGlass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', padding: '10px 14px' }}>
-                  <span style={{ fontSize: '12.5px', color: '#fef08a' }}>📅 {targetDate} {person.city ? `• ${person.city}` : ''}</span>
+                  <span style={{ fontSize: '12.5px', color: '#fef08a', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <ThemeIcon name="calendar" size={16} />
+                    <span>{targetDate} {person.city ? `• ${person.city}` : ''}</span>
+                  </span>
                   <button onClick={() => setStep('form')} style={{ background: 'none', border: '1px solid #ffe066', borderRadius: '8px', color: '#ffe066', padding: '4px 10px', fontSize: '12px', cursor: 'pointer' }}>✎ Изменить</button>
                 </section>
               )}
@@ -721,9 +759,31 @@ export default function MyDayScreen({ isClassic = false }) {
 
               {activeTab === 'hours' && hoursData && (
                 <section style={crystalGlass}>
-                  <strong style={{ fontSize: '16px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}><ThemeIcon name="compass" size={18} /> Планетарный час: {hoursData.current_hour_planet}</strong>
-                  <p style={{ margin: '0 0 12px', padding: '10px', borderRadius: '10px', background: 'rgba(255,255,255,0.05)', fontSize: '13px', color: '#c4b5fd' }}>Следующий час: {hoursData.next_planet_symbol} {hoursData.next_hour}</p>
-                  <button onClick={() => setModalScroll({ title: `Планетарный час: ${hoursData.current_hour_planet}`, html: `<p>${hoursData.influence || ''}</p><p><strong>Следующий час:</strong> ${hoursData.next_planet_symbol || ''} ${hoursData.next_hour || ''}</p>` })} style={{ ...goldBtn, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                  <strong style={{ fontSize: '16px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+                    <ThemeIcon name={hoursData.curIc || 'compass'} size={19} /> Планетарный час: {hoursData.current_hour_planet}
+                  </strong>
+                  <p style={{ margin: '0 0 12px', padding: '10px', borderRadius: '10px', background: 'rgba(255,255,255,0.05)', fontSize: '13px', color: '#c4b5fd', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span>Следующий час:</span>
+                    <ThemeIcon name={hoursData.nextIc || 'moon'} size={17} />
+                    <span>{hoursData.next_hour}</span>
+                  </p>
+                  <button
+                    onClick={() => {
+                      const curTheme = localStorage.getItem('app_theme') || 'neon';
+                      const iconDir = curTheme === 'dark-gold' ? 'pure-gold' : curTheme;
+                      const nextImg = `<img src="/icons/${iconDir}/${hoursData.nextIc || 'moon'}.png" alt="" style="width:18px;height:18px;vertical-align:middle;display:inline-block;" />`;
+                      setModalScroll({
+                        title: (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                            <ThemeIcon name={hoursData.curIc || 'compass'} size={22} />
+                            <span>Планетарный час: {hoursData.current_hour_planet}</span>
+                          </span>
+                        ),
+                        html: `<p>${hoursData.cleanInfluence || hoursData.influence || ''}</p><p><strong>Следующий час:</strong> ${nextImg} ${hoursData.next_hour || ''}</p>`,
+                      });
+                    }}
+                    style={{ ...goldBtn, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                  >
                     <ThemeIcon name="scroll" size={17} /> Открыть трактовку часа в свитке
                   </button>
                 </section>
