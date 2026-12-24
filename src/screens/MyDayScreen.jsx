@@ -286,7 +286,15 @@ export default function MyDayScreen({ isClassic = false }) {
         }).then((r) => r.json());
         const zObj = ZODIACS.find((z) => z[0] === sign);
         setSetupModal(null);
-        setModalScroll({ title: `${zObj?.[1] || '♈'} Гороскоп: ${zObj?.[2] || ''}`, html: res?.data?.forecast || 'Прогноз сонастраивается...' });
+        setModalScroll({
+          title: (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <ThemeIcon name={sign} size={22} />
+              <span>Гороскоп: {zObj?.[2] || ''}</span>
+            </span>
+          ),
+          html: res?.data?.forecast || 'Прогноз сонастраивается...',
+        });
       } else {
         const res = await fetch(`${API_BASE}/api/v1/horoscope/eastern_daily`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -294,8 +302,18 @@ export default function MyDayScreen({ isClassic = false }) {
         }).then((r) => r.json());
         const tObj = TOTEMS.find((t) => t[0] === totem);
         setSetupModal(null);
-        setModalScroll({ title: `${tObj?.[2] || '🐉'} Восточный Манускрипт Суток`, html: res?.html || 'Свиток сонастраивается...' });
+        setModalScroll({
+          title: (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <ThemeIcon name={tObj?.[1] || 'dragon'} size={22} />
+              <span>Восточный Манускрипт Суток</span>
+            </span>
+          ),
+          html: res?.html || 'Свиток сонастраивается...',
+        });
       }
+
+      
     } catch (e) { console.error(e); }
     finally { setLoading(false); }
   };
@@ -400,13 +418,13 @@ export default function MyDayScreen({ isClassic = false }) {
         <section>
           <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
             {!isClassic ? <button onClick={() => navigate('/')} style={{ ...crystalGlass, padding: '8px 14px', borderRadius: '99px', color: '#ffe066', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>← Назад</button> : <span style={{ width: '50px' }} />}
-            <strong style={{ fontSize: '18px', color: '#ffe066' }}>☀️ На каждый день</strong>
+            <strong style={{ fontSize: '18px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="sun" size={20} /> На каждый день</strong>
             <span style={{ width: '50px' }} />
           </section>
           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {TABS.map((t) => (
               <motion.section key={t.id} whileTap={{ scale: 0.96 }} onClick={() => openTool(t.id)} style={{ ...crystalGlass, cursor: 'pointer' }}>
-                <strong style={{ fontSize: '14.5px', color: '#fff', display: 'block', marginBottom: '2px' }}>{t.icon} {t.title}</strong>
+                <strong style={{ fontSize: '14.5px', color: '#fff', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>{t.icon} {t.title}</strong>
                 <span style={{ fontSize: '11px', color: 'rgba(243, 232, 255, 0.72)' }}>{t.sub}</span>
               </motion.section>
             ))}
@@ -416,10 +434,10 @@ export default function MyDayScreen({ isClassic = false }) {
         <section>
           <button onClick={() => { setActiveTab(null); setModalScroll(null); setSetupModal(null); }} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>← Все инструменты раздела</button>
 
-                    {activeTab === 'west' && (
+          {activeTab === 'west' && (
             <section>
               <section style={{ ...crystalGlass, marginBottom: '12px', borderLeft: '3px solid #ffe066', padding: '12px 14px', fontSize: '13px', color: '#e2e8f0' }}>
-                <strong style={{ color: '#ffe066' }}><ThemeIcon name="star" size={16} /> Западный Гороскоп</strong> — Выберите ваш знак зодиака для просмотра актуального прогноза на сегодня
+                <strong style={{ color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="star" size={16} /> Западный Гороскоп</strong> — Выбери свой знак зодиака для просмотра актуального прогноза на сегодня
               </section>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
                 {ZODIACS.map(([slug, ic, nm]) => (
@@ -435,7 +453,7 @@ export default function MyDayScreen({ isClassic = false }) {
           {activeTab === 'east' && (
             <section>
               <section style={{ ...crystalGlass, marginBottom: '12px', borderLeft: '3px solid #ffe066', padding: '12px 14px', fontSize: '13px', color: '#e2e8f0' }}>
-                <strong style={{ color: '#ffe066' }}><ThemeIcon name="dragon" size={16} /> Восточный Оракул Суток</strong> — Нажмите на тотем вашего года рождения для расчёта по системе Ба Цзы и Тун Шу
+                <strong style={{ color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="dragon" size={16} /> Восточный Оракул Суток</strong> — Нажми на тотем своего года рождения для расчёта по системе Ба Цзы и Тун Шу
               </section>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
                 {TOTEMS.map(([slug, imgSlug, ic, nm]) => (
@@ -450,7 +468,7 @@ export default function MyDayScreen({ isClassic = false }) {
           {!['west', 'east'].includes(activeTab) && (step === 'form' ? (
             activeTab === 'numerology' ? (
               <section style={{ ...crystalGlass, position: 'relative', zIndex: 20 }}>
-                <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>🔢 Код Судьбы, Имени и Союза</strong>
+                <strong style={{ fontSize: '16px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}><ThemeIcon name="square_magic" size={19} /> Код Судьбы, Имени и Союза</strong>
                 {getAllProfiles().length > 0 && (
                   <section style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
                     {getAllProfiles().map((pr, idx) => (
@@ -654,24 +672,33 @@ export default function MyDayScreen({ isClassic = false }) {
 
               {activeTab === 'bio' && bioData && (
                 <section style={crystalGlass}>
-                  <strong style={{ fontSize: '15px', color: '#ffe066', display: 'block', marginBottom: '12px' }}>⚡ Кривые Биологической Активности</strong>
-                  {[['🏃 Физический тонус', bioData.physical, '#34d399'], ['🎭 Эмоциональный баланс', bioData.emotional, '#f472b6'], ['🧠 Интеллектуальный поток', bioData.intellectual, '#60a5fa']].map(([lbl, val, col]) => (
+                  <strong style={{ fontSize: '15px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px' }}><ThemeIcon name="fire" size={18} /> Кривые Биологической Активности</strong>
+                  {[['fire', 'Физический тонус', bioData.physical, '#34d399'], ['heart', 'Эмоциональный баланс', bioData.emotional, '#f472b6'], ['star', 'Интеллектуальный поток', bioData.intellectual, '#60a5fa']].map(([icName, lbl, val, col]) => (
                     <section key={lbl} style={{ marginBottom: '12px' }}>
-                      <p style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', margin: '0 0 4px' }}><span>{lbl}</span><strong style={{ color: col }}>{val}%</strong></p>
+                      <p style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', margin: '0 0 4px' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name={icName} size={15} /> {lbl}</span>
+                        <strong style={{ color: col }}>{val}%</strong>
+                      </p>
                       <section style={{ height: '8px', background: 'rgba(255,255,255,0.1)', borderRadius: '99px', overflow: 'hidden' }}>
                         <section style={{ width: `${Math.max(0, Math.min(100, Number(val) || 0))}%`, height: '100%', background: col, borderRadius: '99px' }} />
                       </section>
                     </section>
                   ))}
-                  {bioData.advice && <button onClick={() => setModalScroll({ title: '⚡ Совет Оракула по Биоритмам', html: bioData.advice })} style={{ ...goldBtn, marginTop: '6px' }}>📜 Раскрыть тайный совет оракула</button>}
+                  {bioData.advice && (
+                    <button onClick={() => setModalScroll({ title: 'Совет Оракула по Биоритмам', html: bioData.advice })} style={{ ...goldBtn, marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                      <ThemeIcon name="scroll" size={17} /> Раскрыть тайный совет оракула
+                    </button>
+                  )}
                 </section>
               )}
 
               {activeTab === 'hours' && hoursData && (
                 <section style={crystalGlass}>
-                  <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '6px' }}>{hoursData.planet_symbol} Планетарный час: {hoursData.current_hour_planet}</strong>
+                  <strong style={{ fontSize: '16px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}><ThemeIcon name="compass" size={18} /> Планетарный час: {hoursData.current_hour_planet}</strong>
                   <p style={{ margin: '0 0 12px', padding: '10px', borderRadius: '10px', background: 'rgba(255,255,255,0.05)', fontSize: '13px', color: '#c4b5fd' }}>Следующий час: {hoursData.next_planet_symbol} {hoursData.next_hour}</p>
-                  <button onClick={() => setModalScroll({ title: `${hoursData.planet_symbol || '⏳'} Планетарный час: ${hoursData.current_hour_planet}`, html: `<p>${hoursData.influence || ''}</p><p><strong>Следующий час:</strong> ${hoursData.next_planet_symbol || ''} ${hoursData.next_hour || ''}</p>` })} style={goldBtn}>📜 Открыть трактовку часа в свитке</button>
+                  <button onClick={() => setModalScroll({ title: `Планетарный час: ${hoursData.current_hour_planet}`, html: `<p>${hoursData.influence || ''}</p><p><strong>Следующий час:</strong> ${hoursData.next_planet_symbol || ''} ${hoursData.next_hour || ''}</p>` })} style={{ ...goldBtn, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <ThemeIcon name="scroll" size={17} /> Открыть трактовку часа в свитке
+                  </button>
                 </section>
               )}
 
@@ -803,8 +830,18 @@ export default function MyDayScreen({ isClassic = false }) {
         <section onClick={() => setSetupModal(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(6, 4, 14, 0.86)', backdropFilter: 'blur(6px)', zIndex: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
           <section onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: '370px', background: '#161224', border: '1.5px solid rgba(226, 194, 117, 0.38)', borderRadius: '22px', padding: '22px 18px', position: 'relative', boxShadow: '0 20px 50px rgba(0,0,0,0.85)' }}>
             <button type="button" onClick={() => setSetupModal(null)} style={{ position: 'absolute', top: '12px', right: '14px', background: 'none', border: 'none', color: '#94a3b8', fontSize: '26px', cursor: 'pointer', lineHeight: 1 }}>×</button>
-            <strong style={{ display: 'block', textAlign: 'center', color: '#ffe066', fontSize: '19px', marginBottom: '16px' }}>
-              {setupModal === 'west' ? `Гороскоп: ${ZODIACS.find((z) => z[0] === sign)?.[2] || ''}` : `🧧 Настройка Оракула: ${TOTEMS.find((t) => t[0] === totem)?.[3] || ''}`}
+            <strong style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: '#ffe066', fontSize: '19px', marginBottom: '16px' }}>
+              {setupModal === 'west' ? (
+                <>
+                  <ThemeIcon name={sign} size={22} />
+                  <span>Гороскоп: {ZODIACS.find((z) => z[0] === sign)?.[2] || ''}</span>
+                </>
+              ) : (
+                <>
+                  <ThemeIcon name={TOTEMS.find((t) => t[0] === totem)?.[1] || 'dragon'} size={22} />
+                  <span>Оракул: {TOTEMS.find((t) => t[0] === totem)?.[3] || ''}</span>
+                </>
+              )}
             </strong>
 
             {setupModal === 'east' && (
