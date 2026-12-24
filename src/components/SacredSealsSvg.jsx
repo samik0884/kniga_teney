@@ -28,7 +28,7 @@ export function FinanceSealSvg({ signs }) {
 
         {/* Центральный алмаз капитала */}
         <polygon points="160,104 176,122 160,140 144,122" fill="rgba(255,224,102,0.28)" stroke="#fef08a" strokeWidth="1.6" />
-        <text x="160" y="126" textAnchor="middle" fill="#ffffff" fontSize="14">💎</text>
+        <text x="160" y="127" textAnchor="middle" fill="#fef08a" fontSize="15" fontWeight="800">◈</text>
 
         {/* Вершина: Солнце (Масштаб) */}
         <circle cx="160" cy="48" r="18" fill="#18122b" stroke="#ffe066" strokeWidth="1.8" />
@@ -44,7 +44,8 @@ export function FinanceSealSvg({ signs }) {
 
         {/* Правый угол: Сатурн (Защита) */}
         <circle cx="228" cy="164" r="18" fill="#18122b" stroke="#34d399" strokeWidth="1.8" />
-        <text x="228" y="169" textAnchor="middle" fill="#6ee7b7" fontSize="14" fontWeight="800">🪐</text>
+        <text x="228" y="169" textAnchor="middle" fill="#6ee7b7" fontSize="14" fontWeight="800">♄</text>
+
         <text x="246" y="196" textAnchor="middle" fill="#6ee7b7" fontSize="10.5" fontWeight="700">ЗАЩИТА И РОСТ</text>
         <text x="246" y="209" textAnchor="middle" fill="#cbd5e1" fontSize="10">{signs?.saturn || 'Сатурн'}</text>
       </svg>
@@ -74,7 +75,7 @@ export function KarmaAxisSvg({ signs }) {
 
         {/* Центр души */}
         <circle cx="160" cy="112" r="20" fill="#1a1330" stroke="#c084fc" strokeWidth="1.6" />
-        <text x="160" y="117" textAnchor="middle" fill="#fef08a" fontSize="15">🌀</text>
+        <text x="160" y="117" textAnchor="middle" fill="#fef08a" fontSize="15" fontWeight="800">✦</text>
 
         {/* Левая точка: Кету (Опыт прошлого) */}
         <circle cx="48" cy="112" r="18" fill="#18122b" stroke="#94a3b8" strokeWidth="1.8" />
@@ -131,7 +132,7 @@ export function KidsStarSvg({ signs, name }) {
 
         {/* Центр: Звезда ребёнка */}
         <circle cx="160" cy="122" r="20" fill="#18122b" stroke="#ffe066" strokeWidth="1.6" />
-        <text x="160" y="127" textAnchor="middle" fill="#ffffff" fontSize="15">🌟</text>
+        <text x="160" y="128" textAnchor="middle" fill="#ffe066" fontSize="17" fontWeight="800">✦</text>
 
         {/* Вершина: Солнце (Таланты) */}
         <circle cx="160" cy="48" r="18" fill="#18122b" stroke="#ffe066" strokeWidth="1.8" />
@@ -147,7 +148,8 @@ export function KidsStarSvg({ signs, name }) {
 
         {/* Правый угол: Меркурий (Учёба и речь) */}
         <circle cx="228" cy="164" r="18" fill="#18122b" stroke="#38bdf8" strokeWidth="1.8" />
-        <text x="228" y="169" textAnchor="middle" fill="#7dd3fc" fontSize="14" fontWeight="800">💬</text>
+        <text x="228" y="169" textAnchor="middle" fill="#7dd3fc" fontSize="15" fontWeight="800">☿</text>
+
         <text x="246" y="196" textAnchor="middle" fill="#7dd3fc" fontSize="10.5" fontWeight="700">УЧЁБА И РЕЧЬ</text>
         <text x="246" y="209" textAnchor="middle" fill="#cbd5e1" fontSize="10">{signs?.mercury || 'Меркурий'}</text>
       </svg>

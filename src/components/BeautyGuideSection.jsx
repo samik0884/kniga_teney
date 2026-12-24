@@ -109,7 +109,8 @@ export default function BeautyGuideSection({ initialDate }) {
       </section>
 
       <section style={cardBox}>
-        <span style={{ display: 'block', fontSize: '12px', color: '#cbd5e1', marginBottom: '6px' }}>Выберите дату визита:</span>
+        <span style={{ display: 'block', fontSize: '12px', color: '#cbd5e1', marginBottom: '6px' }}>Выбери дату визита:</span>
+
         <input
           type="date"
           value={selectedDate}
@@ -178,7 +179,7 @@ export default function BeautyGuideSection({ initialDate }) {
       {days.length > 1 && (
         <section style={cardBox}>
           <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#ffe066', marginBottom: '10px' }}>
-            <ThemeIcon name="calendar" size={16} /> Прогноз на 7 дней (нажмите на дату для разбора)
+            <ThemeIcon name="calendar" size={16} /> Прогноз на 7 дней (нажми на дату для разбора)
           </strong>
           {days.slice(1).map((d) => {
             const info = getDayDetails(d);
