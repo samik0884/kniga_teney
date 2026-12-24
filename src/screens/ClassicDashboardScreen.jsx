@@ -13,26 +13,26 @@ const BAD_BEAUTY_DAYS = new Set([9, 12, 15, 18, 20, 26, 29]);
 
 function getZodiacMeta(dateStr) {
   const [, m, d] = (dateStr || '1993-04-23').split('-').map(Number);
-  if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return ['aries', '♈', 'Овен'];
-  if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return ['taurus', '♉', 'Телец'];
-  if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) return ['gemini', '♊', 'Близнецы'];
-  if ((m === 6 && d >= 21) || (m === 7 && d <= 22)) return ['cancer', '♋', 'Рак'];
-  if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) return ['leo', '♌', 'Лев'];
-  if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) return ['virgo', '♍', 'Дева'];
-  if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) return ['libra', '♎', 'Весы'];
-  if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) return ['scorpio', '♏', 'Скорпион'];
-  if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) return ['sagittarius', '♐', 'Стрелец'];
-  if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) return ['capricorn', '♑', 'Козерог'];
-  if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) return ['aquarius', '♒', 'Водолей'];
-  return ['pisces', '♓', 'Рыбы'];
+  if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return ['aries', 'Овен'];
+  if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return ['taurus', 'Телец'];
+  if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) return ['gemini', 'Близнецы'];
+  if ((m === 6 && d >= 21) || (m === 7 && d <= 22)) return ['cancer', 'Рак'];
+  if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) return ['leo', 'Лев'];
+  if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) return ['virgo', 'Дева'];
+  if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) return ['libra', 'Весы'];
+  if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) return ['scorpio', 'Скорпион'];
+  if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) return ['sagittarius', 'Стрелец'];
+  if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) return ['capricorn', 'Козерог'];
+  if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) return ['aquarius', 'Водолей'];
+  return ['pisces', 'Рыбы'];
 }
 
 function getEasternTotem(dateStr) {
   const year = Number((dateStr || '1993-04-23').split('-')[0]) || 1993;
   const animals = [
-    ['monkey', '🐒', 'Обезьяна'], ['rooster', '🐓', 'Петух'], ['dog', '🐕', 'Собака'], ['pig', '🐖', 'Кабан'],
-    ['rat', '🐀', 'Крыса'], ['ox', '🐂', 'Бык'], ['tiger', '🐅', 'Тигр'], ['rabbit', '🐇', 'Кролик'],
-    ['dragon', '🐉', 'Дракон'], ['snake', '🐍', 'Змея'], ['horse', '🐎', 'Лошадь'], ['goat', '🐐', 'Коза'],
+    ['monkey', 'Обезьяна'], ['rooster', 'Петух'], ['dog', 'Собака'], ['pig', 'Кабан'],
+    ['rat', 'Крыса'], ['ox', 'Бык'], ['tiger', 'Тигр'], ['rabbit', 'Кролик'],
+    ['dragon', 'Дракон'], ['snake', 'Змея'], ['horse', 'Лошадь'], ['goat', 'Коза'],
   ];
   return animals[year % 12];
 }
@@ -78,8 +78,9 @@ export default function ClassicDashboardScreen() {
   const userName = saved?.name || window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || 'Путник';
   const userCity = saved?.city || 'Москва';
   const birthDate = saved?.date || '1993-04-23';
-  const [zSlug, zIcon, zName] = getZodiacMeta(birthDate);
-  const [eSlug, eIcon, eName] = getEasternTotem(birthDate);
+  const [zSlug, zName] = getZodiacMeta(birthDate);
+  const [eSlug, eName] = getEasternTotem(birthDate);
+
 
   const [bio, setBio] = useState({ physical: 88, emotional: 64, intellectual: 92 });
   const [forecastHtml, setForecastHtml] = useState('');
@@ -172,6 +173,7 @@ export default function ClassicDashboardScreen() {
       if (bioData && typeof bioData.physical === 'number') {
         setBio({ physical: Math.round(bioData.physical), emotional: Math.round(bioData.emotional), intellectual: Math.round(bioData.intellectual) });
       }
+      
       if (horoData?.data?.forecast) {
         const tmp = document.createElement('div');
         tmp.innerHTML = horoData.data.forecast;
@@ -179,8 +181,15 @@ export default function ClassicDashboardScreen() {
           const txt = el.textContent || '';
           return txt.includes('БЛАГОПРИЯТЕН') || txt.includes('НЕ СТОИТ');
         });
-        setForecastHtml(blocks.map((el) => el.outerHTML).join(''));
+        const cleanBlocks = blocks
+          .map((el) => el.outerHTML)
+          .join('')
+          .replaceAll('🟢', '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;margin-right:6px;vertical-align:middle;"></span>')
+          .replaceAll('🔴', '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef4444;margin-right:6px;vertical-align:middle;"></span>');
+        setForecastHtml(cleanBlocks);
       }
+
+      
       setLoadingForecast(false);
     });
   }, [birthDate, hasProfile, zSlug]);
@@ -210,23 +219,28 @@ export default function ClassicDashboardScreen() {
     <section style={{ padding: '14px', color: '#fff', paddingBottom: '96px' }}>
       {!hasProfile ? (
         <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} style={{ ...goldCrystal, textAlign: 'center', marginBottom: '12px' }}>
-          <span style={{ fontSize: '30px', display: 'block', marginBottom: '6px' }}>🔮</span>
+          <section style={{ display: 'flex', justifyContent: 'center', marginBottom: '6px' }}>
+            <ThemeIcon name="ball" size={36} />
+          </section>
           <strong style={{ fontSize: '16px', color: '#ffe066', display: 'block', marginBottom: '6px' }}>Персональный компас не настроен</strong>
           <p style={{ color: '#cbd5e1', fontSize: '12.5px', lineHeight: 1.45, margin: '0 0 12px' }}>
             Укажи дату, время и город рождения в Профиле, чтобы Хранитель Книги автоматически рассчитывал твои биоритмы и прогноз дня.
           </p>
           <button
             onClick={() => navigate('/profile')}
-            style={{ width: '100%', padding: '11px', borderRadius: '12px', border: '1px solid #ffe066', background: 'linear-gradient(135deg, rgba(255,224,102,0.28), rgba(168,85,247,0.3))', color: '#fef08a', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}
+            style={{ width: '100%', padding: '11px', borderRadius: '12px', border: '1px solid #ffe066', background: 'linear-gradient(135deg, rgba(255,224,102,0.28), rgba(168,85,247,0.3))', color: '#fef08a', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
           >
-            ✨ Заполнить личные данные →
+            <ThemeIcon name="star" size={16} /> Заполнить личные данные →
           </button>
         </motion.section>
       ) : (
         <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} style={{ ...crystalGlass, textAlign: 'center', marginBottom: '12px' }}>
-          <strong style={{ fontSize: '17px', color: '#ffe066', display: 'block' }}>Приветствую, {userName}! 🔮</strong>
-          <span style={{ fontSize: '12px', color: '#cbd5e1', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '4px' }}>
-            <ThemeIcon name={zSlug} size={15} /> {zName} • <ThemeIcon name={eSlug} size={15} /> {eName} • 📍 {userCity}
+          <strong style={{ fontSize: '17px', color: '#ffe066', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+            <span>Приветствую, {userName}!</span>
+            <ThemeIcon name="ball" size={19} />
+          </strong>
+          <span style={{ fontSize: '12px', color: '#cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '4px', flexWrap: 'wrap' }}>
+            <ThemeIcon name={zSlug} size={15} /> {zName} • <ThemeIcon name={eSlug} size={15} /> {eName} • <ThemeIcon name="compass" size={14} /> {userCity}
           </span>
         </motion.section>
       )}
@@ -360,16 +374,16 @@ export default function ClassicDashboardScreen() {
         return (
           <motion.section whileTap={{ scale: 0.98 }} onClick={() => navigate(deal.path)} style={{ ...goldCrystal, marginBottom: '12px', cursor: 'pointer' }}>
             <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-              <strong style={{ fontSize: '12px', color: '#ffe066', letterSpacing: '0.5px' }}><ThemeIcon name="gift" size={15} /> БЛАГОСЛОВЕНИЕ ЗВЁЗД ДНЯ</strong>
-              <span style={{ fontSize: '11.5px', color: '#fef08a', fontWeight: 700, padding: '2px 8px', borderRadius: '8px', background: 'rgba(0,0,0,0.35)' }}>
-                ⏳ {countdown}
+              <strong style={{ fontSize: '12px', color: '#ffe066', letterSpacing: '0.5px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="gift" size={15} /> БЛАГОСЛОВЕНИЕ ЗВЁЗД ДНЯ</strong>
+              <span style={{ fontSize: '11.5px', color: '#fef08a', fontWeight: 700, padding: '2px 8px', borderRadius: '8px', background: 'rgba(0,0,0,0.35)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <ThemeIcon name="hourglass" size={13} /> {countdown}
               </span>
             </section>
             <p style={{ margin: '0 0 8px', fontSize: '12.5px', color: '#f3e8ff', lineHeight: 1.45 }}>
-              Сегодня звёзды дарят скидку <strong style={{ color: '#ffe066' }}>-{deal.oldPrice - deal.newPrice} 💎</strong> на «{deal.title}» (<span style={{ textDecoration: 'line-through', opacity: 0.65 }}>{deal.oldPrice} 💎</span> <strong style={{ color: '#34d399' }}>{deal.newPrice} 💎</strong>)
+              Сегодня звёзды дарят скидку <strong style={{ color: '#ffe066', display: 'inline-flex', alignItems: 'center', gap: '3px', verticalAlign: 'bottom' }}>-{deal.oldPrice - deal.newPrice} <ThemeIcon name="crystal" size={13} /></strong> на «{deal.title}» (<span style={{ textDecoration: 'line-through', opacity: 0.65 }}>{deal.oldPrice}</span> → <strong style={{ color: '#34d399', display: 'inline-flex', alignItems: 'center', gap: '3px', verticalAlign: 'bottom' }}>{deal.newPrice} <ThemeIcon name="crystal" size={13} /></strong>)
             </p>
-            <strong style={{ fontSize: '12.5px', color: '#ffe066', display: 'block', textAlign: 'center' }}>
-              ✨ Перейти к свитку со скидкой →
+            <strong style={{ fontSize: '12.5px', color: '#ffe066', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
+              <ThemeIcon name="star" size={15} /> Перейти к свитку со скидкой →
             </strong>
           </motion.section>
         );

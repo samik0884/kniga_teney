@@ -293,11 +293,11 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                     })}
 
                     <span style={{ width: '22px', height: '1px', background: 'rgba(226,194,117,0.35)', margin: '2px 0' }} />
-
+                    
                     {[
-                      ['neon', '✨', 'Неон'],
-                      ['jewelry', '👑', 'Чеканка'],
-                    ].map(([fid, icon, title]) => {
+                      ['neon', 'star', 'Неон'],
+                      ['jewelry', 'crown', 'Чеканка'],
+                    ].map(([fid, icName, title]) => {
                       const active = finish === fid;
                       return (
                         <button
@@ -310,11 +310,11 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                             background: active ? 'rgba(255,224,102,0.25)' : '#0d0a14',
                             boxShadow: active ? '0 0 10px rgba(255,224,102,0.5)' : 'none',
                             transform: active ? 'scale(1.08)' : 'scale(1)',
-                            color: titleColor, fontSize: '15px',
+                            color: titleColor,
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                           }}
                         >
-                          {icon}
+                          <ThemeIcon name={icName} size={18} />
                         </button>
                       );
                     })}
@@ -341,10 +341,12 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                             boxShadow: active ? '0 0 10px rgba(255,224,102,0.6)' : 'none',
                             transform: active ? 'scale(1.08)' : 'scale(1)',
                             background: b.url ? `url(${b.url}) center/cover` : 'radial-gradient(circle,#2e1065,#06050c)',
-                            color: '#fff', fontSize: '15px',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
                           }}
                         >
-                          {b.icon || ''}
+                          {!b.url ? <ThemeIcon name="moon" size={18} /> : null}
+                          
+                          
                           {active && (
                             <span style={{ position: 'absolute', top: '-4px', right: '-4px', width: '14px', height: '14px', borderRadius: '50%', background: '#ffe066', color: '#090710', fontSize: '9px', fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                               ✓
@@ -444,7 +446,7 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
             {activeTab === 'candles' && (
               <section>
                 <input type="text" value={candleColor} onChange={(e) => setCandleColor(e.target.value)} style={{ ...field, marginBottom: '10px' }} />
-                <button onClick={() => setResult({ text: `Ритуал свечи (${candleColor}):\n\nЗажгите свечу на растущей Луне. Сформулируйте намерение в настоящем времени, глядя на пламя 3 минуты.` })} style={goldBtn}>
+                <button onClick={() => setResult({ text: `Ритуал свечи (${candleColor}):\n\nЗажги свечу на растущей Луне. Сформулируй намерение в настоящем времени, глядя на пламя 3 минуты.` })} style={goldBtn}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="candle" size={16} /> Зажечь свечу</span>
                 </button>
               </section>
@@ -455,8 +457,9 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
                 const d = sigilDate.replace(/\D/g, '').split('').map(Number);
                 const s = (a) => { let r = a.reduce((x, y) => x + y, 0); while (r > 9) r = String(r).split('').map(Number).reduce((x, y) => x + y, 0); return r; };
                 const c1 = s(d.slice(6, 8)), c2 = s(d.slice(4, 6)), c3 = s(d.slice(0, 4)), c4 = s([c1, c2, c3]);
-                setResult({ text: `Ваш персональный Денежный Код: ${c1}${c2}${c3}${c4}` });
+                setResult({ text: `Твой персональный Денежный Код: ${c1}${c2}${c3}${c4}` });
               }} style={goldBtn}>
+              
                 <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><ThemeIcon name="money_bag" size={16} /> Рассчитать Денежный код</span>
               </button>
             )}
