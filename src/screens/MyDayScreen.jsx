@@ -285,6 +285,18 @@ export default function MyDayScreen({ isClassic = false }) {
 
         }).then((r) => r.json());
         const zObj = ZODIACS.find((z) => z[0] === sign);
+        const curTheme = localStorage.getItem('app_theme') || 'neon';
+        const iconDir = curTheme === 'dark-gold' ? 'pure-gold' : curTheme;
+        let cleanForecast = res?.data?.forecast || 'Прогноз сонастраивается...';
+        ZODIACS.forEach(([zSlug, zEmoji]) => {
+          cleanForecast = cleanForecast.replaceAll(
+            zEmoji,
+            `<img src="/icons/${iconDir}/${zSlug}.png" alt="" style="width:30px;height:30px;vertical-align:middle;display:inline-block;" />`
+          );
+        });
+        cleanForecast = cleanForecast
+          .replaceAll('🟢', '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;margin-right:6px;vertical-align:middle;"></span>')
+          .replaceAll('🔴', '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef4444;margin-right:6px;vertical-align:middle;"></span>');
         setSetupModal(null);
         setModalScroll({
           title: (
@@ -293,7 +305,7 @@ export default function MyDayScreen({ isClassic = false }) {
               <span>Гороскоп: {zObj?.[2] || ''}</span>
             </span>
           ),
-          html: res?.data?.forecast || 'Прогноз сонастраивается...',
+          html: cleanForecast,
         });
       } else {
         const res = await fetch(`${API_BASE}/api/v1/horoscope/eastern_daily`, {
@@ -301,6 +313,20 @@ export default function MyDayScreen({ isClassic = false }) {
           body: JSON.stringify({ user_birth_year: Number(birthYear), gender: person.gender, target_date: targetDate, style: localStorage.getItem('oracle_style') || 'practical' }),
         }).then((r) => r.json());
         const tObj = TOTEMS.find((t) => t[0] === totem);
+        const curTheme = localStorage.getItem('app_theme') || 'neon';
+        const iconDir = curTheme === 'dark-gold' ? 'pure-gold' : curTheme;
+        const imgTag = (ic, sz = 20) =>
+          `<img src="/icons/${iconDir}/${ic}.png" alt="" style="width:${sz}px;height:${sz}px;vertical-align:middle;display:inline-block;" />`;
+        let cleanEastHtml = res?.html || 'Свиток сонастраивается...';
+        TOTEMS.forEach(([, imgSlug, tEmoji]) => {
+          cleanEastHtml = cleanEastHtml.replaceAll(tEmoji, imgTag(imgSlug, 22));
+        });
+        cleanEastHtml = cleanEastHtml
+          .replaceAll('✨', imgTag('star', 24))
+          .replaceAll('🔮', imgTag('ball', 19))
+          .replaceAll('🧧', imgTag('fire', 19))
+          .replaceAll('❤️', imgTag('heart', 16))
+          .replaceAll('♥', imgTag('heart', 16));
         setSetupModal(null);
         setModalScroll({
           title: (
@@ -309,9 +335,10 @@ export default function MyDayScreen({ isClassic = false }) {
               <span>Восточный Манускрипт Суток</span>
             </span>
           ),
-          html: res?.html || 'Свиток сонастраивается...',
+          html: cleanEastHtml,
         });
       }
+
 
       
     } catch (e) { console.error(e); }
