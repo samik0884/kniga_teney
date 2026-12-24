@@ -412,7 +412,14 @@ export default function ProfileScreen({ onBack }) {
         const checkedToday = orderState.last_date === orderState.today;
         const claimed = orderState.claimed_milestones || [];
         const adsDone = orderState.ads_today || 0;
-        const MILESTONES = { 7: ['🎫', '7д: без рекл.'], 14: ['15💎', '14д: +15💎'], 21: ['25💎', '21д: +25💎'], 28: ['40💎', '28д: +40💎'], 30: ['👑', '30д: Комната'] };
+        const MILESTONES = {
+          7: [<ThemeIcon name="shield" size={14} />, '7д: без рекл.'],
+          14: [<ThemeIcon name="crystal" size={14} />, '14д: +15 кристаллов'],
+          21: [<ThemeIcon name="crystal" size={14} />, '21д: +25 кристаллов'],
+          28: [<ThemeIcon name="crystal" size={14} />, '28д: +40 кристаллов'],
+          30: [<ThemeIcon name="crown" size={14} />, '30д: Комната'],
+        };
+
         return (
           <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -437,7 +444,7 @@ export default function ProfileScreen({ onBack }) {
 
             <section style={glass}>
               <p style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0 0 4px', fontWeight: 700, color: '#facc15' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="brazier" size={18} /> Алтарь Посвящения</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="brazier_v2" size={18} /> Алтарь Посвящения</span>
                 <span>{orderState.streak || 0} / 30 дн.</span>
               </p>
               <p style={{ margin: '0 0 8px', fontSize: '12px', color: '#a78bfa', display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -739,42 +746,73 @@ export default function ProfileScreen({ onBack }) {
           </label>
 
           <strong style={{ fontSize: '12px', color: '#34d399', letterSpacing: '0.4px', display: 'flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="fire" size={14} /> СПЕЦПРЕДЛОЖЕНИЯ И АРТЕФАКТЫ</strong>
-          <button onClick={() => buyWithStars('starter_pack')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: 'rgba(52,211,153,0.5)' }}>
-            <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#6ee7b7' }}><ThemeIcon name="chest" size={18} /> Стартовый Набор Путника <span style={{ fontSize: '10px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(52,211,153,0.2)' }}>АКЦИЯ</span></strong><span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1' }}>25 💎 + 3 дня без рекламы</span></span>
-            <strong style={{ color: '#ffe066', fontSize: '14px' }}>50 ⭐</strong>
+          <button onClick={() => buyWithStars('starter_pack')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: 'rgba(52,211,153,0.5)' }}>
+            <span>
+              <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#6ee7b7' }}>
+                <ThemeIcon name="chest" size={18} /> Стартовый Набор Путника <span style={{ fontSize: '10px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(52,211,153,0.2)', whiteSpace: 'nowrap' }}>АКЦИЯ</span>
+              </strong>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#cbd5e1' }}>
+                25 <ThemeIcon name="crystal" size={13} /> + 3 дня без рекламы
+              </span>
+            </span>
+            <strong style={{ color: '#ffe066', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>50 <ThemeIcon name="star" size={15} /></strong>
           </button>
-          <button onClick={() => buyArtifact('sanctum_key_24h')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: 'rgba(250,204,21,0.4)' }}>
-            <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#fef08a' }}><ThemeIcon name="key" size={18} /> Ключ в Тайную Комнату (24ч)</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>Открывает все 10 ритуалов Святилища на сутки</span></span>
-            <strong style={{ color: '#38bdf8', fontSize: '14px' }}>20 💎</strong>
+          <button onClick={() => buyArtifact('sanctum_key_24h')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: 'rgba(250,204,21,0.4)' }}>
+            <span>
+              <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#fef08a' }}>
+                <ThemeIcon name="key_v2" size={18} /> Ключ в Тайную Комнату (24ч)
+              </strong>
+              <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>Открывает все 10 ритуалов Святилища на сутки</span>
+            </span>
+            <strong style={{ color: '#38bdf8', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>20 <ThemeIcon name="crystal" size={15} /></strong>
           </button>
-          <button onClick={() => buyArtifact('circle_slot')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer' }}>
-            <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#f9a8d4' }}><ThemeIcon name="heart" size={18} /> Слот +1 в Круг Близких</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>Сейчас доступно мест: {circleSlots}</span></span>
-            <strong style={{ color: '#38bdf8', fontSize: '14px' }}>3 💎</strong>
+          <button onClick={() => buyArtifact('circle_slot')} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', textAlign: 'left', color: '#fff', cursor: 'pointer' }}>
+            <span>
+              <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#f9a8d4' }}>
+                <ThemeIcon name="heart" size={18} /> Слот +1 в Круг Близких
+              </strong>
+              <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>Сейчас доступно мест: {circleSlots}</span>
+            </span>
+            <strong style={{ color: '#38bdf8', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>3 <ThemeIcon name="crystal" size={15} /></strong>
           </button>
 
           <strong style={{ fontSize: '12px', color: '#ffe066', letterSpacing: '0.4px', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="crystal" size={14} /> ЗАПАС КРИСТАЛЛОВ</strong>
           {[
-            ['crystals_30', 'crystal', '30 Кристаллов', 'Книга по Акции Дня или 15 печатей', '100 ⭐', null],
-            ['crystals_70', 'money_bag', '70 Кристаллов', 'Полная персональная PDF-книга Судьбы', '200 ⭐', 'ХИТ • +10 💎'],
-            ['crystals_180', 'crown', '180 Кристаллов', 'Максимальный запас на книги и расклады', '450 ⭐', 'ВЫГОДА 25%'],
+            ['crystals_30', 'crystal', '30 Кристаллов', 'Книга по Акции Дня или 15 печатей', '100', null],
+            ['crystals_70', 'money_bag', '70 Кристаллов', 'Полная персональная PDF-книга Судьбы', '200', 'ХИТ • +10'],
+            ['crystals_180', 'crown', '180 Кристаллов', 'Максимальный запас на книги и расклады', '450', 'ВЫГОДА 25%'],
           ].map(([id, iconName, title, sub, price, badge]) => (
-            <button key={id} onClick={() => buyWithStars(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(250,204,21,0.45)' : 'rgba(255,255,255,0.15)' }}>
-              <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#fef08a' }}><ThemeIcon name={iconName} size={18} /> {title} {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(250,204,21,0.2)', color: '#ffe066' }}>{badge}</span>}</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span></span>
-              <strong style={{ color: '#ffe066', fontSize: '14px' }}>{price}</strong>
+            <button key={id} onClick={() => buyWithStars(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(250,204,21,0.45)' : 'rgba(255,255,255,0.15)' }}>
+              <span>
+                <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#fef08a', flexWrap: 'wrap' }}>
+                  <ThemeIcon name={iconName} size={18} /> {title}
+                  {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(250,204,21,0.2)', color: '#ffe066', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>{badge} {id === 'crystals_70' && <ThemeIcon name="crystal" size={11} />}</span>}
+                </strong>
+                <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span>
+              </span>
+              <strong style={{ color: '#ffe066', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{price} <ThemeIcon name="star" size={15} /></strong>
             </button>
           ))}
 
           <strong style={{ fontSize: '12px', color: '#c084fc', letterSpacing: '0.4px', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="shield" size={14} /> ЗАЩИТА ОТ РЕКЛАМЫ</strong>
           {[
-            ['noads_1m', 'shield', 'Без рекламы на 1 месяц', 'Комфортное чтение всех свитков 30 дней', '100 ⭐', null],
-            ['noads_6m', 'star', 'Без рекламы на 6 месяцев', 'Лучший баланс цены и комфорта на полгода', '200 ⭐', 'ХИТ • -65%'],
-            ['noads_1y', 'crown', 'Без рекламы на 1 год', 'Свободный доступ без ожидания на 365 дней', '300 ⭐', 'МАКСИМУМ'],
+            ['noads_1m', 'shield', 'Без рекламы на 1 месяц', 'Комфортное чтение всех свитков 30 дней', '100', null],
+            ['noads_6m', 'star', 'Без рекламы на 6 месяцев', 'Лучший баланс цены и комфорта на полгода', '200', 'ХИТ • -65%'],
+            ['noads_1y', 'crown', 'Без рекламы на 1 год', 'Свободный доступ без ожидания на 365 дней', '300', 'МАКСИМУМ'],
           ].map(([id, iconName, title, sub, price, badge]) => (
-            <button key={id} onClick={() => buyWithStars(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(192,132,252,0.5)' : 'rgba(167,139,250,0.25)' }}>
-              <span><strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#e9d5ff' }}><ThemeIcon name={iconName} size={18} /> {title} {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(192,132,252,0.22)', color: '#e9d5ff' }}>{badge}</span>}</strong><span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span></span>
-              <strong style={{ color: '#ffe066', fontSize: '14px' }}>{price}</strong>
+            <button key={id} onClick={() => buyWithStars(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(192,132,252,0.5)' : 'rgba(167,139,250,0.25)' }}>
+              <span>
+                <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#e9d5ff', flexWrap: 'wrap' }}>
+                  <ThemeIcon name={iconName} size={18} /> {title}
+                  {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(192,132,252,0.22)', color: '#e9d5ff', whiteSpace: 'nowrap' }}>{badge}</span>}
+                </strong>
+                <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span>
+              </span>
+              <strong style={{ color: '#ffe066', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{price} <ThemeIcon name="star" size={15} /></strong>
             </button>
           ))}
+          
+          
         </section>
       )}
 
@@ -804,24 +842,30 @@ export default function ProfileScreen({ onBack }) {
         const shareUrl = `${tgBase}/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(shareText)}`;
 ;
         const LADDER = [
-          [3, '🛡️ 7 дней без рекламы + 1 место в Круге Близких'],
-          [5, '🗝️ Бесплатный ключ в Тайную Комнату (24 часа)'],
-          [10, '👑 +85 💎 на любую персональную PDF-книгу'],
+          [3, 'shield', '7 дней без рекламы + 1 место в Круге Близких'],
+          [5, 'key_v2', 'Бесплатный ключ в Тайную Комнату (24 часа)'],
+          [10, 'crown', '+85 кристаллов на любую персональную PDF-книгу'],
         ];
 
         return (
           <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {refStats.double_day && (
               <section style={{ ...glass, borderColor: '#f43f5e', background: 'linear-gradient(135deg, rgba(244,63,94,0.22), rgba(250,204,21,0.15))', textAlign: 'center' }}>
-                <strong style={{ color: '#ffe066', fontSize: '13.5px', display: 'block', marginBottom: '3px' }}>🔥 ПЯТНИЧНАЯ АКЦИЯ «ДВОЙНОЙ УЛОВ» (x2)</strong>
-                <span style={{ fontSize: '12px', color: '#f3e8ff' }}>До полуночи дары удвоены: другу <strong>+{refStats.friend_bonus} 💎</strong> сразу при входе, тебе <strong>+{refStats.owner_bonus} 💎</strong> после заполнения им профиля!</span>
+                <strong style={{ color: '#ffe066', fontSize: '13.5px', display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+                  <ThemeIcon name="fire" size={16} /> ПЯТНИЧНАЯ АКЦИЯ «ДВОЙНОЙ УЛОВ» (x2)
+                </strong>
+                <span style={{ fontSize: '12px', color: '#f3e8ff', display: 'block' }}>
+                  До полуночи дары удвоены: другу <strong>+{refStats.friend_bonus}</strong> кристаллов сразу при входе, тебе <strong>+{refStats.owner_bonus}</strong> после заполнения им профиля!
+                </span>
               </section>
             )}
 
             <section style={glass}>
-              <strong style={{ color: '#ffe066', fontSize: '15px', display: 'block', marginBottom: '6px' }}>🎁 Подари другу {refStats.friend_bonus} 💎 на старт</strong>
+              <strong style={{ color: '#ffe066', fontSize: '15px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+                <ThemeIcon name="gift" size={18} /> Подари другу {refStats.friend_bonus} <ThemeIcon name="crystal" size={15} /> на старт
+              </strong>
               <p style={{ margin: '0 0 12px', fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.45 }}>
-                Друг получит <strong style={{ color: '#6ee7b7' }}>+{refStats.friend_bonus} 💎</strong> при переходе по твоей ссылке, а тебе начислится <strong style={{ color: '#ffe066' }}>+{refStats.owner_bonus} 💎</strong>, как только он заполнит дату и город рождения.
+                Друг получит <strong style={{ color: '#6ee7b7' }}>+{refStats.friend_bonus}</strong> кристаллов при переходе по твоей ссылке, а тебе начислится <strong style={{ color: '#ffe066' }}>+{refStats.owner_bonus}</strong>, как только он заполнит дату и город рождения.
               </p>
               <section style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <button
@@ -829,33 +873,36 @@ export default function ProfileScreen({ onBack }) {
                     if (window.Telegram?.WebApp?.openTelegramLink) window.Telegram.WebApp.openTelegramLink(shareUrl);
                     else window.open(shareUrl, '_blank');
                   }}
-                  style={goldBtn}
+                  style={{ ...goldBtn, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px' }}
                 >
-                  🎁 Отправить подарок другу в Telegram
+                  <ThemeIcon name="gift" size={17} /> Отправить подарок другу в Telegram
                 </button>
                 <button
                   onClick={() => {
                     navigator.clipboard?.writeText(refLink);
                     notify('📋 Ссылка-приглашение скопирована!');
                   }}
-                  style={{ ...glass, width: '100%', padding: '10px', textAlign: 'center', color: '#e9d5ff', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ ...glass, width: '100%', padding: '10px', textAlign: 'center', color: '#e9d5ff', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                 >
-                  📋 Скопировать ссылку вручную
+                  <ThemeIcon name="scroll" size={16} /> Скопировать ссылку вручную
                 </button>
               </section>
             </section>
 
             <section style={glass}>
-              <p style={{ display: 'flex', justifyContent: 'space-between', margin: '0 0 8px', fontWeight: 700, color: '#facc15', fontSize: '14px' }}>
-                <span>🪜 Лестница Круга</span>
+              <p style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0 0 8px', fontWeight: 700, color: '#facc15', fontSize: '14px' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><ThemeIcon name="compass" size={17} /> Лестница Круга</span>
                 <span>{refStats.active_friends} / 10 друзей</span>
               </p>
               <section style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {LADDER.map(([cnt, reward]) => {
+                {LADDER.map(([cnt, iconName, reward]) => {
                   const reached = refStats.active_friends >= cnt || (refStats.claimed_milestones || []).includes(cnt);
                   return (
                     <section key={cnt} style={{ padding: '8px 10px', borderRadius: '10px', background: reached ? 'rgba(52,211,153,0.14)' : 'rgba(255,255,255,0.04)', border: `1px solid ${reached ? 'rgba(52,211,153,0.45)' : 'rgba(255,255,255,0.1)'}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
-                      <span style={{ color: reached ? '#6ee7b7' : '#e2e8f0' }}>{reward}</span>
+                      <span style={{ color: reached ? '#6ee7b7' : '#e2e8f0', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <ThemeIcon name={iconName} size={16} />
+                        <span>{reward}</span>
+                      </span>
                       <strong style={{ color: reached ? '#34d399' : '#ffe066', whiteSpace: 'nowrap' }}>{reached ? '✓ Получено' : `${cnt} друзей`}</strong>
                     </section>
                   );

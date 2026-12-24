@@ -65,7 +65,7 @@ const TABS = [
   { id: 'transit', iconName: 'fire', title: 'Личные транзиты', sub: 'Влияние планет на сегодня' },
   { id: 'bazi', iconName: 'dragon', title: 'Ба Цзы (Столпы)', sub: 'Восточный сплав сути и удачи' },
   { id: 'finance', iconName: 'coin', title: 'Финансовый код', sub: 'Стратегия капитала и профориентация' },
-  { id: 'karma', iconName: 'north_node', title: 'Кармический паспорт', sub: 'Лунные Узлы Раху/Кету и Лилит' },
+  { id: 'karma', iconName: 'north_node_v2', title: 'Кармический паспорт', sub: 'Лунные Узлы Раху/Кету и Лилит' },
 ];
 
 const TRANSIT_HINTS = {
@@ -314,15 +314,15 @@ export default function DestinyScreen({ isClassic = false }) {
   const needsTime = activeTab !== 'matrix';
 
   const chaptersMap = {
-    ch1: { title: '🌞 Глава I. Ядро Личности и Знаки', html: natalData?.chapter1 },
-    ch2: { title: '🏛️ Глава II. Любовь, Деньги и Карьера', html: natalData?.chapter2 },
-    ch3: { title: '🔮 Глава III. Твоя Суперсила и Зона Роста', html: natalData?.chapter3 },
-    s1: { title: '☀️ Часть I. Главный Вектор Года', html: solarData?.ch1 },
-    s2: { title: '🏛️ Часть II. Дома и События Года', html: solarData?.ch2 },
-    s3: { title: '🕯️ Часть III. 12 Сакральных Дней', html: solarData?.ch3 },
+    ch1: { title: 'Глава I. Ядро Личности и Знаки', html: natalData?.chapter1 },
+    ch2: { title: 'Глава II. Любовь, Деньги и Карьера', html: natalData?.chapter2 },
+    ch3: { title: 'Глава III. Твоя Суперсила и Зона Роста', html: natalData?.chapter3 },
+    s1: { title: 'Часть I. Главный Вектор Года', html: solarData?.ch1 },
+    s2: { title: 'Часть II. Дома и События Года', html: solarData?.ch2 },
+    s3: { title: 'Часть III. 12 Сакральных Дней', html: solarData?.ch3 },
   };
 
-  const renderChapterButton = (key, title, sub, isFree) => {
+  const renderChapterButton = (key, iconName, title, sub, isFree) => {
     const isUnlocked = isFree || unlocked[key];
     return (
       <section
@@ -346,9 +346,12 @@ export default function DestinyScreen({ isClassic = false }) {
         }}
       >
         <section>
-          <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block' }}>{title}</strong>
+          <strong style={{ color: '#ffe066', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <ThemeIcon name={iconName} size={17} /> {title}
+          </strong>
           <span style={{ color: '#cbd5e1', fontSize: '11.5px' }}>{sub}</span>
         </section>
+
         <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: isUnlocked ? '1px solid #34d399' : '1px solid #a78bfa', color: isUnlocked ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
           {isUnlocked ? 'ОТКРЫТО' : '🎬 За рекламу'}
         </span>
@@ -492,13 +495,16 @@ export default function DestinyScreen({ isClassic = false }) {
                         <span style={{ color: '#f87171' }}>- - Вызов</span>
                       </section>
 
-                      {renderChapterButton('ch1', '🌞 Глава I. Твоё Ядро (Характер и Душа)', 'Солнце, Луна и первое впечатление (Асцендент)', true)}
-                      {renderChapterButton('ch2', '🏛️ Глава II. Любовь, Деньги и Карьера', 'Венера, Марс, Меркурий и вектор успеха', false)}
-                      {renderChapterButton('ch3', '🔮 Глава III. Твоя Суперсила и Зона Роста', 'Глубинный синтез стихий и ключи силы', false)}
-                      <button onClick={() => downloadPdf('/api/v1/natal/download-pdf', { date: formData.date, time: formData.time, gender: formData.gender, lat: Number(formData.lat), lon: Number(formData.lon), tz_offset: 3 }, getPdfCost('natal', 85), 'Полный Натальный Манускрипт')} style={{ ...goldBtn, marginTop: '6px' }}>
-                        📜 Скачать Полный Натальный Манускрипт (PDF) • {getPdfCost('natal', 85)} 💎
+                      {renderChapterButton('ch1', 'sun', 'Глава I. Твоё Ядро (Характер и Душа)', 'Солнце, Луна и первое впечатление (Асцендент)', true)}
+                      {renderChapterButton('ch2', 'temple', 'Глава II. Любовь, Деньги и Карьера', 'Венера, Марс, Меркурий и вектор успеха', false)}
+                      {renderChapterButton('ch3', 'ball', 'Глава III. Твоя Суперсила и Зона Роста', 'Глубинный синтез стихий и ключи силы', false)}
+                      <button onClick={() => downloadPdf('/api/v1/natal/download-pdf', { date: formData.date, time: formData.time, gender: formData.gender, lat: Number(formData.lat), lon: Number(formData.lon), tz_offset: 3 }, getPdfCost('natal', 85), 'Полный Натальный Манускрипт')} style={{ ...goldBtn, marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <ThemeIcon name="scroll" size={17} />
+                        <span>Натальный Манускрипт (PDF) • {getPdfCost('natal', 85)}</span>
+                        <ThemeIcon name="crystal" size={16} />
                         {renderDealBadge('natal')}
                       </button>
+
 
                     </section>
                   )}
@@ -519,18 +525,25 @@ export default function DestinyScreen({ isClassic = false }) {
                           fontWeight: 600,
                         }}
                     >
-                        <span style={{ color: '#ffe066' }}>🟡 Центр — Суть</span>
-                        <span style={{ color: '#a78bfa' }}>🟣 Лево — Личность</span>
-                        <span style={{ color: '#38bdf8' }}>🔵 Верх — Таланты</span>
-                        <span style={{ color: '#f472b6' }}>🩷 Право — Деньги и Союз</span>
-                        <span style={{ color: '#f59e0b' }}>🟠 Низ — Карма</span>
+                        {[
+                          ['#ffe066', 'Центр — Суть'],
+                          ['#a78bfa', 'Лево — Личность'],
+                          ['#38bdf8', 'Верх — Таланты'],
+                          ['#f472b6', 'Право — Деньги и Союз'],
+                          ['#f59e0b', 'Низ — Карма'],
+                        ].map(([dotColor, lbl]) => (
+                          <span key={lbl} style={{ color: dotColor, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                            <i style={{ width: 8, height: 8, borderRadius: '50%', background: dotColor, boxShadow: `0 0 6px ${dotColor}`, display: 'inline-block' }} />
+                            {lbl}
+                          </span>
+                        ))}
                     </section>
 
                       {[
-                        ['base', '⚜️ Часть I. Личность и Потенциал', 'Главный Аркан характера и твой светлый ресурс', true],
-                        ['material', '💰 Часть II. Деньги, Любовь и Род', 'Финансовый поток, союзы и программы предков', false],
-                        ['chronos', '⏳ Часть III. Предназначение и Прогноз лет', 'Вектор души и энергии текущего года', false],
-                      ].map(([id, title, sub, isFree]) => {
+                        ['base', 'crown', 'Часть I. Личность и Потенциал', 'Главный Аркан характера и твой светлый ресурс', true],
+                        ['material', 'money_bag', 'Часть II. Деньги, Любовь и Род', 'Финансовый поток, союзы и программы предков', false],
+                        ['chronos', 'hourglass', 'Часть III. Предназначение и Прогноз лет', 'Вектор души и энергии текущего года', false],
+                      ].map(([id, iconName, title, sub, isFree]) => {
                         const open = isFree || Boolean(unlocked[`m_${id}`]);
                         return (
                           <section
@@ -539,7 +552,9 @@ export default function DestinyScreen({ isClassic = false }) {
                             style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                           >
                             <section>
-                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block', marginBottom: '3px' }}>{title}</strong>
+                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+                                <ThemeIcon name={iconName} size={17} /> {title}
+                              </strong>
                               <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
                             </section>
                             <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
@@ -548,8 +563,10 @@ export default function DestinyScreen({ isClassic = false }) {
                           </section>
                         );
                       })}
-                      <button onClick={() => downloadPdf('/api/v1/matrix/download-pdf', { date: formData.date, gender: formData.gender, package_id: matrixPkg === 'base' ? 1 : matrixPkg === 'material' ? 2 : 3 }, getPdfCost('matrix', 55), 'Матрица Судьбы (PDF)')} style={{ ...goldBtn, marginTop: '6px' }}>
-                        📜 Скачать Манускрипт Матрицы (PDF) • {getPdfCost('matrix', 55)} 💎
+                      <button onClick={() => downloadPdf('/api/v1/matrix/download-pdf', { date: formData.date, gender: formData.gender, package_id: matrixPkg === 'base' ? 1 : matrixPkg === 'material' ? 2 : 3 }, getPdfCost('matrix', 55), 'Матрица Судьбы (PDF)')} style={{ ...goldBtn, marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <ThemeIcon name="scroll" size={17} />
+                        <span>Манускрипт Матрицы (PDF) • {getPdfCost('matrix', 55)}</span>
+                        <ThemeIcon name="crystal" size={16} />
                         {renderDealBadge('matrix')}
                       </button>
 
@@ -562,18 +579,18 @@ export default function DestinyScreen({ isClassic = false }) {
 
                       
                   {activeTab === 'solar' && solarData && (
-                  
                     <section>
-                    <SolarWheelSvg year={solarYear} signs={solarSigns} />
-                      {renderChapterButton('s1', '☀️ Часть I. Главный Вектор Года', 'Главная тема года, твоя энергия и главные цели', true)}
-                      {renderChapterButton('s2', '🏛️ Часть II. Любовь, Карьера и Деньги', 'События в отношениях, делах и финансах', false)}
-                       {renderChapterButton('s3', '🕯️ Часть III. 12 Сакральных Дней', 'Календарь 12 дней после дня рождения и гармония души', false)}
+                      <SolarWheelSvg year={solarYear} signs={solarSigns} />
+                      {renderChapterButton('s1', 'sun', 'Часть I. Главный Вектор Года', 'Главная тема года, твоя энергия и главные цели', true)}
+                      {renderChapterButton('s2', 'temple', 'Часть II. Любовь, Карьера и Деньги', 'События в отношениях, делах и финансах', false)}
+                      {renderChapterButton('s3', 'candle', 'Часть III. 12 Сакральных Дней', 'Календарь 12 дней после дня рождения и гармония души', false)}
 
-                      <button onClick={() => downloadPdf('/api/v1/solar/download-pdf', { date: formData.date, time: formData.time, gender: formData.gender, lat: Number(formData.lat), lon: Number(formData.lon), tz_offset: 3, year: new Date().getFullYear() }, getPdfCost('solar', 70), 'Персональный Соляр на год')} style={{ ...goldBtn, marginTop: '6px' }}>
-                        ☀️ Скачать Солярный Манускрипт (PDF) • {getPdfCost('solar', 70)} 💎
+                      <button onClick={() => downloadPdf('/api/v1/solar/download-pdf', { date: formData.date, time: formData.time, gender: formData.gender, lat: Number(formData.lat), lon: Number(formData.lon), tz_offset: 3, year: new Date().getFullYear() }, getPdfCost('solar', 70), 'Персональный Соляр на год')} style={{ ...goldBtn, marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <ThemeIcon name="sun" size={17} />
+                        <span>Солярный Манускрипт (PDF) • {getPdfCost('solar', 70)}</span>
+                        <ThemeIcon name="crystal" size={16} />
                         {renderDealBadge('solar')}
                       </button>
-
                     </section>
                   )}
 
@@ -598,7 +615,6 @@ export default function DestinyScreen({ isClassic = false }) {
                         <span style={{ color: '#34d399' }}>🪐 Транзит — Погода неба</span>
                         <span style={{ color: '#ffe066' }}>— Гармония</span>
                         <span style={{ color: '#f87171' }}>- - Вызов</span>
-
                       </section>
 
                       {transitEvents.map((ev, i) => {
@@ -608,8 +624,7 @@ export default function DestinyScreen({ isClassic = false }) {
                           <section
                             key={i}
                             onClick={() => {
-                              const openTr = () => setModalScroll({ title: `⚡ ${ev.planet} ➔ ${ev.target || 'Небо'}`, text: ev.text });
-                              
+                              const openTr = () => setModalScroll({ title: `${ev.planet} ➔ ${ev.target || 'Небо'}`, text: ev.text });
                               if (isFree) openTr();
                               else unlockWithAd(trKey, openTr);
                             }}
@@ -625,8 +640,8 @@ export default function DestinyScreen({ isClassic = false }) {
                             }}
                           >
                             <section>
-                              <strong style={{ color: '#ffe066', fontSize: '13.5px', display: 'block' }}>
-                                ⚡ {ev.planet} ➔ {ev.target || 'Небо'}
+                              <strong style={{ color: '#ffe066', fontSize: '13.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                <ThemeIcon name="fire" size={16} /> {ev.planet} ➔ {ev.target || 'Небо'}
                               </strong>
                               <span style={{ fontSize: '11.5px', color: '#cbd5e1', display: 'block', marginTop: '2px' }}>
                                 {TRANSIT_HINTS[ev.planet] || 'Влияние текущей планеты на вашу сферу жизни'}
@@ -642,16 +657,21 @@ export default function DestinyScreen({ isClassic = false }) {
                                 border: isFree ? '1px solid #34d399' : '1px solid #a78bfa',
                                 color: isFree ? '#34d399' : '#e9d5ff',
                                 background: 'rgba(0,0,0,0.35)',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
                               }}
                             >
-                              {isFree ? '📜 Читать' : '🎬 За рекламу'}
+                              {isFree ? <><ThemeIcon name="scroll" size={13} /> Читать</> : '🎬 За рекламу'}
                             </span>
                           </section>
                         );
                       })}
 
                       <section style={{ ...glassCard, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 12px', marginTop: '4px', marginBottom: '10px' }}>
-                        <span style={{ fontSize: '12.5px', color: '#cbd5e1' }}>📅 Год для PDF-Планера:</span>
+                        <span style={{ fontSize: '12.5px', color: '#cbd5e1', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <ThemeIcon name="calendar" size={16} /> Год PDF-Планера:
+                        </span>
                         <div style={{ minWidth: '175px' }}>
                           <MagicSelect
                             value={transitPdfYear}
@@ -662,7 +682,6 @@ export default function DestinyScreen({ isClassic = false }) {
                             ]}
                           />
                         </div>
-
                       </section>
 
                       <button
@@ -674,23 +693,24 @@ export default function DestinyScreen({ isClassic = false }) {
                             `Годовой Астро-Планер (${transitPdfYear})`
                           )
                         }
-                        style={goldBtn}
+                        style={{ ...goldBtn, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}
                       >
-                        📅 Скачать Годовой Астро-Планер (PDF) • {getPdfCost('transit', 70)} 💎
+                        <ThemeIcon name="calendar" size={17} />
+                        <span>Годовой Астро-Планер (PDF) • {getPdfCost('transit', 70)}</span>
+                        <ThemeIcon name="crystal" size={16} />
                         {renderDealBadge('transit')}
                       </button>
-
                     </section>
                   )}
 
                   {activeTab === 'bazi' && (
                     <section>
-                    <BaziPillarsCard dateStr={formData.date} timeStr={formData.time} />
+                      <BaziPillarsCard dateStr={formData.date} timeStr={formData.time} />
                       {[
-                        ['base', '🧧 Часть I. Суть и Элемент Личности', 'Твоя базовая стихия и природный характер', true],
-                        ['assets', '💼 Часть II. Дела, Карьера и Ресурс', 'Вектор реализации, деньги и сильные качества', false],
-                        ['chronos', '⏳ Часть III. Столпы Удачи и Прогноз лет', 'Смена жизненных тактов и энергии года', false],
-                      ].map(([id, title, sub, isFree]) => {
+                        ['base', 'dragon', 'Часть I. Суть и Элемент Личности', 'Твоя базовая стихия и природный характер', true],
+                        ['assets', 'briefcase', 'Часть II. Дела, Карьера и Ресурс', 'Вектор реализации, деньги и сильные качества', false],
+                        ['chronos', 'hourglass', 'Часть III. Столпы Удачи и Прогноз лет', 'Смена жизненных тактов и энергии года', false],
+                      ].map(([id, iconName, title, sub, isFree]) => {
                         const open = isFree || Boolean(unlocked[`b_${id}`]);
                         return (
                           <section
@@ -699,9 +719,12 @@ export default function DestinyScreen({ isClassic = false }) {
                             style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                           >
                             <section>
-                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block', marginBottom: '3px' }}>{title}</strong>
+                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+                                <ThemeIcon name={iconName} size={17} /> {title}
+                              </strong>
                               <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
                             </section>
+
                             <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
                               {open ? 'ОТКРЫТО' : '🎬 За рекламу'}
                             </span>
@@ -712,13 +735,12 @@ export default function DestinyScreen({ isClassic = false }) {
                   )}
 
                   {activeTab === 'finance' && sacredData && (
-                  
                     <section>
-                    <FinanceSealSvg signs={sacredData.signs} />
+                      <FinanceSealSvg signs={sacredData.signs} />
                       {sacredData.signs && (
                         <section style={{ ...glassCard, marginBottom: '12px' }}>
-                          <strong style={{ fontSize: '13.5px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>
-                            💼 Твои денежные ключи в карте:
+                          <strong style={{ fontSize: '13.5px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                            <ThemeIcon name="briefcase" size={17} /> Твои денежные ключи в карте:
                           </strong>
                           <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '12px' }}>
                             <section style={{ padding: '8px 10px', borderRadius: '10px', background: 'rgba(255,224,102,0.08)', border: '1px solid rgba(255,224,102,0.25)' }}>
@@ -730,7 +752,7 @@ export default function DestinyScreen({ isClassic = false }) {
                               <strong style={{ color: '#e9d5ff' }}>Венера: {sacredData.signs.venus}</strong>
                             </section>
                             <section style={{ padding: '8px 10px', borderRadius: '10px', background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)', gridColumn: '1 / -1' }}>
-                              <span style={{ color: '#94a3b8', display: 'block', fontSize: '10.5px' }}>🪐 Стратегия и защита капитала</span>
+                              <span style={{ color: '#94a3b8', display: 'block', fontSize: '10.5px' }}>♄ Стратегия и защита капитала</span>
                               <strong style={{ color: '#6ee7b7' }}>Сатурн: {sacredData.signs.saturn}</strong>
                             </section>
                           </section>
@@ -738,10 +760,10 @@ export default function DestinyScreen({ isClassic = false }) {
                       )}
 
                       {[
-                        ['fin_1', '💼 Часть I. Природа Денежного Потока', 'Как именно к тебе приходят деньги и в чём твоя ценность', sacredData.teasers?.finance, true],
-                        ['fin_2', '🚀 Часть II. Денежные Ниши и Рост', 'В каких сферах и ролях раскрывается твой масштаб', sacredData.teasers?.finance_2, false],
-                        ['fin_3', '🪐 Часть III. Закон Сатурна и Защита', 'Как избежать финансовых потерь и укрепить капитал', sacredData.teasers?.finance_3, false],
-                      ].map(([key, title, sub, htmlBody, isFree]) => {
+                        ['fin_1', 'money_bag', 'Часть I. Природа Денежного Потока', 'Как именно к тебе приходят деньги и в чём твоя ценность', sacredData.teasers?.finance, true],
+                        ['fin_2', 'star', 'Часть II. Денежные Ниши и Рост', 'В каких сферах и ролях раскрывается твой масштаб', sacredData.teasers?.finance_2, false],
+                        ['fin_3', 'saturn', 'Часть III. Закон Сатурна и Защита', 'Как избежать финансовых потерь и укрепить капитал', sacredData.teasers?.finance_3, false],
+                      ].map(([key, iconName, title, sub, htmlBody, isFree]) => {
                         const open = isFree || Boolean(unlocked[key]);
                         return (
                           <section
@@ -754,7 +776,9 @@ export default function DestinyScreen({ isClassic = false }) {
                             style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                           >
                             <section>
-                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block', marginBottom: '3px' }}>{title}</strong>
+                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+                                <ThemeIcon name={iconName} size={17} /> {title}
+                              </strong>
                               <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
                             </section>
                             <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
@@ -764,23 +788,22 @@ export default function DestinyScreen({ isClassic = false }) {
                         );
                       })}
 
-                      <button onClick={() => downloadPdf('/api/v1/finance/download-pdf', { date: formData.date, time: formData.time, gender: formData.gender, lat: Number(formData.lat), lon: Number(formData.lon), tz_offset: 3 }, getPdfCost('finance', 85), 'Финансовый Код Капитала')} style={{ ...goldBtn, marginTop: '6px' }}>
-                        💼 Скачать Полный Финансовый Код (PDF) • {getPdfCost('finance', 85)} 💎
+                      <button onClick={() => downloadPdf('/api/v1/finance/download-pdf', { date: formData.date, time: formData.time, gender: formData.gender, lat: Number(formData.lat), lon: Number(formData.lon), tz_offset: 3 }, getPdfCost('finance', 85), 'Финансовый Код Капитала')} style={{ ...goldBtn, marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <ThemeIcon name="briefcase" size={17} />
+                        <span>Финансовый Код (PDF) • {getPdfCost('finance', 85)}</span>
+                        <ThemeIcon name="crystal" size={16} />
                         {renderDealBadge('finance')}
                       </button>
-
-
                     </section>
                   )}
-
-                  {activeTab === 'karma' && sacredData && (
                   
+                  {activeTab === 'karma' && sacredData && (
                     <section>
-                    <KarmaAxisSvg signs={sacredData.signs} />
+                      <KarmaAxisSvg signs={sacredData.signs} />
                       {sacredData.signs && (
                         <section style={{ ...glassCard, marginBottom: '12px' }}>
-                          <strong style={{ fontSize: '13.5px', color: '#ffe066', display: 'block', marginBottom: '8px' }}>
-                            🌀 Кармические точки твоей души:
+                          <strong style={{ fontSize: '13.5px', color: '#ffe066', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                            <ThemeIcon name="north_node_v2" size={17} /> Кармические точки твоей души:
                           </strong>
                           <section style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '8px', fontSize: '12px' }}>
                             <section style={{ padding: '8px 10px', borderRadius: '10px', background: 'rgba(255,224,102,0.08)', border: '1px solid rgba(255,224,102,0.28)' }}>
@@ -796,10 +819,10 @@ export default function DestinyScreen({ isClassic = false }) {
                       )}
 
                       {[
-                        ['kar_1', '🌀 Часть I. Багаж Прошлого (Кету)', 'Наработанный опыт души и твоя зона привычного комфорта', sacredData.teasers?.karma, true],
-                        ['kar_2', '☊ Часть II. Вектор Будущего (Раху)', 'Главная задача этого воплощения и куда идти для роста', sacredData.teasers?.karma_2, false],
-                        ['kar_3', '⚸ Часть III. Чёрная Луна (Лилит)', 'Твои скрытые искушения, страхи и как не попасть в ловушку', sacredData.teasers?.karma_3, false],
-                      ].map(([key, title, sub, htmlBody, isFree]) => {
+                        ['kar_1', 'compass', 'Часть I. Багаж Прошлого (Кету)', 'Наработанный опыт души и твоя зона привычного комфорта', sacredData.teasers?.karma, true],
+                        ['kar_2', 'north_node_v2', 'Часть II. Вектор Будущего (Раху)', 'Главная задача этого воплощения и куда идти для роста', sacredData.teasers?.karma_2, false],
+                        ['kar_3', 'moon', 'Часть III. Чёрная Луна (Лилит)', 'Твои скрытые искушения, страхи и как не попасть в ловушку', sacredData.teasers?.karma_3, false],
+                      ].map(([key, iconName, title, sub, htmlBody, isFree]) => {
                         const open = isFree || Boolean(unlocked[key]);
                         return (
                           <section
@@ -812,7 +835,9 @@ export default function DestinyScreen({ isClassic = false }) {
                             style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                           >
                             <section>
-                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block', marginBottom: '3px' }}>{title}</strong>
+                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+                                <ThemeIcon name={iconName} size={17} /> {title}
+                              </strong>
                               <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
                             </section>
                             <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
@@ -822,15 +847,16 @@ export default function DestinyScreen({ isClassic = false }) {
                         );
                       })}
 
-                      <button onClick={() => downloadPdf('/api/v1/karma/download-pdf', { date: formData.date, time: formData.time, gender: formData.gender, lat: Number(formData.lat), lon: Number(formData.lon), tz_offset: 3 }, getPdfCost('karma', 70), 'Кармический Паспорт Души')} style={{ ...goldBtn, marginTop: '6px' }}>
-                        🌀 Скачать Полный Кармический Паспорт (PDF) • {getPdfCost('karma', 70)} 💎
+                      <button onClick={() => downloadPdf('/api/v1/karma/download-pdf', { date: formData.date, time: formData.time, gender: formData.gender, lat: Number(formData.lat), lon: Number(formData.lon), tz_offset: 3 }, getPdfCost('karma', 70), 'Кармический Паспорт Души')} style={{ ...goldBtn, marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <ThemeIcon name="north_node_v2" size={17} />
+                        <span>Кармический Паспорт (PDF) • {getPdfCost('karma', 70)}</span>
+                        <ThemeIcon name="crystal" size={16} />
                         {renderDealBadge('karma')}
                       </button>
-
-
                     </section>
-                   
                   )}
+
+                  
                 </section>
               )}
             </section>

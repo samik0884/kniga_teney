@@ -280,9 +280,10 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
         }}
       >
         <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-          <ThemeIcon name="book" size={18} /> Раскрыть Книгу Теней
+          <ThemeIcon name="book_v2" size={19} /> Раскрыть Книгу Теней
         </span>
       </motion.button>
+
 
       <div className="bento-grid">
         {cards.map((card, index) => (

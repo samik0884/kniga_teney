@@ -37,14 +37,17 @@ function OracleVisual({ type, active, color = '#ffe066', step = 0 }) {
   }
   if (type === 'sand') {
     return (
-      <motion.svg viewBox="0 0 120 120" animate={active ? { scale: [1, 1.1, 1] } : {}} style={{ width: '115px', height: '115px', display: 'block', margin: '2px auto 8px', filter: 'drop-shadow(0 0 14px rgba(255,224,102,0.45))' }}>
-        <path d="M32 18 H88 L64 60 L88 102 H32 L56 60 Z" fill="rgba(255,224,102,0.08)" stroke="#ffe066" strokeWidth="2.2" />
-        <polygon points="44,32 76,32 60,56" fill="rgba(251,191,36,0.55)" />
-        <polygon points="60,64 40,98 80,98" fill="rgba(251,191,36,0.75)" />
-        <line x1="60" y1="58" x2="60" y2="96" stroke="#fde047" strokeWidth="1.5" strokeDasharray="3 3" />
-      </motion.svg>
+      <motion.section
+        animate={active ? { scale: [1, 1.14, 0.96, 1], rotate: [0, 12, -12, 0] } : { y: [-3, 3, -3] }}
+        transition={{ duration: active ? 0.5 : 3.2, repeat: active ? 0 : Infinity, ease: 'easeInOut' }}
+        style={{ width: '110px', height: '110px', margin: '4px auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: 'drop-shadow(0 0 16px rgba(255,224,102,0.45))' }}
+      >
+        <ThemeIcon name="hourglass" size={88} />
+      </motion.section>
     );
   }
+  
+  
   return (
     <section style={{ width: '120px', height: '115px', margin: '2px auto 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', position: 'relative' }}>
       {[0, 1, 2].map((i) => (
@@ -63,8 +66,8 @@ import ManuscriptModal from '../components/ManuscriptModal';
 
 
 const CLASSIC_TILES = [
-  { id: 'taro', title: 'Таро', sub: 'Расклады Старших Арканов', iconName: 'tarot' },
-  { id: 'dream', title: 'Сонник', sub: 'Юнгианский толкователь снов', iconName: 'dream' },
+  { id: 'taro', title: 'Таро', sub: 'Расклады Старших Арканов', iconName: 'tarot_v2' },
+  { id: 'dream', title: 'Сонник', sub: 'Юнгианский толкователь снов', iconName: 'dream_v2' },
   { id: 'iching', title: 'Ицзин', sub: '6 бросков монет Книги Перемен', iconName: 'yinyang' },
   { id: 'runes', title: 'Руны', sub: 'Скандинавский Старший Футарк', iconName: 'runes' },
   { id: 'ramli', title: 'Рамли', sub: 'Арабская геомантия песка', iconName: 'hourglass' },
@@ -459,7 +462,8 @@ const modePill = (isActive) => ({
 
           {activeTab === 'dream' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '4px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="dream" size={20} /> Юнгианский Сонник</span></strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '4px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="dream_v2" size={20} /> Юнгианский Сонник</span></strong>
+
               <span style={{ fontSize: '11.5px', color: '#a78bfa', display: 'block', marginBottom: '10px' }}>
                 ✨ Бесплатных толкований сегодня: {Math.max(0, dreamQuota.limit - dreamQuota.used)} из {dreamQuota.limit}
               </span>
@@ -479,7 +483,7 @@ const modePill = (isActive) => ({
 
           {activeTab === 'taro' && (
             <section style={crystalGlass}>
-              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}>• <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="tarot" size={20} /> Карты Таро</span></strong>
+              <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '10px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><ThemeIcon name="tarot_v2" size={20} /> Карты Таро</span></strong>
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '10px' }}>
                 {[['single', '🔮 Карта дня', true], ['pair', '💞 На пару', false], ['triplet', '⏳ Триплет', false]].map(([m, lbl, isFree]) => {
                   const open = isFree || Boolean(unlocked[`taro_${m}`]);
@@ -890,17 +894,36 @@ const modePill = (isActive) => ({
       {sealModal && sealInfo && (
         <section onClick={() => setSealModal(false)} style={{ position: 'fixed', inset: 0, zIndex: 120, background: 'rgba(6, 5, 14, 0.78)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '18px' }}>
           <motion.section initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} onClick={(e) => e.stopPropagation()} style={{ ...crystalGlass, width: '100%', maxWidth: '340px', background: 'rgba(22, 18, 38, 0.96)', border: '1.5px solid rgba(255, 224, 102, 0.65)', textAlign: 'center', padding: '22px 18px' }}>
-            <strong style={{ fontSize: '15.5px', color: titleColor, letterSpacing: '0.8px', display: 'block', marginBottom: '10px' }}>✦ ЗНАМЕНИЕ ХРАНИТЕЛЯ ✦</strong>
-            <p style={{ fontSize: '14px', color: '#fff', fontWeight: 700, margin: '0 0 12px' }}>🔒 {activeTab === 'runes' ? 'Руны' : activeTab === 'iching' ? 'Монеты' : activeTab === 'ramli' ? 'Пески' : 'Карты'} не любят суеты.</p>
+            <strong style={{ fontSize: '15.5px', color: titleColor, letterSpacing: '0.8px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '10px' }}>
+              <ThemeIcon name="star" size={16} /> ЗНАМЕНИЕ ХРАНИТЕЛЯ <ThemeIcon name="star" size={16} />
+            </strong>
+            <p style={{ fontSize: '14px', color: '#fff', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+              <ThemeIcon name="lock" size={18} />
+              <span>{activeTab === 'runes' ? 'Руны' : activeTab === 'iching' ? 'Монеты' : activeTab === 'ramli' ? 'Пески' : 'Карты'} не любят суеты.</span>
+            </p>
             <p style={{ fontSize: '13px', color: '#e2e8f0', lineHeight: 1.5, margin: '0 0 16px' }}>
               Печать Хранителя держится ещё <strong style={{ color: titleColor }}>{fmtSec(sealInfo.left_sec)}</strong>.<br />
-              {sealInfo.can_unlock ? 'Вы можете снять её досрочно за 2 💎.' : <>Досрочное снятие за 2 💎 откроется через <strong style={{ color: titleColor }}>{fmtSec(sealInfo.unlock_in_sec)}</strong>.</>}
+              {sealInfo.can_unlock ? (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  Вы можете снять её досрочно за 2 <ThemeIcon name="crystal" size={14} />.
+                </span>
+              ) : (
+                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px', flexWrap: 'wrap' }}>
+                  Досрочное снятие за 2 <ThemeIcon name="crystal" size={14} /> откроется через <strong style={{ color: titleColor }}>{fmtSec(sealInfo.unlock_in_sec)}</strong>.
+                </span>
+              )}
             </p>
             <section style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {sealInfo.can_unlock && (
-                <button type="button" onClick={() => { setSealModal(false); unlockSealForCrystals(); }} style={goldBtn}>💎 Снять печать за 2 💎</button>
+                <button type="button" onClick={() => { setSealModal(false); unlockSealForCrystals(); }} style={{ ...goldBtn, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                  <ThemeIcon name="crystal" size={16} />
+                  <span>Снять печать за 2</span>
+                  <ThemeIcon name="crystal" size={16} />
+                </button>
               )}
-              <button type="button" onClick={() => setSealModal(false)} style={{ ...goldBtn, background: 'rgba(255,224,102,0.16)' }}>✦ Принять</button>
+              <button type="button" onClick={() => setSealModal(false)} style={{ ...goldBtn, background: 'rgba(255,224,102,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                <ThemeIcon name="star" size={15} /> Принять
+              </button>
             </section>
           </motion.section>
         </section>

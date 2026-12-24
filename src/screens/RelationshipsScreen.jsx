@@ -379,14 +379,16 @@ export default function RelationshipsScreen({ onBack }) {
                         <section
                           key={i}
                           onClick={() => {
-                            const openSyn = () => setModalScroll({ title: `💞 ${ev.planet} ➔ ${ev.target}`, text: ev.text });
+                            const openSyn = () => setModalScroll({ title: `${ev.planet} ➔ ${ev.target}`, text: ev.text });
                             if (isFree) openSyn();
                             else unlockWithAd(synKey, openSyn);
                           }}
                           style={{ ...crystalGlass, marginBottom: '8px', cursor: 'pointer', borderColor: isFree ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}
                         >
                           <section>
-                            <strong style={{ color: '#ffe066', fontSize: '13.5px', display: 'block' }}>⚡ {ev.planet} ➔ {ev.target}</strong>
+                            <strong style={{ color: '#ffe066', fontSize: '13.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                              <ThemeIcon name="heart" size={16} /> {ev.planet} ➔ {ev.target}
+                            </strong>
                             <span style={{ fontSize: '11.5px', color: '#cbd5e1', display: 'block', marginTop: '2px' }}>{getSynastryHint(ev.planet, ev.target)}</span>
                           </section>
                           <span style={{ padding: '4px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: isFree ? '1px solid #34d399' : '1px solid #a78bfa', color: isFree ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
@@ -410,11 +412,14 @@ export default function RelationshipsScreen({ onBack }) {
                         venus_sign_2: (synastryData.partner2?.venus || 'sagittarius').toLowerCase(),
                         mercury_sign_2: (synastryData.partner2?.mercury || 'capricorn').toLowerCase(),
                       }, getPdfCost('synastry', 75), 'Книга Совместимости (Синастрия)')}
-                      style={{ ...goldBtn, marginTop: '6px' }}
+                      style={{ ...goldBtn, marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}
                     >
-                      💞 Скачать Книгу Совместимости (PDF) • {getPdfCost('synastry', 75)} 💎
+                      <ThemeIcon name="heart" size={17} />
+                      <span>Книга Совместимости (PDF) • {getPdfCost('synastry', 75)}</span>
+                      <ThemeIcon name="crystal" size={16} />
                       {renderDealBadge('synastry')}
                     </button>
+
 
                   </section>
                 )}
@@ -477,10 +482,10 @@ export default function RelationshipsScreen({ onBack }) {
                     )}
 
                     {[
-                      ['kids_1', '🌟 Часть I. Природа и Таланты Ребёнка', 'Врождённые способности, характер и искры интереса', kidsData.teasers?.kids, true],
-                      ['kids_2', '🚀 Часть II. Интеллект и Ключ к Обучению', 'Как ребёнок мыслит, усваивает знания и общается', kidsData.teasers?.kids_2 || kidsData.teasers?.kids, false],
-                      ['kids_3', '🧸 Часть III. Душевный Мир и Поддержка', 'Что даёт ребёнку чувство безопасности и любви в семье', kidsData.teasers?.kids_3 || kidsData.teasers?.kids, false],
-                    ].map(([key, title, sub, htmlBody, isFree]) => {
+                      ['kids_1', 'star', 'Часть I. Природа и Таланты Ребёнка', 'Врождённые способности, характер и искры интереса', kidsData.teasers?.kids, true],
+                      ['kids_2', 'compass', 'Часть II. Интеллект и Ключ к Обучению', 'Как ребёнок мыслит, усваивает знания и общается', kidsData.teasers?.kids_2 || kidsData.teasers?.kids, false],
+                      ['kids_3', 'heart', 'Часть III. Душевный Мир и Поддержка', 'Что даёт ребёнку чувство безопасности и любви в семье', kidsData.teasers?.kids_3 || kidsData.teasers?.kids, false],
+                    ].map(([key, iconName, title, sub, htmlBody, isFree]) => {
                       const open = isFree || Boolean(unlocked[key]);
                       return (
                         <section
@@ -493,7 +498,9 @@ export default function RelationshipsScreen({ onBack }) {
                           style={{ ...crystalGlass, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                         >
                           <section>
-                            <strong style={{ color: '#ffe066', fontSize: '14px', display: 'block', marginBottom: '3px' }}>{title}</strong>
+                            <strong style={{ color: '#ffe066', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+                              <ThemeIcon name={iconName} size={17} /> {title}
+                            </strong>
                             <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
                           </section>
                           <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
@@ -508,11 +515,14 @@ export default function RelationshipsScreen({ onBack }) {
                         date: kid.date, time: kid.time, gender: kid.gender === 'male' ? 'man' : 'woman',
                         lat: Number(kid.lat) || 55.7558, lon: Number(kid.lon) || 37.6173, tz_offset: 3,
                       }, getPdfCost('kids', 55), 'Детский Астро-Путеводитель')}
-                      style={{ ...goldBtn, marginTop: '6px' }}
+                      style={{ ...goldBtn, marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}
                     >
-                      🧸 Скачать Детский Астро-Путеводитель (PDF) • {getPdfCost('kids', 55)} 💎
+                      <ThemeIcon name="star" size={17} />
+                      <span>Детский Астро-Путеводитель (PDF) • {getPdfCost('kids', 55)}</span>
+                      <ThemeIcon name="crystal" size={16} />
                       {renderDealBadge('kids')}
                     </button>
+
 
                   </section>
                 )}
