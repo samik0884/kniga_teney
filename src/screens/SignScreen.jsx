@@ -572,6 +572,17 @@ const modePill = (isActive) => ({
                   );
                 })}
               </section>
+              <div style={{ marginBottom: '10px' }}>
+                <MagicSelect
+                  value={gender}
+                  onChange={setGender}
+                  options={[
+                    { value: 'woman', label: 'Женщина', icon: 'moon' },
+                    { value: 'man', label: 'Мужчина', icon: 'sun' },
+                  ]}
+                />
+              </div>
+              
               <section style={{ background: 'radial-gradient(circle, #1a152b 0%, #090710 100%)', border: '1px solid rgba(226, 194, 117, 0.2)', borderRadius: '16px', boxShadow: 'inset 0 0 15px rgba(0,0,0,0.6)', padding: '14px 12px', marginBottom: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', overflow: 'visible' }}>
                 <section style={{ display: 'flex', justifyContent: 'center', gap: '20px', height: '60px', alignItems: 'center', perspective: '900px' }}>
                   {lastCoins.map((side, c) => (
@@ -640,6 +651,17 @@ const modePill = (isActive) => ({
                   );
                 })}
               </section>
+              <div style={{ marginBottom: '10px' }}>
+                <MagicSelect
+                  value={gender}
+                  onChange={setGender}
+                  options={[
+                    { value: 'woman', label: 'Женщина', icon: 'moon' },
+                    { value: 'man', label: 'Мужчина', icon: 'sun' },
+                  ]}
+                />
+              </div>
+              
               <OracleVisual type="sand" active={sandBurst} />
               {ramliClicks.length < 16 ? (
                 <button type="button" onClick={touchRamliMother} style={{ ...goldBtn, marginBottom: '10px' }}>✨ Коснуться песка [{Math.floor(ramliClicks.length / 4)} / 4]</button>
