@@ -80,7 +80,41 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
   const [orderOpen, setOrderOpen] = useState(false);
   const [orderSent, setOrderSent] = useState(false);
   const [orderBusy, setOrderBusy] = useState(false);
+  const [myActiveOrder, setMyActiveOrder] = useState(null);
+  const [orderError, setOrderError] = useState('');
   const [hasPartner, setHasPartner] = useState(false);
+
+  const openClientOrderModal = async () => {
+    setOrderSent(false);
+    setOrderError('');
+    setOrderOpen(true);
+    if (!userId) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/custom-reading/my-active`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: userId }),
+      }).then((r) => r.json());
+      setMyActiveOrder(res?.item || null);
+    } catch (e) {
+      setMyActiveOrder(null);
+    }
+  };
+
+  const cancelMyOrder = async () => {
+    if (!myActiveOrder) return;
+    setOrderBusy(true);
+    try {
+      await fetch(`${API_BASE}/api/v1/custom-reading/cancel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: userId, reading_id: myActiveOrder.id }),
+      });
+      setMyActiveOrder(null);
+    } finally {
+      setOrderBusy(false);
+    }
+  };
   const [orderForm, setOrderForm] = useState({
     name: savedProfile.name || tgUser.first_name || '',
     date: savedProfile.date || '',
@@ -109,8 +143,9 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
   const submitCustomOrder = async () => {
     if (!orderForm.question.trim() || !orderForm.date) return;
     setOrderBusy(true);
+    setOrderError('');
     try {
-      await fetch(`${API_BASE}/api/v1/custom-reading/submit`, {
+      const res = await fetch(`${API_BASE}/api/v1/custom-reading/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -119,10 +154,14 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
           ...orderForm,
           has_partner: hasPartner,
         }),
-      });
+      }).then((r) => r.json());
+      if (res?.status && res.status !== 'ok') {
+        setOrderError(res.message || 'Не удалось отправить заявку');
+        return;
+      }
       setOrderSent(true);
     } catch (e) {
-      console.error(e);
+      setOrderError('Ошибка соединения. Попробуй чуть позже.');
     } finally {
       setOrderBusy(false);
     }
@@ -450,10 +489,7 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
         }}
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.98 }}
-        onClick={() => {
-          setOrderSent(false);
-          setOrderOpen(true);
-        }}
+        onClick={openClientOrderModal}
       >
         <div>
           <strong style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '14.5px', color: isLight ? '#784f08' : '#ffe066', marginBottom: '3px' }}>
@@ -525,7 +561,32 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
               <span>Личный разбор от Хранителя</span>
             </strong>
 
-            {orderSent ? (
+            {myActiveOrder && !orderSent ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div style={{ padding: '12px', borderRadius: '12px', background: isLight ? 'rgba(245,196,81,0.18)' : 'rgba(255,224,102,0.09)', border: '1px solid rgba(226,194,117,0.35)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '6px' }}>
+                    <strong style={{ color: isLight ? '#8a5d0b' : '#ffe066' }}>Активная заявка #{myActiveOrder.id}</strong>
+                    <span style={{ color: myActiveOrder.status === 'invoiced' ? '#38bdf8' : '#34d399', fontWeight: 700 }}>
+                      {myActiveOrder.status === 'invoiced' ? `Счёт выставлен (${myActiveOrder.stars_price} ⭐)` : 'В работе у Хранителя'}
+                    </span>
+                  </div>
+                  <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.45 }}>«{myActiveOrder.question}»</p>
+                </div>
+                <p style={{ margin: 0, fontSize: '12px', opacity: 0.85, lineHeight: 1.45 }}>
+                  {myActiveOrder.status === 'invoiced'
+                    ? 'Разбор уже готов! Ссылка на оплату отправлена тебе в чат с ботом.'
+                    : 'Хранитель уже изучает твою карту. Если вопрос стал неактуален, ты можешь отменить заявку:'}
+                </p>
+                <button
+                  type="button"
+                  disabled={orderBusy}
+                  onClick={cancelMyOrder}
+                  style={{ width: '100%', padding: '10px', borderRadius: '11px', border: '1px solid rgba(248,113,113,0.55)', background: 'rgba(239,68,68,0.14)', color: '#f87171', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  {orderBusy ? 'Отменяю...' : 'Отменить заявку'}
+                </button>
+              </div>
+            ) : orderSent ? (
               <div style={{ textAlign: 'center', padding: '12px 4px' }}>
                 <ThemeIcon name="star" size={34} />
                 <strong style={{ display: 'block', fontSize: '16px', color: isLight ? '#8a5d0b' : '#ffe066', margin: '8px 0' }}>Заявка передана Хранителю!</strong>
@@ -619,6 +680,12 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
                   Разбор носит исключительно информационно-консультативный и развлекательный характер, не является руководством к действию, медицинской, финансовой или юридической рекомендацией. Все решения в своей жизни ты принимаешь самостоятельно. Нажимая «Отправить заявку Хранителю», ты соглашаешься с этими условиями.
                 </p>
 
+                {orderError && (
+                  <p style={{ margin: 0, padding: '8px 10px', borderRadius: '9px', background: 'rgba(239,68,68,0.14)', border: '1px solid rgba(248,113,113,0.4)', color: '#f87171', fontSize: '12px', textAlign: 'center' }}>
+                    {orderError}
+                  </p>
+                )}
+
                 <button
                   type="button"
                   disabled={orderBusy || !orderForm.question.trim() || !orderForm.date}
@@ -667,7 +734,10 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '4px' }}>
                         <strong style={{ color: '#ffe066' }}>#{r.id} • {r.name || 'Путник'} ({r.birth_date})</strong>
-                        <span style={{ color: r.status === 'paid' ? '#34d399' : r.status === 'invoiced' ? '#38bdf8' : '#fbbf24', fontWeight: 700 }}>{r.status}</span>
+                        <span style={{ color: ['paid', 'test_paid'].includes(r.status) ? '#34d399' : r.status === 'invoiced' ? '#38bdf8' : ['declined', 'cancelled'].includes(r.status) ? '#f87171' : '#fbbf24', fontWeight: 700 }}>
+                          {{ new: 'Новая', invoiced: 'Ждёт оплаты', paid: 'Оплачена', test_paid: 'Тест-выдача', declined: 'Отказ', cancelled: 'Отменена' }[r.status] || r.status}
+                        </span>
+
                       </div>
                       <p style={{ margin: 0, fontSize: '12.5px', color: '#e2e8f0', lineHeight: 1.4 }}>{r.question}</p>
                     </div>
