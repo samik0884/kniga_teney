@@ -389,8 +389,10 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
     setRamliClicks([]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (id === 'tea' && !teaRecipe) loadTeaRecipe('luck', false);
-    if (id === 'taro') checkSealNow('taro_single', '/api/v1/taro/draw', { mode: 'single', gender }, '📜 Пророчество Арканов Таро');
-    if (id === 'runes') checkSealNow('runes_express', '/api/v1/runes/draw', { mode: 'express', gender }, '📜 Пророчество Рун Футарка');
+    if (id === 'taro') checkSealNow('taro_single', '/api/v1/taro/draw', { mode: 'single', gender, style: localStorage.getItem('oracle_style') || 'practical' }, '📜 Пророчество Арканов Таро');
+
+    if (id === 'runes') checkSealNow('runes_express', '/api/v1/runes/draw', { mode: 'express', gender, style: localStorage.getItem('oracle_style') || 'practical' }, '📜 Пророчество Рун Футарка');
+
     if (id === 'iching') checkSealNow('iching_daily', '/api/v1/iching/draw', { casts: [], spread_type: 'daily', gender }, '☯️ Манускрипт Книги Перемен');
     if (id === 'ramli') checkSealNow('ramli_daily', '/api/v1/ramli/draw', { clicks: [], spread_type: 'daily', gender }, '⏳ Свиток Песков Рамли');
 
@@ -489,7 +491,7 @@ const modePill = (isActive) => ({
                   const open = isFree || Boolean(unlocked[`taro_${m}`]);
                   return (
                     <button key={m} type="button" style={modePill(taroMode === m)} onClick={() => {
-  const apply = () => { setTaroMode(m); checkSealNow(`taro_${m}`, '/api/v1/taro/draw', { mode: m, gender }, '📜 Пророчество Арканов Таро'); };
+  const apply = () => { setTaroMode(m); checkSealNow(`taro_${m}`, '/api/v1/taro/draw', { mode: m, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '📜 Пророчество Арканов Таро'); };
   if (open) apply(); else unlockWithAd(`taro_${m}`, apply);
 }}
                     >
@@ -511,7 +513,7 @@ const modePill = (isActive) => ({
               </div>
 
 
-              <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/taro/draw', { mode: taroMode, gender }, '📜 Пророчество Арканов Таро', `taro_${taroMode}`)} style={goldBtn}>
+              <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/taro/draw', { mode: taroMode, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '📜 Пророчество Арканов Таро', `taro_${taroMode}`)} style={goldBtn}>
                 {loading ? '✨ Тасую колоду...' : '✧ Перемешать Колоду Арканов ✧'}
               </button>
             </section>
@@ -536,7 +538,8 @@ const modePill = (isActive) => ({
                   const open = isFree || Boolean(unlocked[`rune_${m}`]);
                   return (
                     <button key={m} type="button" style={modePill(runeMode === m)} onClick={() => {
-  const apply = () => { setRuneMode(m); checkSealNow(`runes_${m}`, '/api/v1/runes/draw', { mode: m, gender }, '📜 Пророчество Рун Футарка'); };
+  const apply = () => { setRuneMode(m); checkSealNow(`runes_${m}`, '/api/v1/runes/draw', { mode: m, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '📜 Пророчество Рун Футарка'); };
+
   if (open) apply(); else unlockWithAd(`rune_${m}`, apply);}}>
                       <span style={{ display: 'block' }}>{lbl}</span>
                       <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : '🎬 Реклама'}</span>
@@ -544,7 +547,8 @@ const modePill = (isActive) => ({
                   );
                 })}
               </section>
-              <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/runes/draw', { mode: runeMode, gender }, '📜 Пророчество Рун Футарка', `runes_${runeMode}`)} style={goldBtn}>
+              <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/runes/draw', { mode: runeMode, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '📜 Пророчество Рун Футарка', `runes_${runeMode}`)} style={goldBtn}>
+
                 {loading ? '✨ Черчу руны...' : '✧ Начертить Руны Старшего Футарка ✧'}
               </button>
             </section>
@@ -720,7 +724,8 @@ const modePill = (isActive) => ({
                 />
               </div>
               )}
-              <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/astrology/stones', { level: stoneLevel, sign: stoneSign, gender, goal: stoneGoal, date: stoneBirth.date, time: stoneBirth.time, lat: Number(stoneBirth.lat) || 55.7558, lon: Number(stoneBirth.lon) || 37.6173 }, '💎 Манускрипт Литотерапии')} style={goldBtn}>
+              <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/astrology/stones', { level: stoneLevel, sign: stoneSign, gender, goal: stoneGoal, date: stoneBirth.date, time: stoneBirth.time, lat: Number(stoneBirth.lat) || 55.7558, lon: Number(stoneBirth.lon) || 37.6173, style: localStorage.getItem('oracle_style') || 'practical' }, '💎 Манускрипт Литотерапии')}
+ style={goldBtn}>
                 {loading ? '✨ Настраиваю кристаллы...' : '✧ Пробудить Талисман ✧'}
               </button>
             </section>
