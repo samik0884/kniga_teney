@@ -615,7 +615,7 @@ const modePill = (isActive) => ({
                     Знамение Зафиксировано ✨
                   </motion.section>
                 ) : (
-                  <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/iching/draw', { casts: ichingCasts, spread_type: spreadType, gender }, '☯️ Манускрипт Книги Перемен', `iching_${spreadType}`)} style={goldBtn}>
+                  <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/iching/draw', { casts: ichingCasts, spread_type: spreadType, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '☯️ Манускрипт Книги Перемен', `iching_${spreadType}`)} style={goldBtn}>
                     {loading ? '✨ Читаю гексаграмму...' : '✧ Расшифровать Манускрипт Перемен ✧'}
                   </button>
                 )}
@@ -641,7 +641,7 @@ const modePill = (isActive) => ({
                   const open = isFree || Boolean(unlocked[`ramli_${sp}`]);
                   return (
                     <button key={sp} type="button" style={modePill(spreadType === sp)} onClick={() => {
-  const apply = () => { setSpreadType(sp); setRamliClicks([]); checkSealNow(`ramli_${sp}`, '/api/v1/ramli/draw', { clicks: [], spread_type: sp, gender }, '⏳ Свиток Песков Рамли'); };
+  const apply = () => { setSpreadType(sp); setRamliClicks([]); checkSealNow(`ramli_${sp}`, '/api/v1/ramli/draw', { clicks: [], spread_type: sp, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '⏳ Свиток Песков Рамли'); };
   if (open) apply(); else unlockWithAd(`ramli_${sp}`, apply);
 }}
 >
@@ -666,7 +666,7 @@ const modePill = (isActive) => ({
               {ramliClicks.length < 16 ? (
                 <button type="button" onClick={touchRamliMother} style={{ ...goldBtn, marginBottom: '10px' }}>✨ Коснуться песка [{Math.floor(ramliClicks.length / 4)} / 4]</button>
               ) : (
-                <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/ramli/draw', { clicks: ramliClicks, spread_type: spreadType, gender }, '⏳ Свиток Песков Рамли', `ramli_${spreadType}`)} style={{ ...goldBtn, marginBottom: '10px' }}>
+                <button type="button" disabled={loading} onClick={() => askOracle('/api/v1/ramli/draw', { clicks: ramliClicks, spread_type: spreadType, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '⏳ Свиток Песков Рамли', `ramli_${spreadType}`)} style={{ ...goldBtn, marginBottom: '10px' }}>
                   {loading ? '✨ Читаю знаки песка...' : '✧ Расшифровать Свиток Песков ✧'}
                 </button>
               )}
