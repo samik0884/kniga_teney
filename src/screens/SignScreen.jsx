@@ -834,18 +834,52 @@ const modePill = (isActive) => ({
               </div>
 
               <OracleVisual type="tea" active={teaSec > 0} />
-              {teaRecipe && (
-                <section>
-                  <strong style={{ color: '#34d399', fontSize: '14.5px', display: 'block', marginBottom: '6px' }}>🌿 {teaRecipe.title}</strong>
-                  <p style={{ margin: '0 0 5px', fontSize: '12.5px' }}>🍂 <strong>Основа:</strong> {teaRecipe.base}</p>
-                  <p style={{ margin: '0 0 8px', fontSize: '12.5px' }}>✨ <strong>Специи:</strong> {teaRecipe.spice}</p>
-                  <p style={{ margin: '0 0 10px', padding: '8px 10px', borderRadius: '10px', background: 'rgba(13,10,22,0.7)', borderLeft: '3px solid #10b981', fontSize: '12px', color: '#cbd5e1' }}>{teaRecipe.ritual}</p>
-                  <section style={{ display: 'flex', gap: '8px' }}>
-                    <button type="button" onClick={() => setTeaSec((s) => (s > 0 ? 0 : 180))} style={{ ...goldBtn, flex: 2 }}>{teaSec > 0 ? `♨️ ${Math.floor(teaSec / 60)}:${String(teaSec % 60).padStart(2, '0')}` : '⏳ Таймер (3 мин.)'}</button>
-                    <button type="button" onClick={() => loadTeaRecipe(teaMood, true)} style={{ ...field, flex: 1, cursor: 'pointer', fontWeight: 700 }}>🎲 Ещё</button>
+              {teaRecipe && (() => {
+                const elBadge = {
+                  fire: ['Огонь • Драйв', 'fire'],
+                  water: ['Вода • Интуиция', 'moon'],
+                  earth: ['Земля • Опора', 'tree'],
+                  air: ['Воздух • Ясность', 'star'],
+                  all: ['Гармония Стихий', 'lotus'],
+                }[teaRecipe.element || 'all'] || ['Гармония Стихий', 'lotus'];
+
+                return (
+                  <section>
+                    <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
+                      <strong style={{ color: '#34d399', fontSize: '15px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <ThemeIcon name="tea" size={18} />
+                        <span>{teaRecipe.title}</span>
+                      </strong>
+                      <span style={{ fontSize: '11px', fontWeight: 700, color: titleColor, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: '99px', padding: '3px 9px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <ThemeIcon name={elBadge[1]} size={13} /> {elBadge[0]}
+                      </span>
+                    </section>
+
+                    <section style={{ padding: '10px 12px', borderRadius: '12px', background: 'rgba(13,10,22,0.58)', border: '1px solid rgba(52,211,153,0.2)', marginBottom: '8px' }}>
+                      <p style={{ margin: '0 0 6px', fontSize: '13px', lineHeight: 1.45 }}><strong style={{ color: '#6ee7b7' }}>Основа:</strong> {teaRecipe.base}</p>
+                      <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.45 }}><strong style={{ color: '#fde68a' }}>Специи и травы:</strong> {teaRecipe.spice}</p>
+                    </section>
+
+                    <section style={{ margin: '0 0 12px', padding: '10px 12px', borderRadius: '12px', background: 'rgba(13,10,22,0.75)', borderLeft: '3px solid #10b981' }}>
+                      <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#34d399', display: 'inline-flex', alignItems: 'center', gap: '5px', marginBottom: '4px' }}>
+                        <ThemeIcon name="lotus" size={14} /> Ритуал заваривания
+                      </span>
+                      <p style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.5, color: '#e2e8f0' }}>{teaRecipe.ritual}</p>
+                    </section>
+
+                    <section style={{ display: 'flex', gap: '8px' }}>
+                      <button type="button" onClick={() => setTeaSec((s) => (s > 0 ? 0 : 180))} style={{ ...goldBtn, flex: 2, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                        <ThemeIcon name="hourglass" size={16} />
+                        <span>{teaSec > 0 ? `Завариваем... ${Math.floor(teaSec / 60)}:${String(teaSec % 60).padStart(2, '0')}` : 'Таймер (3 мин.)'}</span>
+                      </button>
+                      <button type="button" onClick={() => loadTeaRecipe(teaMood, true)} style={{ ...field, flex: 1, cursor: 'pointer', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
+                        <ThemeIcon name="crystal" size={15} />
+                        <span>Другой</span>
+                      </button>
+                    </section>
                   </section>
-                </section>
-              )}
+                );
+              })()}
             </section>
           )}
 
