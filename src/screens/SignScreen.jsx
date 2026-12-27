@@ -76,6 +76,8 @@ const CLASSIC_TILES = [
   { id: 'mantra', title: 'Мантра и Дыхание', sub: 'Сакральная вибрация и ритм 4-4-4-4', iconName: 'lotus' },
   { id: 'ball', title: 'Магический шар', sub: 'Мгновенный ответ на вопрос', iconName: 'ball' },
   { id: 'tea', title: 'Чайный алхимик', sub: 'Рецепт напитка, трав и специй', iconName: 'tea' },
+  { id: 'rituals', title: 'Домашние ритуалы', sub: 'Карточки-практики на каждый день', iconName: 'amulet' },
+
 ];
 
 const MANTRAS = [
@@ -171,6 +173,10 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
   const [teaMood, setTeaMood] = useState('luck');
   const [teaRecipe, setTeaRecipe] = useState(null);
   const [teaSec, setTeaSec] = useState(0);
+  const [ritualCats, setRitualCats] = useState([]);
+  const [activeRitualCat, setActiveRitualCat] = useState(null);
+  const [zoomRitualImg, setZoomRitualImg] = useState(null);
+
 
   const [ballQ, setBallQ] = useState('');
   const [ballAns, setBallAns] = useState('');
@@ -395,6 +401,14 @@ const titleColor = isLight ? '#8a5d0b' : isDarkGold ? '#ffe066' : '#7dd3fc';
 
     if (id === 'iching') checkSealNow('iching_daily', '/api/v1/iching/draw', { casts: [], spread_type: 'daily', gender }, '☯️ Манускрипт Книги Перемен');
     if (id === 'ramli') checkSealNow('ramli_daily', '/api/v1/ramli/draw', { clicks: [], spread_type: 'daily', gender }, '⏳ Свиток Песков Рамли');
+    if (id === 'rituals') {
+      setActiveRitualCat(null);
+      setZoomRitualImg(null);
+      fetch(`${API_BASE}/api/v1/oracle/rituals`).then((r) => r.json()).then((d) => {
+        if (d?.categories) setRitualCats(d.categories);
+      }).catch(() => {});
+    }
+
 
   };
 
@@ -883,6 +897,101 @@ const modePill = (isActive) => ({
             </section>
           )}
 
+
+          {activeTab === 'rituals' && (
+            <section style={crystalGlass}>
+              {!activeRitualCat ? (
+                <section>
+                  <strong style={{ fontSize: '16px', color: titleColor, display: 'block', marginBottom: '4px' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+                      <ThemeIcon name="amulet" size={20} /> Домашние Ритуалы
+                    </span>
+                  </strong>
+                  <span style={{ fontSize: '11.5px', color: '#cbd5e1', display: 'block', marginBottom: '12px' }}>
+                    Выбери направление — внутри ждут готовые карточки с практиками
+                  </span>
+                  <section style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {ritualCats.map((cat) => (
+                      <motion.section
+                        key={cat.id}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => setActiveRitualCat(cat)}
+                        style={{
+                          padding: '12px 14px', borderRadius: '14px', cursor: 'pointer',
+                          background: 'rgba(13,10,22,0.68)', border: '1px solid rgba(255,224,102,0.22)',
+                          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: 700, color: '#fff' }}>
+                          <ThemeIcon name={cat.icon} size={22} />
+                          <span>{cat.title}</span>
+                        </span>
+                        <span style={{ fontSize: '11.5px', fontWeight: 700, color: titleColor, background: 'rgba(255,255,255,0.06)', padding: '3px 9px', borderRadius: '99px' }}>
+                          {cat.count} →
+                        </span>
+                      </motion.section>
+                    ))}
+                  </section>
+                </section>
+              ) : (
+                <section>
+                  <button
+                    type="button"
+                    onClick={() => setActiveRitualCat(null)}
+                    style={{ ...field, marginBottom: '10px', cursor: 'pointer', fontWeight: 700, color: titleColor, textAlign: 'left' }}
+                  >
+                    ← К списку тем ритуалов
+                  </button>
+                  <strong style={{ fontSize: '15.5px', color: titleColor, display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '4px' }}>
+                    <ThemeIcon name={activeRitualCat.icon} size={20} />
+                    <span>{activeRitualCat.title}</span>
+                  </strong>
+                  <span style={{ fontSize: '11.5px', color: '#cbd5e1', display: 'block', marginBottom: '12px' }}>
+                    Листай карточки свайпом • нажми на карточку, чтобы увеличить
+                  </span>
+
+                  {activeRitualCat.items.length === 0 ? (
+                    <p style={{ textAlign: 'center', color: '#94a3b8', fontSize: '13px', padding: '20px 0' }}>
+                      Новые карточки для этой темы скоро появятся ✨
+                    </p>
+                  ) : (
+                    <section
+                      style={{
+                        display: 'flex', gap: '12px', overflowX: 'auto', paddingBottom: '10px',
+                        scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch',
+                      }}
+                    >
+                      {activeRitualCat.items.map((relUrl, idx) => {
+                        const fullUrl = `${API_BASE}${relUrl}`;
+                        return (
+                          <motion.section
+                            key={relUrl}
+                            whileTap={{ scale: 0.97 }}
+                            onClick={() => setZoomRitualImg(fullUrl)}
+                            style={{
+                              flex: '0 0 76%', maxWidth: '270px', scrollSnapAlign: 'center',
+                              borderRadius: '16px', overflow: 'hidden', cursor: 'pointer',
+                              border: '1.5px solid rgba(255,224,102,0.45)',
+                              boxShadow: '0 10px 24px rgba(0,0,0,0.55)',
+                              background: 'rgba(13,10,22,0.8)', position: 'relative',
+                            }}
+                          >
+                            <img src={fullUrl} alt={`Ритуал ${idx + 1}`} style={{ width: '100%', display: 'block', aspectRatio: '9 / 16', objectFit: 'cover' }} />
+                            <span style={{ position: 'absolute', bottom: '8px', right: '8px', background: 'rgba(10,8,20,0.78)', color: '#ffe066', fontSize: '10.5px', fontWeight: 700, padding: '3px 8px', borderRadius: '99px', border: '1px solid rgba(255,224,102,0.35)' }}>
+                              🔍 Открыть
+                            </span>
+                          </motion.section>
+                        );
+                      })}
+                    </section>
+                  )}
+                </section>
+              )}
+            </section>
+          )}
+
+
+
           {error && <section style={{ ...crystalGlass, marginTop: '12px', borderColor: '#f87171', color: '#fecaca', textAlign: 'center' }}>{error}</section>}
 
           {result?.cards?.length > 0 && (
@@ -989,6 +1098,65 @@ const modePill = (isActive) => ({
           </motion.section>
         </section>
       )}
+
+
+      {zoomRitualImg && (
+        <section
+          onClick={() => setZoomRitualImg(null)}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 130, background: 'rgba(5, 4, 12, 0.92)',
+            backdropFilter: 'blur(8px)', display: 'flex', flexDirection: 'column',
+            alignItems: 'center', justifyContent: 'center', padding: '16px',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setZoomRitualImg(null)}
+            style={{
+              position: 'absolute', top: '16px', right: '16px', width: '38px', height: '38px',
+              borderRadius: '50%', border: '1.5px solid rgba(255,224,102,0.6)',
+              background: 'rgba(20,16,36,0.9)', color: '#ffe066', fontSize: '18px',
+              fontWeight: 700, cursor: 'pointer', zIndex: 135,
+            }}
+          >
+            ✕
+          </button>
+
+          <motion.section
+            initial={{ scale: 0.92, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            onClick={(e) => e.stopPropagation()}
+            style={{ width: '100%', maxWidth: '380px', maxHeight: '78vh', borderRadius: '18px', overflow: 'hidden', border: '1.5px solid rgba(255,224,102,0.55)', boxShadow: '0 20px 50px rgba(0,0,0,0.85)' }}
+          >
+            <img src={zoomRitualImg} alt="Карточка ритуала" style={{ width: '100%', maxHeight: '78vh', objectFit: 'contain', display: 'block', background: '#0b0816' }} />
+          </motion.section>
+
+          <button
+            type="button"
+            onClick={async (e) => {
+              e.stopPropagation();
+              try {
+                const resp = await fetch(zoomRitualImg);
+                const blob = await resp.blob();
+                const file = new File([blob], 'ritual_card.webp', { type: blob.type || 'image/webp' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  await navigator.share({ files: [file], title: 'Ритуал • Книга Теней и Звёзд', text: '✨ Сохрани себе этот ритуал из @yznaigoroskop_bot' });
+                  return;
+                }
+              } catch {}
+              const shareUrl = 'https://t.me' + '/share/url?url=' + encodeURIComponent(zoomRitualImg) + '&text=' + encodeURIComponent('✨ Делюсь карточкой ритуала из Книги Теней и Звёзд @yznaigoroskop_bot');
+              if (window.Telegram?.WebApp?.openTelegramLink) window.Telegram.WebApp.openTelegramLink(shareUrl);
+              else window.open(shareUrl, '_blank');
+            }}
+            style={{ ...goldBtn, maxWidth: '380px', marginTop: '12px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+          >
+            <ThemeIcon name="star" size={16} />
+            <span>Поделиться карточкой</span>
+          </button>
+        </section>
+      )}
+
+
 
 
       <ManuscriptModal isOpen={Boolean(modalScroll)} title={modalScroll?.title} html={modalScroll?.html} onClose={() => setModalScroll(null)} />
