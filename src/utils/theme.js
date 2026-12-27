@@ -64,7 +64,7 @@ export function resolveOracleImageUrl(rawUrl, apiBase = '', themeOverride) {
 
 export function getTarotBackUrl(apiBase = '', isRune = false, themeOverride) {
   const current = themeOverride || getAppTheme();
-  if (current === 'neon') return `${apiBase}/static/images/taro_back.webp?v=2`;
+  if (current === 'neon') return `${apiBase}/static/images/taro_back.webp?v=3`;
   const suffix = current === 'dark-gold' ? '_pure_gold' : '_gold';
   const baseFolder = isRune ? 'runes' : 'taro';
   return `${apiBase}/static/images/${baseFolder}${suffix}/back.webp`;
