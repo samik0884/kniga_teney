@@ -200,7 +200,7 @@ export default function DestinyScreen({ isClassic = false }) {
       if (activeTab === 'natal') {
         const res = await fetch(`${API_BASE}/api/v1/natal`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ date: formData.date, time: formData.time, gender: formData.gender, lat, lon }),
+          body: JSON.stringify({ date: formData.date, time: formData.time, gender: formData.gender, lat, lon, style: localStorage.getItem('oracle_style') || 'practical' }),
         });
         const data = await res.json();
         setNatalData(data?.manuscript || null);
