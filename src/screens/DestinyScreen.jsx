@@ -210,7 +210,7 @@ export default function DestinyScreen({ isClassic = false }) {
         setMatrixPkg(pkg);
         const res = await fetch(`${API_BASE}/api/v1/matrix/${pkg}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ date: formData.date, gender: formData.gender }),
+          body: JSON.stringify({ date: formData.date, gender: formData.gender, style: localStorage.getItem('oracle_style') || 'practical' }),
         });
         const data = await res.json();
         setMatrixHtml(data?.html || '');
