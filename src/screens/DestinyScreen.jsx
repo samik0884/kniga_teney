@@ -235,7 +235,8 @@ export default function DestinyScreen({ isClassic = false }) {
       } else if (activeTab === 'transit') {
         const res = await fetch(`${API_BASE}/api/v1/transit`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ natal_date: formData.date, natal_time: formData.time, transit_date: transitDate, gender: formData.gender, lat, lon }),
+          body: JSON.stringify({ natal_date: formData.date, natal_time: formData.time, transit_date: transitDate, gender: formData.gender, lat, lon, style: localStorage.getItem('oracle_style') || 'practical'
+ }),
         });
         const data = await res.json();
         setTransitEvents(data?.top_events || []);
