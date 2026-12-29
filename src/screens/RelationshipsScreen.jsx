@@ -185,6 +185,7 @@ export default function RelationshipsScreen({ onBack }) {
         body: JSON.stringify({
           a_date: pA.date, a_time: pA.time, a_lat: Number(pA.lat) || 55.7558, a_lon: Number(pA.lon) || 37.6173,
           b_date: pB.date, b_time: pB.time, b_lat: Number(pB.lat) || 55.7558, b_lon: Number(pB.lon) || 37.6173,
+          style: localStorage.getItem('oracle_style') || 'practical',
         }),
       });
       if (!res.ok) throw new Error(`Ошибка сервера: ${res.status}`);
