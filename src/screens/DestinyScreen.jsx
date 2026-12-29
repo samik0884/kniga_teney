@@ -248,8 +248,9 @@ export default function DestinyScreen({ isClassic = false }) {
         const age = new Date().getFullYear() - (Number((formData.date || '1993').split('-')[0]) || 1993);
         const res = await fetch(`${API_BASE}/api/v1/bazi/${pkg}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ birth_date: formData.date, birth_time: formData.time, gender: formData.gender, current_age: age }),
+          body: JSON.stringify({ birth_date: formData.date, birth_time: formData.time, gender: formData.gender, current_age: age, style: localStorage.getItem('oracle_style') || 'practical' }),
         });
+
         const data = await res.json();
         setBaziHtml(data?.html || data?.data || '');
         if (pkgOverride) {

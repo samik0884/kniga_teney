@@ -491,7 +491,8 @@ const modePill = (isActive) => ({
               ) : (
                 <button type="button" disabled={loading || !dreamText.trim()} onClick={() => {
                   saveDreamQuota({ used: dreamQuota.used + 1, limit: dreamQuota.limit });
-                  askOracle('/api/v1/interpret-dream', { text: dreamText }, '🌙 Толкование Сновидения');
+                  askOracle('/api/v1/interpret-dream', { text: dreamText, style: localStorage.getItem('oracle_style') || 'practical' }, '🌙 Толкование Сновидения');
+
                 }} style={goldBtn}>{loading ? '✨ Читаю знаки сна...' : '🔮 Расшифровать сон'}</button>
               )}
             </section>
