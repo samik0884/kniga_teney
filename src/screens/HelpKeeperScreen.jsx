@@ -7,6 +7,8 @@ import { getAppTheme, setAppTheme } from '../utils/theme';
 import ThemeIcon from '../components/ThemeIcon';
 import CityAutocompleteInput from '../components/shared/CityAutocompleteInput';
 import { API_BASE } from '../config/api';
+import KeeperSearch, { TOOL_URLS } from '../components/KeeperSearch';
+
 
 const ADMIN_TG_ID = 7578047295;
 const MASTER_TOOLS = [
@@ -450,30 +452,13 @@ export default function HelpKeeperScreen({ onOpenClassic }) {
       </motion.button>
 
 
-      <div className="bento-grid">
-        {cards.map((card, index) => (
-          <motion.div
-            key={card.id}
-            className={`bento-card ${card.className}`}
-            style={card.id === 'talisman' ? accentGlassStyle : glassStyle}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.07 }}
-            whileHover={{ scale: 1.015, y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => navigate(card.path)}
-          >
-            <div>
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                <ThemeIcon name={card.iconName} size={20} />
-                <span>{card.title}</span>
-              </h3>
-              <p>{card.desc}</p>
-            </div>
-            <span className="bento-action">{card.action}</span>
-          </motion.div>
-        ))}
-      </div>
+      <KeeperSearch
+        onSelectTool={(tool) => {
+          const url = TOOL_URLS[tool.id] || '/classic';
+          sessionStorage.setItem('app_mode', 'classic');
+          navigate(url);
+        }}
+      />
 
       <motion.div
         style={{

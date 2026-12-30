@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ThemeIcon from '../components/ThemeIcon';
 import { getAppTheme, resolveOracleImageUrl, getTarotBackUrl } from '../utils/theme';
@@ -129,6 +129,15 @@ const TEA_MOODS = [
 
 export default function SignScreen({ onBack, isClassic = false }) {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+useEffect(() => {
+  const t = searchParams.get('tab');
+  if (t && CLASSIC_TILES.some((item) => item.id === t)) {
+    openOracleTool(t);
+    setSearchParams({}, { replace: true });
+  }
+}, [searchParams]);
+
   const saved = JSON.parse(localStorage.getItem('user_birth_data') || '{}');
   const todayIso = new Date().toISOString().split('T')[0];
 

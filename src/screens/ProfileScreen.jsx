@@ -7,6 +7,7 @@ import { isMagicFxEnabled, setMagicFxEnabled } from '../components/MagicEffectsL
 import { getAppTheme, setAppTheme, getThemeIcon } from '../utils/theme';
 import ThemeIcon from '../components/ThemeIcon';
 import MagicSelect from '../components/MagicSelect';
+import { useSearchParams } from 'react-router-dom';
 
 
 
@@ -26,6 +27,15 @@ function getUserId() {
 
 export default function ProfileScreen({ onBack }) {
   const [tab, setTab] = useState('grid');
+  const [searchParams, setSearchParams] = useSearchParams();
+useEffect(() => {
+  const t = searchParams.get('tab');
+  if (t) {
+    setTab(t);
+    setSearchParams({}, { replace: true });
+  }
+}, [searchParams]);
+
   const [crystals, setCrystals] = useState(0);
   const [adFreeDays, setAdFreeDays] = useState(0);
   const [adsEnabled, setAdsEnabled] = useState(() => localStorage.getItem('ads_enabled') !== '0');
