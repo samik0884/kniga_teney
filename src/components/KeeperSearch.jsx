@@ -168,7 +168,8 @@ const KEEPER_TOOLS = [
     icon: "🌌",
     short: "Влияние текущих планет на твою карту",
     info: "Показывает, как планеты на небе прямо сейчас взаимодействуют с твоей натальной картой — какие сферы жизни активированы сегодня.",
-    keywords: ["транзит", "влиян", "сейчас", "происходит", "период", "этап"]
+    keywords: ["транзит", "влиян", "сейчас", "происходит", "период", "этап", "завтра", "день", "сегодня", "ждет"]
+
   },
   {
     id: "bazi",
@@ -445,7 +446,8 @@ export default function KeeperSearch({ onSelectTool }) {
     const q = query.toLowerCase().trim();
     if (!q) return [];
 
-    const STOP_WORDS = new Set(["про", "как", "что", "мне", "мой", "моя", "мои", "для", "или", "без", "при", "над", "под", "хочу", "узнать", "посмотреть", "подскажи", "скажи"]);
+    const STOP_WORDS = new Set(["про", "как", "какой", "какая", "какие", "что", "мне", "мой", "моя", "мои", "для", "или", "без", "при", "над", "под", "хочу", "узнать", "посмотреть", "подскажи", "скажи"]);
+
     const tempUntil = localStorage.getItem("temp_sanctum_until") || "";
     const hasTempKey = Boolean(tempUntil && new Date(tempUntil) > new Date());
     const tgId = window.Telegram?.WebApp?.initDataUnsafe?.user?.id || Number(localStorage.getItem("grimoire_guest_id") || 0);
@@ -459,7 +461,8 @@ export default function KeeperSearch({ onSelectTool }) {
       let score = 0;
       for (const w of words) {
         if (tool.title.toLowerCase().includes(w)) score += 4;
-        if (tool.keywords.some((kw) => w.startsWith(kw) || kw.startsWith(w))) score += 2;
+        if (tool.keywords.some((kw) => w.startsWith(kw) || (w.length >= 4 && kw.startsWith(w)))) score += 2;
+
       }
       return { ...tool, score };
     }).filter((t) => t.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
