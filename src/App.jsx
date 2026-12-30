@@ -35,9 +35,15 @@ function App() {
   const [showCover, setShowCover] = useState(true);
   const [classicMode, setClassicMode] = useState(() => sessionStorage.getItem('app_mode') === 'classic');
   const [adFree, setAdFree] = useState(false);
+  const [adsEnabled, setAdsEnabled] = useState(() => localStorage.getItem('ads_enabled') !== '0');
+  const [hasKeeperKey, setHasKeeperKey] = useState(() => {
+    const u = localStorage.getItem('keeper_key_until');
+    return Boolean(u && new Date(u) > new Date());
+  });
   const [crystals, setCrystals] = useState(0);
   const [lunarDay, setLunarDay] = useState('4');
   const [appTheme, setAppThemeState] = useState(() => initAppTheme());
+
 
   useEffect(() => {
     const applyTgChrome = (theme) => {
@@ -86,11 +92,19 @@ function App() {
         body: JSON.stringify({ user_id: uid, username: tgUser?.username || '', first_name: tgUser?.first_name || '' }),
       })
         .then((r) => r.json())
-        .then((d) => {
+        .then((d) => {        
           if (d?.status === 'ok') {
             setCrystals(d.crystals || 0);
             setAdFree(Boolean(d.ad_free));
             setGlobalAdFree(Boolean(d.ad_free));
+            const adsOn = d.ads_enabled !== false;
+            setAdsEnabled(adsOn);
+            localStorage.setItem('ads_enabled', adsOn ? '1' : '0');
+            if (d.keeper_key_until !== undefined) {
+              localStorage.setItem('keeper_key_until', d.keeper_key_until || '');
+              setHasKeeperKey(Boolean(d.keeper_key_until && new Date(d.keeper_key_until) > new Date()));
+            }
+            window.dispatchEvent(new CustomEvent('monetization_mode_changed', { detail: { ads_enabled: adsOn } }));
           }
         })
         .catch(() => {});
@@ -113,6 +127,10 @@ function App() {
       if (e.detail?.crystals !== undefined) setCrystals(e.detail.crystals);
       if (e.detail?.ad_free !== undefined) setAdFree(e.detail.ad_free);
       if (e.detail?.ad_free !== undefined) setGlobalAdFree(Boolean(e.detail.ad_free));
+      if (e.detail?.keeper_key_until !== undefined) {
+        localStorage.setItem('keeper_key_until', e.detail.keeper_key_until || '');
+        setHasKeeperKey(Boolean(e.detail.keeper_key_until && new Date(e.detail.keeper_key_until) > new Date()));
+      }
     };
     window.addEventListener('user_balance_updated', onBalanceSync);
     return () => window.removeEventListener('user_balance_updated', onBalanceSync);
@@ -200,7 +218,11 @@ function App() {
             </span> {crystals}
           </button>
           <button onClick={() => navigate('/profile')} className="top-pill-btn">
-            {adFree ? <><ThemeIcon name="shield" size={16} /> Без рекл.</> : <><ThemeIcon name="megaphone" size={16} /> Реклама</>}
+            {adsEnabled ? (
+              adFree ? <><ThemeIcon name="shield" size={16} /> Без рекл.</> : <><ThemeIcon name="megaphone" size={16} /> Реклама</>
+            ) : (
+              hasKeeperKey ? <><ThemeIcon name="key_v2" size={16} /> Ключ</> : <><ThemeIcon name="crystal" size={16} /> + Пополнить</>
+            )}
           </button>
           <button
             onClick={() => toggleMode(!activeClassic)}
