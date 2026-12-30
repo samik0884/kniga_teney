@@ -779,8 +779,9 @@ export default function ProfileScreen({ onBack }) {
                 <ThemeIcon name="chest" size={18} /> Стартовый Набор Путника <span style={{ fontSize: '10px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(52,211,153,0.2)', whiteSpace: 'nowrap' }}>АКЦИЯ</span>
               </strong>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#cbd5e1' }}>
-                25 <ThemeIcon name="crystal" size={13} /> + 3 дня без рекламы
+                25 <ThemeIcon name="crystal" size={13} /> + {adsEnabled ? '3 дня без рекламы' : 'Ключ Хранителя (24ч)'}
               </span>
+
             </span>
             <strong style={{ color: '#ffe066', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>50 <ThemeIcon name="star" size={15} /></strong>
           </button>
@@ -898,7 +899,7 @@ export default function ProfileScreen({ onBack }) {
         const shareUrl = `${tgBase}/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(shareText)}`;
 ;
         const LADDER = [
-          [3, 'shield', '7 дней без рекламы + 1 место в Круге Близких'],
+          [3, adsEnabled ? 'shield' : 'key_v2', adsEnabled ? '7 дней без рекламы + 1 место в Круге Близких' : 'Ключ Хранителя (3 дня) + 1 место в Круге Близких'],
           [5, 'key_v2', 'Бесплатный ключ в Тайную Комнату (24 часа)'],
           [10, 'crown', '+85 кристаллов на любую персональную PDF-книгу'],
         ];
