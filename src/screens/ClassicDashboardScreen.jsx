@@ -5,6 +5,8 @@ import { useState, useEffect, useRef } from 'react';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
 import ThemeIcon from '../components/ThemeIcon';
 import { initAdsgramScript } from '../utils/adsgram';
+import { isAdsMode } from '../utils/monetization';
+
 
 
 
@@ -398,7 +400,7 @@ export default function ClassicDashboardScreen() {
         />
       )}
 
-      {!adFree && (
+      {!adFree && isAdsMode() && (
         <section
           id="myday-bottom-ad-slot"
           ref={(el) => {

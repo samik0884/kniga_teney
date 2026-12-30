@@ -3,6 +3,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { API_BASE } from '../config/api';
 import { showRewardedAd } from '../utils/adsgram';
+import { getGateBadgeText, unlockContentGate } from '../utils/monetization';
+
 import CityAutocompleteInput from '../components/shared/CityAutocompleteInput';
 import BeautyGuideSection from '../components/BeautyGuideSection';
 import RetroTrafficSection from '../components/RetroTrafficSection';
@@ -645,9 +647,9 @@ export default function MyDayScreen({ isClassic = false }) {
                     const open = isFree || Boolean(unlocked[adKey]);
                     const active = adviceMode === m;
                     return (
-                      <button key={m} type="button" onClick={() => { if (open) setAdviceMode(m); else unlockWithAd(adKey, () => setAdviceMode(m)); }} style={{ padding: '9px 6px', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, fontSize: '12px', border: active ? '1px solid #ffe066' : '1px solid rgba(255,255,255,0.15)', background: active ? 'rgba(255,224,102,0.2)' : 'rgba(255,255,255,0.04)', color: active ? '#ffe066' : '#cbd5e1' }}>
+                      <button key={m} type="button" onClick={() => { if (open) setAdviceMode(m); else unlockContentGate({ userId: getUserId(), key: adKey, cost: 2, title: `Совет дня (${lbl})`, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [adKey]: true })); setAdviceMode(m); }, onError: (msg) => setModalScroll({ title: 'Внимание', text: msg }) }); }} style={{ padding: '9px 6px', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, fontSize: '12px', border: active ? '1px solid #ffe066' : '1px solid rgba(255,255,255,0.15)', background: active ? 'rgba(255,224,102,0.2)' : 'rgba(255,255,255,0.04)', color: active ? '#ffe066' : '#cbd5e1' }}>
                         <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><ThemeIcon name={icName} size={15} /> {lbl}</span>
-                        <span style={{ fontSize: '10px', color: open ? '#34d399' : '#c084fc', fontWeight: 600 }}>{open ? 'Открыто' : '🎬 Реклама'}</span>
+                        <span style={{ fontSize: '10px', color: open ? '#34d399' : '#c084fc', fontWeight: 600 }}>{open ? 'Открыто' : getGateBadgeText(2)}</span>
                       </button>
                     );
                   })}
@@ -889,7 +891,7 @@ export default function MyDayScreen({ isClassic = false }) {
                             onClick={() => {
                               const openFn = () => setModalScroll({ title, text: body });
                               if (open) openFn();
-                              else unlockWithAd(k, openFn);
+                              else unlockContentGate({ userId: getUserId(), key: k, cost: 2, title, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [k]: true })); openFn(); }, onError: (msg) => setModalScroll({ title: 'Внимание', text: msg }) });
                             }}
                             style={{ ...crystalGlass, marginBottom: '8px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.42)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}
                           >
@@ -900,7 +902,7 @@ export default function MyDayScreen({ isClassic = false }) {
                               <span style={{ color: '#cbd5e1', fontSize: '11.5px', display: 'block', marginTop: '2px' }}>{sub}</span>
                             </section>
                             <span style={{ padding: '4px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
-                              {open ? 'ОТКРЫТО' : '🎬 За рекламу'}
+                              {open ? 'ОТКРЫТО' : getGateBadgeText(2)}
                             </span>
                           </section>
                         );

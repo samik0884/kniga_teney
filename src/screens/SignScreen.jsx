@@ -487,22 +487,9 @@ const modePill = (isActive) => ({
               </span>
               <textarea rows={3} value={dreamText} onChange={(e) => setDreamText(e.target.value)} placeholder="Опишите образы или сюжет вашего сна..." style={{ ...field, resize: 'none', marginBottom: '10px' }} />
               {dreamQuota.used >= dreamQuota.limit ? (
-                <button
-                  type="button"
-                  onClick={() => unlockContentGate({
-                    userId: getUserId(),
-                    key: `dream_${dreamQuota.limit}`,
-                    cost: 3,
-                    title: 'Дополнительные 10 снов',
-                    unlockWithAd,
-                    onSuccess: () => saveDreamQuota({ used: dreamQuota.used, limit: dreamQuota.limit + 10 }),
-                    onError: (msg) => setError(msg),
-                  })}
-                  style={goldBtn}
-                >
+                <button type="button" onClick={() => unlockContentGate({ userId: getUserId(), key: `dream_${dreamQuota.limit}`, cost: 3, title: 'Дополнительные 10 снов', unlockWithAd, onSuccess: () => saveDreamQuota({ used: dreamQuota.used, limit: dreamQuota.limit + 10 }), onError: (msg) => setError(msg) })} style={goldBtn}>
                   Открыть ещё 10 снов ({getGateBadgeText(3)})
                 </button>
-
               ) : (
                 <button type="button" disabled={loading || !dreamText.trim()} onClick={() => {
                   saveDreamQuota({ used: dreamQuota.used + 1, limit: dreamQuota.limit });
