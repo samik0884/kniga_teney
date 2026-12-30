@@ -223,7 +223,7 @@ const KEEPER_TOOLS = [
     icon: "🃏",
     short: "Расклады Старших Арканов и сочетания карт",
     info: "Глубокие расклады на ситуацию, отношения, выбор и будущее с подробной расшифровкой сочетаний карт.",
-    keywords: ["таро", "карт", "расклад", "ситуац", "думает", "чувств", "будущ", "выбор"]
+    keywords: ["таро", "карт", "расклад", "ситуац", "думает", "чувств", "будущ", "выбор", "отношен"]
   },
   {
     id: "dreambook",
@@ -327,6 +327,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "saros",
+    sanctumOnly: true,
     title: "Колесо Сароса (18.6 лет)",
     tab: "Профиль",
     icon: "🎡",
@@ -336,6 +337,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "astral_compass",
+    sanctumOnly: true,
     title: "Астральный Компас Суток",
     tab: "Профиль",
     icon: "🧭",
@@ -345,6 +347,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "shadow_mirror",
+    sanctumOnly: true,
     title: "Зеркало Тени на Сегодня",
     tab: "Профиль",
     icon: "🌒",
@@ -354,6 +357,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "fortune_window",
+    sanctumOnly: true,
     title: "Золотое Окно Фортуны",
     tab: "Профиль",
     icon: "🍀",
@@ -363,6 +367,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "shadow_twin",
+    sanctumOnly: true,
     title: "Теневой Двойник",
     tab: "Профиль",
     icon: "🎭",
@@ -372,6 +377,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "power_window_30",
+    sanctumOnly: true,
     title: "Окно Силы на 30 дней",
     tab: "Профиль",
     icon: "📅",
@@ -381,6 +387,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "star_of_magi",
+    sanctumOnly: true,
     title: "Звезда Магов",
     tab: "Профиль",
     icon: "⭐",
@@ -390,6 +397,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "eclipse_gates",
+    sanctumOnly: true,
     title: "Врата Затмений и Порталов",
     tab: "Профиль",
     icon: "🌑",
@@ -399,6 +407,7 @@ const KEEPER_TOOLS = [
   },
   {
     id: "astro_archetype",
+    sanctumOnly: true,
     title: "Астро-Архетип: Древний Бог",
     tab: "Профиль",
     icon: "🏛️",
@@ -413,7 +422,7 @@ const QUICK_CHIPS = [
   { label: "❤️ Про отношения", query: "отношения" },
   { label: "💰 Деньги и бизнес", query: "финансы бизнес" },
   { label: "🌙 Сонник", query: "сон" },
-  { label: "🍀 Удачные часы", query: "удача окно" },
+  { label: "🪐 Кто я по звёздам", query: "натальная карта" },
   { label: "🔮 Ответ Да/Нет", query: "да или нет" }
 ];
 const S = {
@@ -435,12 +444,21 @@ export default function KeeperSearch({ onSelectTool }) {
   const matches = useMemo(() => {
     const q = query.toLowerCase().trim();
     if (!q) return [];
-    const words = q.split(/\s+/).filter((w) => w.length >= 2);
-    return KEEPER_TOOLS.map((tool) => {
+
+    const STOP_WORDS = new Set(["про", "как", "что", "мне", "мой", "моя", "мои", "для", "или", "без", "при", "над", "под", "хочу", "узнать", "посмотреть", "подскажи", "скажи"]);
+    const tempUntil = localStorage.getItem("temp_sanctum_until") || "";
+    const hasTempKey = Boolean(tempUntil && new Date(tempUntil) > new Date());
+    const tgId = window.Telegram?.WebApp?.initDataUnsafe?.user?.id || Number(localStorage.getItem("grimoire_guest_id") || 0);
+    const canSeeSanctum = Number(tgId) === 7578047295 || hasTempKey;
+
+    const availableTools = KEEPER_TOOLS.filter((tool) => !tool.sanctumOnly || canSeeSanctum);
+    const words = q.split(/\s+/).filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+    if (!words.length) return [];
+
+    return availableTools.map((tool) => {
       let score = 0;
       for (const w of words) {
         if (tool.title.toLowerCase().includes(w)) score += 4;
-        if (tool.short.toLowerCase().includes(w)) score += 2;
         if (tool.keywords.some((kw) => w.startsWith(kw) || kw.startsWith(w))) score += 2;
       }
       return { ...tool, score };
