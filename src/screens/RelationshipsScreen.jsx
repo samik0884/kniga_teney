@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { API_BASE } from '../config/api';
 import { showRewardedAd } from '../utils/adsgram';
+import { getGateBadgeText, unlockContentGate } from '../utils/monetization';
 import PersonPresetSelector from '../components/shared/PersonPresetSelector';
 import CityAutocompleteInput from '../components/shared/CityAutocompleteInput';
 import ManuscriptModal from '../components/ManuscriptModal';
@@ -381,8 +382,8 @@ export default function RelationshipsScreen({ onBack }) {
                           key={i}
                           onClick={() => {
                             const openSyn = () => setModalScroll({ title: `${ev.planet} ➔ ${ev.target}`, text: ev.text });
-                            if (isFree) openSyn();
-                            else unlockWithAd(synKey, openSyn);
+                          if (isFree) openSyn();
+                          else unlockContentGate({ userId: getUserId(), key: synKey, cost: 2, title: `${ev.planet} ➔ ${ev.target}`, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [synKey]: true })); openSyn(); }, onError: (m) => setError(m) });
                           }}
                           style={{ ...crystalGlass, marginBottom: '8px', cursor: 'pointer', borderColor: isFree ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}
                         >
@@ -393,7 +394,7 @@ export default function RelationshipsScreen({ onBack }) {
                             <span style={{ fontSize: '11.5px', color: '#cbd5e1', display: 'block', marginTop: '2px' }}>{getSynastryHint(ev.planet, ev.target)}</span>
                           </section>
                           <span style={{ padding: '4px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: isFree ? '1px solid #34d399' : '1px solid #a78bfa', color: isFree ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
-                            {isFree ? 'ОТКРЫТО' : '🎬 За рекламу'}
+                            {isFree ? 'ОТКРЫТО' : getGateBadgeText(2)}
                           </span>
                         </section>
                       );
@@ -494,7 +495,7 @@ export default function RelationshipsScreen({ onBack }) {
                           onClick={() => {
                             const openIt = () => setModalScroll({ title: `${title}${kid.name ? ` (${kid.name})` : ''}`, html: htmlBody || '' });
                             if (open) openIt();
-                            else unlockWithAd(key, openIt);
+                            else unlockContentGate({ userId: getUserId(), key, cost: 3, title, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [key]: true })); openIt(); }, onError: (m) => setError(m) });
                           }}
                           style={{ ...crystalGlass, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                         >
@@ -505,7 +506,7 @@ export default function RelationshipsScreen({ onBack }) {
                             <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
                           </section>
                           <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
-                            {open ? 'ОТКРЫТО' : '🎬 За рекламу'}
+                            {open ? 'ОТКРЫТО' : getGateBadgeText(3)}
                           </span>
                         </section>
                       );

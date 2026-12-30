@@ -61,6 +61,8 @@ function OracleVisual({ type, active, color = '#ffe066', step = 0 }) {
 
 import { API_BASE } from '../config/api';
 import { showRewardedAd } from '../utils/adsgram';
+import { getGateBadgeText, unlockContentGate } from '../utils/monetization';
+
 import CityAutocompleteInput from '../components/shared/CityAutocompleteInput';
 import ManuscriptModal from '../components/ManuscriptModal';
 
@@ -485,9 +487,22 @@ const modePill = (isActive) => ({
               </span>
               <textarea rows={3} value={dreamText} onChange={(e) => setDreamText(e.target.value)} placeholder="Опишите образы или сюжет вашего сна..." style={{ ...field, resize: 'none', marginBottom: '10px' }} />
               {dreamQuota.used >= dreamQuota.limit ? (
-                <button type="button" onClick={() => unlockWithAd(`dream_${dreamQuota.limit}`, () => saveDreamQuota({ used: dreamQuota.used, limit: dreamQuota.limit + 10 }))} style={goldBtn}>
-                  🎬 Открыть ещё 10 снов за рекламу
+                <button
+                  type="button"
+                  onClick={() => unlockContentGate({
+                    userId: getUserId(),
+                    key: `dream_${dreamQuota.limit}`,
+                    cost: 3,
+                    title: 'Дополнительные 10 снов',
+                    unlockWithAd,
+                    onSuccess: () => saveDreamQuota({ used: dreamQuota.used, limit: dreamQuota.limit + 10 }),
+                    onError: (msg) => setError(msg),
+                  })}
+                  style={goldBtn}
+                >
+                  Открыть ещё 10 снов ({getGateBadgeText(3)})
                 </button>
+
               ) : (
                 <button type="button" disabled={loading || !dreamText.trim()} onClick={() => {
                   saveDreamQuota({ used: dreamQuota.used + 1, limit: dreamQuota.limit });
@@ -507,11 +522,11 @@ const modePill = (isActive) => ({
                   return (
                     <button key={m} type="button" style={modePill(taroMode === m)} onClick={() => {
   const apply = () => { setTaroMode(m); checkSealNow(`taro_${m}`, '/api/v1/taro/draw', { mode: m, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '📜 Пророчество Арканов Таро'); };
-  if (open) apply(); else unlockWithAd(`taro_${m}`, apply);
+  if (open) apply(); else unlockContentGate({ userId: getUserId(), key: `taro_${m}`, cost: 4, title: `Таро (${lbl})`, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [`taro_${m}`]: true })); apply(); }, onError: (msg) => setError(msg) });
 }}
                     >
                       <span style={{ display: 'block' }}>{lbl}</span>
-                      <span style={{ fontSize: '9.5px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : '🎬 Реклама'}</span>
+                      <span style={{ fontSize: '9.5px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : getGateBadgeText(4)}</span>
                     </button>
                   );
                 })}
@@ -555,9 +570,9 @@ const modePill = (isActive) => ({
                     <button key={m} type="button" style={modePill(runeMode === m)} onClick={() => {
   const apply = () => { setRuneMode(m); checkSealNow(`runes_${m}`, '/api/v1/runes/draw', { mode: m, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '📜 Пророчество Рун Футарка'); };
 
-  if (open) apply(); else unlockWithAd(`rune_${m}`, apply);}}>
+  if (open) apply(); else unlockContentGate({ userId: getUserId(), key: `rune_${m}`, cost: 4, title: `Руны (${lbl})`, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [`rune_${m}`]: true })); apply(); }, onError: (msg) => setError(msg) });}}>
                       <span style={{ display: 'block' }}>{lbl}</span>
-                      <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : '🎬 Реклама'}</span>
+                      <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : getGateBadgeText(4)}</span>
                     </button>
                   );
                 })}
@@ -578,11 +593,12 @@ const modePill = (isActive) => ({
                   return (
                     <button key={sp} type="button" style={modePill(spreadType === sp)} onClick={() => {
   const apply = () => { setSpreadType(sp); setIchingCasts([]); checkSealNow(`iching_${sp}`, '/api/v1/iching/draw', { casts: [], spread_type: sp, gender }, '☯️ Манускрипт Книги Перемен'); };
-  if (open) apply(); else unlockWithAd(`iching_${sp}`, apply);
+  if (open) apply(); else unlockContentGate({ userId: getUserId(), key: `iching_${sp}`, cost: 4, title: `Ицзин (${lbl})`, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [`iching_${sp}`]: true })); apply(); }, onError: (msg) => setError(msg) });
+
 }}
 >
                       <span style={{ display: 'block' }}>{lbl}</span>
-                      <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : '🎬 Реклама'}</span>
+                      <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : getGateBadgeText(4)}</span>
                     </button>
                   );
                 })}
@@ -657,12 +673,13 @@ const modePill = (isActive) => ({
                   return (
                     <button key={sp} type="button" style={modePill(spreadType === sp)} onClick={() => {
   const apply = () => { setSpreadType(sp); setRamliClicks([]); checkSealNow(`ramli_${sp}`, '/api/v1/ramli/draw', { clicks: [], spread_type: sp, gender, style: localStorage.getItem('oracle_style') || 'practical' }, '⏳ Свиток Песков Рамли'); };
-  if (open) apply(); else unlockWithAd(`ramli_${sp}`, apply);
+  if (open) apply(); else unlockContentGate({ userId: getUserId(), key: `ramli_${sp}`, cost: 4, title: `Рамли (${lbl})`, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [`ramli_${sp}`]: true })); apply(); }, onError: (msg) => setError(msg) });
 }}
 >
                       <span style={{ display: 'block' }}>{lbl}</span>
-                      <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : '🎬 Реклама'}</span>
+                      <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : getGateBadgeText(4)}</span>
                     </button>
+
                   );
                 })}
               </section>
@@ -709,9 +726,9 @@ const modePill = (isActive) => ({
                 {[[1, '🌟 По знаку', true], [2, '🪐 По целям', true], [3, '🔮 Алхимия', false]].map(([lvl, lbl, isFree]) => {
                   const open = isFree || Boolean(unlocked.stones_3);
                   return (
-                    <button key={lvl} type="button" onClick={() => { if (open) setStoneLevel(lvl); else unlockWithAd('stones_3', () => setStoneLevel(lvl)); }} style={{ padding: '8px 4px', borderRadius: '10px', cursor: 'pointer', fontSize: '11.5px', fontWeight: 700, border: stoneLevel === lvl ? '1px solid #ffe066' : '1px solid rgba(255,255,255,0.14)', background: stoneLevel === lvl ? 'rgba(255,224,102,0.2)' : 'rgba(255,255,255,0.04)', color: stoneLevel === lvl ? '#ffe066' : '#cbd5e1' }}>
+                    <button key={lvl} type="button" onClick={() => { if (open) setStoneLevel(lvl); else unlockContentGate({ userId: getUserId(), key: 'stones_3', cost: 4, title: 'Камни (Алхимия)', unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, stones_3: true })); setStoneLevel(lvl); }, onError: (msg) => setError(msg) }); }} style={{ padding: '8px 4px', borderRadius: '10px', cursor: 'pointer', fontSize: '11.5px', fontWeight: 700, border: stoneLevel === lvl ? '1px solid #ffe066' : '1px solid rgba(255,255,255,0.14)', background: stoneLevel === lvl ? 'rgba(255,224,102,0.2)' : 'rgba(255,255,255,0.04)', color: stoneLevel === lvl ? '#ffe066' : '#cbd5e1' }}>
                       <span style={{ display: 'block' }}>{lbl}</span>
-                      <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : '🎬 Реклама'}</span>
+                      <span style={{ fontSize: '9px', color: open ? '#34d399' : '#c084fc' }}>{open ? 'Открыто' : getGateBadgeText(4)}</span>
                     </button>
                   );
                 })}

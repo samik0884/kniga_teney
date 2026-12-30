@@ -28,6 +28,9 @@ export default function ProfileScreen({ onBack }) {
   const [tab, setTab] = useState('grid');
   const [crystals, setCrystals] = useState(0);
   const [adFreeDays, setAdFreeDays] = useState(0);
+  const [adsEnabled, setAdsEnabled] = useState(() => localStorage.getItem('ads_enabled') !== '0');
+  const [keeperKeyUntil, setKeeperKeyUntil] = useState(() => localStorage.getItem('keeper_key_until') || '');
+
   const [toast, setToast] = useState('');
   const [saving, setSaving] = useState(false);
   const [fxOn, setFxOn] = useState(isMagicFxEnabled);
@@ -71,7 +74,14 @@ export default function ProfileScreen({ onBack }) {
       const data = await res.json();
       if (data.status === 'ok') {
         setCrystals(data.crystals ?? 0);
-        window.dispatchEvent(new CustomEvent('user_balance_updated', { detail: { crystals: data.crystals ?? 0, ad_free: Boolean(data.ad_free) } }));
+        const adsOn = data.ads_enabled !== false;
+        setAdsEnabled(adsOn);
+        localStorage.setItem('ads_enabled', adsOn ? '1' : '0');
+        if (data.keeper_key_until !== undefined) {
+          setKeeperKeyUntil(data.keeper_key_until || '');
+          localStorage.setItem('keeper_key_until', data.keeper_key_until || '');
+        }
+        window.dispatchEvent(new CustomEvent('user_balance_updated', { detail: { crystals: data.crystals ?? 0, ad_free: Boolean(data.ad_free), keeper_key_until: data.keeper_key_until } }));
         const serverSlots = Number(data.circle_slots ?? data.profile?.circle_slots ?? 2);
         setCircleSlots(serverSlots);
         setAdFreeDays(data.ad_free ? data.ad_free_days || 1 : 0);
@@ -292,9 +302,13 @@ export default function ProfileScreen({ onBack }) {
         setCrystals(data.crystals);
         window.dispatchEvent(new CustomEvent('user_balance_updated', { detail: { crystals: data.crystals } }));
         if (data.temp_sanctum_until) {
-
           setTempSanctumUntil(data.temp_sanctum_until);
           localStorage.setItem('temp_sanctum_until', data.temp_sanctum_until);
+        }
+        if (data.keeper_key_until) {
+          setKeeperKeyUntil(data.keeper_key_until);
+          localStorage.setItem('keeper_key_until', data.keeper_key_until);
+          window.dispatchEvent(new CustomEvent('user_balance_updated', { detail: { keeper_key_until: data.keeper_key_until } }));
         }
         if (data.circle_slots) setCircleSlots(data.circle_slots);
         notify(data.message);
@@ -412,13 +426,22 @@ export default function ProfileScreen({ onBack }) {
         const checkedToday = orderState.last_date === orderState.today;
         const claimed = orderState.claimed_milestones || [];
         const adsDone = orderState.ads_today || 0;
-        const MILESTONES = {
-          7: [<ThemeIcon name="shield" size={14} />, '7д: без рекл.'],
-          14: [<ThemeIcon name="crystal" size={14} />, '14д: +15 кристаллов'],
-          21: [<ThemeIcon name="crystal" size={14} />, '21д: +25 кристаллов'],
-          28: [<ThemeIcon name="crystal" size={14} />, '28д: +40 кристаллов'],
-          30: [<ThemeIcon name="crown" size={14} />, '30д: Комната'],
-        };
+        const MILESTONES = adsEnabled
+          ? {
+              7: [<ThemeIcon name="shield" size={14} />, '7д: без рекл.'],
+              14: [<ThemeIcon name="crystal" size={14} />, '14д: +15 кристаллов'],
+              21: [<ThemeIcon name="crystal" size={14} />, '21д: +25 кристаллов'],
+              28: [<ThemeIcon name="crystal" size={14} />, '28д: +40 кристаллов'],
+              30: [<ThemeIcon name="crown" size={14} />, '30д: Комната'],
+            }
+          : {
+              3: [<ThemeIcon name="key_v2" size={14} />, '3д: Ключ 24ч'],
+              7: [<ThemeIcon name="key_v2" size={14} />, '7д: Ключ 3д'],
+              14: [<ThemeIcon name="crystal" size={14} />, '14д: +15 кристаллов'],
+              21: [<ThemeIcon name="crystal" size={14} />, '21д: +25 кристаллов'],
+              28: [<ThemeIcon name="crystal" size={14} />, '28д: +40 кристаллов'],
+              30: [<ThemeIcon name="crown" size={14} />, '30д: Комната'],
+            };
 
         return (
           <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -468,9 +491,13 @@ export default function ProfileScreen({ onBack }) {
                 <button onClick={handleCheckin} style={goldBtn}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px' }}><ThemeIcon name="fire" size={17} /> Зажечь огонь дня</span>
                   <span style={{ display: 'block', fontSize: '11px', color: '#e2c275', fontWeight: 400, marginTop: '2px' }}>
-                    Отметка в календаре + доступ к добыче кристаллов за просмотр рекламы
+                    {adsEnabled ? 'Отметка в календаре + доступ к добыче кристаллов за просмотр рекламы' : 'Отметка в календаре + прогресс к Ключам Хранителя и кристаллам'}
                   </span>
                 </button>
+              ) : !adsEnabled ? (
+                <div style={{ padding: '10px 12px', borderRadius: '11px', background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.4)', textAlign: 'center', fontSize: '12.5px', color: '#6ee7b7', fontWeight: 600 }}>
+                  ✅ Огонь сегодняшнего дня зажжён! Возвращайся завтра для следующей вехи.
+                </div>
               ) : (
                 <section style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <section style={{ padding: '8px 10px', borderRadius: '10px', background: 'rgba(13,10,22,0.65)', border: '1px solid rgba(255,224,102,0.28)' }}>
@@ -794,23 +821,52 @@ export default function ProfileScreen({ onBack }) {
             </button>
           ))}
 
-          <strong style={{ fontSize: '12px', color: '#c084fc', letterSpacing: '0.4px', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="shield" size={14} /> ЗАЩИТА ОТ РЕКЛАМЫ</strong>
-          {[
-            ['noads_1m', 'shield', 'Без рекламы на 1 месяц', 'Комфортное чтение всех свитков 30 дней', '100', null],
-            ['noads_6m', 'star', 'Без рекламы на 6 месяцев', 'Лучший баланс цены и комфорта на полгода', '200', 'ХИТ • -65%'],
-            ['noads_1y', 'crown', 'Без рекламы на 1 год', 'Свободный доступ без ожидания на 365 дней', '300', 'МАКСИМУМ'],
-          ].map(([id, iconName, title, sub, price, badge]) => (
-            <button key={id} onClick={() => buyWithStars(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(192,132,252,0.5)' : 'rgba(167,139,250,0.25)' }}>
-              <span>
-                <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#e9d5ff', flexWrap: 'wrap' }}>
-                  <ThemeIcon name={iconName} size={18} /> {title}
-                  {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(192,132,252,0.22)', color: '#e9d5ff', whiteSpace: 'nowrap' }}>{badge}</span>}
-                </strong>
-                <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span>
-              </span>
-              <strong style={{ color: '#ffe066', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{price} <ThemeIcon name="star" size={15} /></strong>
-            </button>
-          ))}
+          {adsEnabled ? (
+            <>
+              <strong style={{ fontSize: '12px', color: '#c084fc', letterSpacing: '0.4px', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="shield" size={14} /> ЗАЩИТА ОТ РЕКЛАМЫ</strong>
+              {[
+                ['noads_1m', 'shield', 'Без рекламы на 1 месяц', 'Комфортное чтение всех свитков 30 дней', '100', null],
+                ['noads_6m', 'star', 'Без рекламы на 6 месяцев', 'Лучший баланс цены и комфорта на полгода', '200', 'ХИТ • -65%'],
+                ['noads_1y', 'crown', 'Без рекламы на 1 год', 'Свободный доступ без ожидания на 365 дней', '300', 'МАКСИМУМ'],
+              ].map(([id, iconName, title, sub, price, badge]) => (
+                <button key={id} onClick={() => buyWithStars(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(192,132,252,0.5)' : 'rgba(167,139,250,0.25)' }}>
+                  <span>
+                    <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#e9d5ff', flexWrap: 'wrap' }}>
+                      <ThemeIcon name={iconName} size={18} /> {title}
+                      {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(192,132,252,0.22)', color: '#e9d5ff', whiteSpace: 'nowrap' }}>{badge}</span>}
+                    </strong>
+                    <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span>
+                  </span>
+                  <strong style={{ color: '#ffe066', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{price} <ThemeIcon name="star" size={15} /></strong>
+                </button>
+              ))}
+            </>
+          ) : (
+            <>
+              <strong style={{ fontSize: '12px', color: '#ffe066', letterSpacing: '0.4px', marginTop: '2px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><ThemeIcon name="key_v2" size={14} /> КЛЮЧИ ХРАНИТЕЛЯ</span>
+                {keeperKeyUntil && new Date(keeperKeyUntil) > new Date() && (
+                  <span style={{ fontSize: '10.5px', color: '#34d399' }}>Активен до {new Date(keeperKeyUntil).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</span>
+                )}
+              </strong>
+              {[
+                ['keeper_key_1d', 'key_v2', 'Ключ Искателя (24 часа)', 'Все главы и 1 глубокий расклад в каждом оракуле / 12ч', '20', null],
+                ['keeper_key_3d', 'star', 'Ключ Посвящённого (3 дня)', 'Свободный доступ к глубоким раскладам и главам на 72ч', '45', 'ВЫГОДА'],
+                ['keeper_key_7d', 'crown', 'Ключ Магистра (7 дней)', 'Полный доступ ко всем раскладам и главам на неделю', '85', 'ХИТ'],
+              ].map(([id, iconName, title, sub, costGems, badge]) => (
+                <button key={id} onClick={() => buyArtifact(id)} style={{ ...glass, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', textAlign: 'left', color: '#fff', cursor: 'pointer', borderColor: badge ? 'rgba(250,204,21,0.5)' : 'rgba(167,139,250,0.28)' }}>
+                  <span>
+                    <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', color: '#fef08a', flexWrap: 'wrap' }}>
+                      <ThemeIcon name={iconName} size={18} /> {title}
+                      {badge && <span style={{ fontSize: '9.5px', padding: '1px 5px', borderRadius: '5px', background: 'rgba(250,204,21,0.2)', color: '#ffe066', whiteSpace: 'nowrap' }}>{badge}</span>}
+                    </strong>
+                    <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>{sub}</span>
+                  </span>
+                  <strong style={{ color: '#38bdf8', fontSize: '14px', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{costGems} <ThemeIcon name="crystal" size={15} /></strong>
+                </button>
+              ))}
+            </>
+          )}
           
           
         </section>

@@ -6,6 +6,7 @@ import PersonPresetSelector from '../components/shared/PersonPresetSelector';
 import CityAutocompleteInput from '../components/shared/CityAutocompleteInput';
 import MatrixOctagramSvg from '../components/MatrixOctagramSvg';
 import { showRewardedAd } from '../utils/adsgram';
+import { getGateBadgeText, unlockContentGate } from '../utils/monetization';
 import ManuscriptModal from '../components/ManuscriptModal';
 import SolarWheelSvg from '../components/SolarWheelSvg';
 import BaziPillarsCard from '../components/BaziPillarsCard';
@@ -334,7 +335,7 @@ export default function DestinyScreen({ isClassic = false }) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           };
           if (isUnlocked) openIt();
-          else unlockWithAd(key, openIt);
+          else unlockContentGate({ userId: getUserId(), key, cost: 3, title, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [key]: true })); openIt(); }, onError: (m) => setPdfMsg(`⚠️ ${m}`) });
         }}
         style={{
           ...glassCard,
@@ -355,7 +356,7 @@ export default function DestinyScreen({ isClassic = false }) {
         </section>
 
         <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: isUnlocked ? '1px solid #34d399' : '1px solid #a78bfa', color: isUnlocked ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
-          {isUnlocked ? 'ОТКРЫТО' : '🎬 За рекламу'}
+          {isUnlocked ? 'ОТКРЫТО' : getGateBadgeText(3)}
         </span>
       </section>
     );
@@ -550,18 +551,18 @@ export default function DestinyScreen({ isClassic = false }) {
                         return (
                           <section
                             key={id}
-                            onClick={() => (open ? runCalculation(id) : unlockWithAd(`m_${id}`, () => runCalculation(id)))}
-                            style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
-                          >
-                            <section>
-                              <strong style={{ color: '#ffe066', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
-                                <ThemeIcon name={iconName} size={17} /> {title}
-                              </strong>
-                              <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
-                            </section>
-                            <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
-                              {open ? 'ОТКРЫТО' : '🎬 За рекламу'}
-                            </span>
+                          onClick={() => (open ? runCalculation(id) : unlockContentGate({ userId: getUserId(), key: `m_${id}`, cost: 3, title, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [`m_${id}`]: true })); runCalculation(id); }, onError: (m) => setPdfMsg(`⚠️ ${m}`) }))}
+                          style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
+                        >
+                          <section>
+                            <strong style={{ color: '#ffe066', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+                              <ThemeIcon name={iconName} size={17} /> {title}
+                            </strong>
+                            <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
+                          </section>
+                          <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
+                            {open ? 'ОТКРЫТО' : getGateBadgeText(3)}
+                          </span>
                           </section>
                         );
                       })}
@@ -627,8 +628,8 @@ export default function DestinyScreen({ isClassic = false }) {
                             key={i}
                             onClick={() => {
                               const openTr = () => setModalScroll({ title: `${ev.planet} ➔ ${ev.target || 'Небо'}`, text: ev.text });
-                              if (isFree) openTr();
-                              else unlockWithAd(trKey, openTr);
+                            if (isFree) openTr();
+                            else unlockContentGate({ userId: getUserId(), key: trKey, cost: 2, title: `${ev.planet} ➔ ${ev.target || 'Небо'}`, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [trKey]: true })); openTr(); }, onError: (m) => setPdfMsg(`⚠️ ${m}`) });
                             }}
                             style={{
                               ...glassCard,
@@ -664,7 +665,7 @@ export default function DestinyScreen({ isClassic = false }) {
                                 gap: '4px',
                               }}
                             >
-                              {isFree ? <><ThemeIcon name="scroll" size={13} /> Читать</> : '🎬 За рекламу'}
+                              {isFree ? <><ThemeIcon name="scroll" size={13} /> Читать</> : getGateBadgeText(2)}
                             </span>
                           </section>
                         );
@@ -717,7 +718,7 @@ export default function DestinyScreen({ isClassic = false }) {
                         return (
                           <section
                             key={id}
-                            onClick={() => (open ? runCalculation(id) : unlockWithAd(`b_${id}`, () => runCalculation(id)))}
+                            onClick={() => (open ? runCalculation(id) : unlockContentGate({ userId: getUserId(), key: `b_${id}`, cost: 3, title, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [`b_${id}`]: true })); runCalculation(id); }, onError: (m) => setPdfMsg(`⚠️ ${m}`) }))}
                             style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                           >
                             <section>
@@ -728,7 +729,7 @@ export default function DestinyScreen({ isClassic = false }) {
                             </section>
 
                             <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
-                              {open ? 'ОТКРЫТО' : '🎬 За рекламу'}
+                              {open ? 'ОТКРЫТО' : getGateBadgeText(3)}
                             </span>
                           </section>
                         );
@@ -773,7 +774,7 @@ export default function DestinyScreen({ isClassic = false }) {
                             onClick={() => {
                               const openIt = () => setModalScroll({ title, html: htmlBody || '' });
                               if (open) openIt();
-                              else unlockWithAd(key, openIt);
+                              else unlockContentGate({ userId: getUserId(), key, cost: 3, title, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [key]: true })); openIt(); }, onError: (m) => setPdfMsg(`⚠️ ${m}`) });
                             }}
                             style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                           >
@@ -784,7 +785,7 @@ export default function DestinyScreen({ isClassic = false }) {
                               <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
                             </section>
                             <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
-                              {open ? 'ОТКРЫТО' : '🎬 За рекламу'}
+                              {open ? 'ОТКРЫТО' : getGateBadgeText(3)}
                             </span>
                           </section>
                         );
@@ -832,7 +833,7 @@ export default function DestinyScreen({ isClassic = false }) {
                             onClick={() => {
                               const openIt = () => setModalScroll({ title, html: htmlBody || '' });
                               if (open) openIt();
-                              else unlockWithAd(key, openIt);
+                              else unlockContentGate({ userId: getUserId(), key, cost: 3, title, unlockWithAd, onSuccess: () => { setUnlocked((p) => ({ ...p, [key]: true })); openIt(); }, onError: (m) => setPdfMsg(`⚠️ ${m}`) });
                             }}
                             style={{ ...glassCard, marginBottom: '10px', cursor: 'pointer', borderColor: open ? 'rgba(52,211,153,0.4)' : 'rgba(167,139,250,0.35)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}
                           >
@@ -843,7 +844,7 @@ export default function DestinyScreen({ isClassic = false }) {
                               <span style={{ color: '#cbd5e1', fontSize: '12px' }}>{sub}</span>
                             </section>
                             <span style={{ padding: '5px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', border: open ? '1px solid #34d399' : '1px solid #a78bfa', color: open ? '#34d399' : '#e9d5ff', background: 'rgba(0,0,0,0.35)' }}>
-                              {open ? 'ОТКРЫТО' : '🎬 За рекламу'}
+                              {open ? 'ОТКРЫТО' : getGateBadgeText(3)}
                             </span>
                           </section>
                         );
